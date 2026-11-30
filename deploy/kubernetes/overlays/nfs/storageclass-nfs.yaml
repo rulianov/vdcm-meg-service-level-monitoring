@@ -1,0 +1,26 @@
+# Dynamic provisioning on one NFS export with csi-driver-nfs (install the driver first: README.md, "NFS").
+# Each claim gets its own sub-directory of the share. Edit `server` and `share`.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: vdcm-nfs
+provisioner: nfs.csi.k8s.io
+parameters:
+  server: nfs.example.com
+  share: /exports/vdcm-monitor
+  # The new sub-directory is made world-writable (0777) so that the database user (uid 70) and the metrics user (10001)
+  # can write in it. PostgreSQL's data directory inside it (PGDATA, a sub-directory it creates itself) is 0700 and owned by
+  # that user. If 0777 on the sub-directory is not acceptable, use static volumes instead (static-pv.example.yaml).
+  mountPermissions: "0777"
+# Retain: deleting the claim must never delete the database.
+reclaimPolicy: Retain
+volumeBindingMode: Immediate
+allowVolumeExpansion: false   # NFS volumes have no size: the claim's size is not enforced
+# hard: a database must wait for the server, never get I/O errors; v4.1 or later (lock state survives server restarts);
+# timeo is in tenths of a second (60 s); noatime saves a write on every read. Never use soft, never use nfsvers=3 with nolock.
+mountOptions:
+  - nfsvers=4.1
+  - hard
+  - noatime
+  - timeo=600
+  - retrans=2

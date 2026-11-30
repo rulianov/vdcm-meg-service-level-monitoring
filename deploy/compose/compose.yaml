@@ -1,0 +1,187 @@
+# Lab stack: monitor + PostgreSQL + VictoriaMetrics + a daily backup of PostgreSQL.
+# Ports are bound to 127.0.0.1 on purpose: reach the UI through an SSH tunnel
+# until authentication is in place (see deploy/README.md).
+name: vdcm-monitor
+
+# Container logs: Docker's json-file driver keeps every line forever unless the daemon is configured otherwise (a stock
+# Rocky Linux install is not), so a busy monitor would fill the disk it is supposed to watch. 5 files of 10 MB per container.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+  monitor:
+    # No `build:` section on purpose. deploy/deploy-remote.sh builds the image (`docker build -f Dockerfile.prebuilt -t
+    # vdcm-monitor:TAG .`) and Compose only runs it. With a build section, a VDCM_MON_TAG whose image had been pruned
+    # was silently rebuilt from the binary in this directory, which is the NEW version under the OLD tag. Now a missing
+    # tag is an error ("No such image"), and pull_policy: never keeps Compose from looking for it on a registry.
+    # Go back to an older version with: deploy/deploy-remote.sh --rollback TAG   (README.md, "Roll back").
+    image: vdcm-monitor:${VDCM_MON_TAG:-dev}
+    pull_policy: never
+    restart: unless-stopped
+    logging: *logging
+    # docker stop waits 10 s by default, less than the monitor's own shutdown grace (VDCM_MON_SHUTDOWN_GRACE, 15 s), so a
+    # stop or a deploy could kill it mid-write. 30 s leaves room.
+    stop_grace_period: 30s
+    command: ["--roles=api,collector,engine,notifier"]
+    environment:
+      VDCM_MON_LISTEN_ADDR: ":8080"
+      VDCM_MON_LOG_LEVEL: ${VDCM_MON_LOG_LEVEL:-info}
+      VDCM_MON_DATABASE_URL: postgres://monitor:${POSTGRES_PASSWORD}@postgres:5432/monitor?sslmode=disable
+      VDCM_MON_TSDB_URL: http://victoriametrics:8428
+      VDCM_MON_MASTER_KEY_FILE: /run/secrets/master.key
+      VDCM_MON_AUTO_MIGRATE: "true"
+      VDCM_MON_BOOTSTRAP_ADMIN_USER: admin
+      VDCM_MON_BOOTSTRAP_ADMIN_PASSWORD_FILE: /run/secrets/admin_password
+      # Where to read the free space of the two data disks (System health > Disk space). The monitor runs statfs on
+      # these directories, which are the data volumes of the two stores mounted read-only below; the monitor cannot
+      # see the disks through its own container filesystem. Two volumes on one disk are counted once.
+      VDCM_MON_DISK_PATHS: postgres=/mnt/pgdata,victoriametrics=/mnt/vmdata
+      # HTTPS served by the monitor itself. off (default): plain HTTP, exactly as before. auto: the monitor makes a small
+      # private CA and a server certificate for the addresses in VDCM_MON_TLS_HOSTS (a container cannot see the host's own
+      # IP: list every IP and name people open the UI by, comma separated) and keeps them in ./tls. file: your own
+      # certificate and key (VDCM_MON_TLS_CERT_FILE / _KEY_FILE, paths inside the container, e.g. under /var/lib/vdcm-monitor/tls).
+      # The port stays 8080; plain HTTP on it is redirected to HTTPS, and the probes below keep working. See docs/OPERATIONS.md, section 12.1.
+      VDCM_MON_TLS: ${VDCM_MON_TLS:-off}
+      VDCM_MON_TLS_HOSTS: ${VDCM_MON_TLS_HOSTS:-}
+      # The address users type, for the links in notifications (e.g. https://192.0.2.105:8080). Empty: messages carry no link.
+      VDCM_MON_PUBLIC_BASE_URL: ${VDCM_MON_PUBLIC_BASE_URL:-}
+      VDCM_MON_TLS_DIR: /var/lib/vdcm-monitor/tls
+      VDCM_MON_TLS_CERT_FILE: ${VDCM_MON_TLS_CERT_FILE:-}
+      VDCM_MON_TLS_KEY_FILE: ${VDCM_MON_TLS_KEY_FILE:-}
+      VDCM_MON_TLS_HSTS: ${VDCM_MON_TLS_HSTS:-auto}
+      # Device software packages uploaded on the Upgrade page (2-3 GB each) and their limits: largest package, and the
+      # free space that must stay on the disk after an upload (docs/OPERATIONS.md, "Upgrade packages"). The lab host's
+      # disk is small: delete packages after use. Empty VDCM_MON_UPGRADE_DIR switches uploads off.
+      VDCM_MON_UPGRADE_DIR: /var/lib/vdcm-monitor/upgrades
+      VDCM_MON_UPGRADE_MAX_BYTES: ${VDCM_MON_UPGRADE_MAX_BYTES:-4294967296}
+      VDCM_MON_UPGRADE_MIN_FREE_BYTES: ${VDCM_MON_UPGRADE_MIN_FREE_BYTES:-2147483648}
+    volumes:
+      - ./secrets:/run/secrets:ro,z
+      # The generated CA and server certificate (TLS mode auto), private keys 0600, owned by uid 10001 (the deploy script
+      # creates the directory). Keep it: with it the CA that browsers trusted stays the same across upgrades and address
+      # changes. It is empty and unused while VDCM_MON_TLS=off.
+      - ./tls:/var/lib/vdcm-monitor/tls:z
+      # Upgrade packages, owned by uid 10001 (the deploy script creates the directory). A host directory, not the
+      # database volume.
+      - ./upgrades:/var/lib/vdcm-monitor/upgrades:z
+      # Read-only, and the monitor reads no file in them: statfs needs no permission on the directory itself, so the
+      # 0700 PostgreSQL directory is fine. No ":z": relabelling would touch the data directories; the lab's Docker
+      # daemon does not label containers (docker info shows no SELinux option). If a host runs the daemon with
+      # --selinux-enabled and the System health page says the volume cannot be read, add ":z" to these two lines.
+      - pgdata:/mnt/pgdata:ro
+      - vmdata:/mnt/vmdata:ro
+    ports:
+      # The address the web UI listens on. 127.0.0.1 (the default) is reachable only from the host itself, through an
+      # SSH tunnel; 0.0.0.0 listens on every interface. Set VDCM_MON_BIND in .env. The UI has a login but speaks plain
+      # HTTP unless TLS is set up (VDCM_MON_TLS=auto, see docs/OPERATIONS.md, section 12.1), so use TLS before exposing it beyond a trusted network.
+      # PostgreSQL and VictoriaMetrics stay on 127.0.0.1: they have no login.
+      - "${VDCM_MON_BIND:-127.0.0.1}:8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      victoriametrics:
+        condition: service_started
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      # Plain HTTP to the container's own loopback, in every TLS mode: the HTTPS port answers /healthz and /readyz over plain HTTP.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/readyz"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    logging: *logging
+    # PostgreSQL's fast shutdown ends with a checkpoint; give it time rather than the 10 s default.
+    stop_grace_period: 60s
+    environment:
+      POSTGRES_USER: monitor
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: monitor
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # Published on loopback only, for tests through an SSH tunnel.
+    ports:
+      - "127.0.0.1:15432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U monitor -d monitor"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Daily pg_dump (custom format) into ./backups on the host, newest BACKUP_KEEP kept; see deploy/README.md, "Backup and
+  # restore". A service rather than a host cron job: it needs nothing installed or scheduled on the host, travels with
+  # the deploy, uses the pg_dump of the same image as the database, and reaches PostgreSQL by name over the Compose
+  # network. It publishes no port, has no capability, a read-only root filesystem, and CPU, memory and log limits.
+  # It does NOT copy .env, secrets/ or tls/ (the deploy script does that, once per deploy), and the dumps sit on the
+  # same host: copy ./backups off the machine.
+  backup:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    logging: *logging
+    user: "70:70"                       # the postgres user of that image; ./backups must belong to it (the deploy script does this)
+    init: true
+    entrypoint: ["/bin/sh", "/job/backup.sh"]
+    environment:
+      PGHOST: postgres
+      PGUSER: monitor
+      PGDATABASE: monitor
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      BACKUP_TIME: ${BACKUP_TIME:-02:30}
+      BACKUP_KEEP: ${BACKUP_KEEP:-7}
+      BACKUP_MIN_FREE_MB: ${BACKUP_MIN_FREE_MB:-2048}
+      # Optional second step, off by default: a VictoriaMetrics snapshot after each dump (hard links in the vmdata volume).
+      BACKUP_VM_SNAPSHOT: ${BACKUP_VM_SNAPSHOT:-off}
+      BACKUP_VM_SNAPSHOT_KEEP: ${BACKUP_VM_SNAPSHOT_KEEP:-2}
+      VM_URL: http://victoriametrics:8428
+    volumes:
+      - ./backups:/backups:z
+      - ./backup-job:/job:ro,z
+    depends_on:
+      postgres:
+        condition: service_healthy
+    read_only: true
+    # The image declares a volume on its data directory, which this service does not use: without the second tmpfs Docker would
+    # leave an empty unnamed volume behind for every new container.
+    tmpfs: [/tmp, /var/lib/postgresql/data]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    cpus: 0.5
+    pids_limit: 100
+    stop_grace_period: 20s
+    healthcheck:
+      # Healthy while a dump younger than 26 hours exists; the first dump is taken at the first start.
+      test: ["CMD", "/bin/sh", "/job/backup.sh", "--healthcheck"]
+      interval: 5m
+      timeout: 10s
+      retries: 1
+      start_period: 10m
+
+  victoriametrics:
+    image: victoriametrics/victoria-metrics:v1.155.0
+    restart: unless-stopped
+    logging: *logging
+    stop_grace_period: 60s
+    command:
+      # How long metrics are kept. A bare number is months (12 = a year); 90d, 26w and 1y also work. Set VM_RETENTION
+      # in .env; the monitor shows the effective value under Admin > Data and retention and cannot change it.
+      - "-retentionPeriod=${VM_RETENTION:-90d}"
+      - "-storageDataPath=/storage"
+      - "-httpListenAddr=:8428"
+    volumes:
+      - vmdata:/storage
+    ports:
+      - "127.0.0.1:18428:8428"
+
+volumes:
+  pgdata:
+  vmdata:

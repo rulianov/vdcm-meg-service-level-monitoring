@@ -1,0 +1,175 @@
+{
+  "stages": [
+    {
+      "index": 1,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "dev-1",
+            "name": "Transcoder",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "r-src",
+                "vdcmId": "dev-1",
+                "vdcmName": "Transcoder",
+                "kind": "source",
+                "label": "IN SRT caller :20001",
+                "protocol": "SRT"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:r-in",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            },
+            {
+              "id": "blk:protocol_conversion:r-in",
+              "type": "protocol_conversion",
+              "label": "Protocol conversion SRT → UDP",
+              "health": "OK",
+              "detail": {
+                "from": [
+                  "SRT"
+                ],
+                "to": [
+                  "UDP"
+                ]
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "r-ts",
+                "vdcmId": "dev-1",
+                "vdcmName": "Transcoder",
+                "kind": "output_ts",
+                "label": "OUT 239.20.0.9:5000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough",
+                "converted": true
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output · protocol conversion",
+              "inputs": [
+                "r-src"
+              ],
+              "blocks": [
+                "blk:passthrough:r-in",
+                "blk:protocol_conversion:r-in"
+              ],
+              "outputs": [
+                "r-ts"
+              ],
+              "packagers": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "d:blk:passthrough:r-in\u003eblk:protocol_conversion:r-in",
+      "fromEntity": "blk:passthrough:r-in",
+      "toEntity": "blk:protocol_conversion:r-in",
+      "protocol": "",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:protocol_conversion:r-in\u003er-ts",
+      "fromEntity": "blk:protocol_conversion:r-in",
+      "toEntity": "r-ts",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:r-src\u003eblk:passthrough:r-in",
+      "fromEntity": "r-src",
+      "toEntity": "blk:passthrough:r-in",
+      "protocol": "SRT",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    }
+  ],
+  "unresolved": [],
+  "loopbacks": [
+    {
+      "id": "lb:x-ts\u003er-src",
+      "side": "input",
+      "output": {
+        "entityId": "x-ts",
+        "vdcmId": "dev-1",
+        "vdcmName": "Transcoder",
+        "kind": "output_ts",
+        "label": "OUT SRT listener :34003",
+        "protocol": "SRT"
+      },
+      "input": {
+        "entityId": "r-src",
+        "vdcmId": "dev-1",
+        "vdcmName": "Transcoder",
+        "kind": "source",
+        "label": "IN SRT caller :20001",
+        "protocol": "SRT"
+      },
+      "address": "SRT 192.0.2.27:34003",
+      "services": [
+        {
+          "id": "svc-news",
+          "name": "News 24"
+        }
+      ]
+    }
+  ]
+}

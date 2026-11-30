@@ -1,0 +1,197 @@
+/*
+ * Design tokens (docs/UI_DESIGN.md §3.1-§3.4).
+ *
+ * This is the ONLY file in src/ allowed to contain literal colour values;
+ * src/test/tokens.test.ts fails the build otherwise. Components use the
+ * Tailwind utilities mapped in index.css, never raw colours.
+ *
+ * Themes and densities are scoped by attribute, so any subtree may set
+ * data-theme="light" (the /dev/components catalogue shows both side by side).
+ * Dark is the default.
+ */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-canvas: #0b0f14;
+  --bg-surface: #121821;
+  --bg-raised: #1a2230;
+  --border: #263041;
+  --text-primary: #e6ebf2;
+  --text-secondary: #9aa7b8;
+  --text-muted: #66748a; /* disabled / stale only: exempt from the 4.5:1 rule */
+  --accent: #4c9aff;
+  --on-state: #0b0f14; /* glyph colour drawn on a filled state/severity shape */
+  --elevation-raised: 0 8px 24px rgb(0 0 0 / 0.5);
+  --scrim: rgb(0 0 0 / 0.55);
+
+  /* Health states, §3.2 */
+  --state-alarm: #f2495c;
+  --state-warning: #ffb020;
+  --state-ok: #3dd68c;
+  --state-unknown: #8b95a7;
+  --state-maintenance: #a78bfa;
+
+  /* Alarm severities, §3.3 */
+  --sev-critical: #f2495c;
+  --sev-major: #ff7a45;
+  --sev-minor: #ffd23f;
+  --sev-warning: #5bc0eb;
+  --sev-info: #8b95a7;
+
+  /* Chart series: categorical slots in fixed order (dataviz palette, validated on --bg-surface).
+     Never cycled: a ninth series is dashed, see features/metrics/MetricChart. */
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
+  --series-6: #008300;
+  --series-7: #9085e9;
+  --series-8: #e66767;
+
+  /* Hop hues of the overview charts of a service's Metrics tab (features/metrics/overview.ts): one per hop of the
+     signal chain, in path order. Not the series slots: of the slots clear of the severity colours no four stay apart
+     under protanopia (blue and violet, green and pink collapse), see features/metrics/hopPalette.test.ts. Blue, rose,
+     lime and violet, 3:1 on the surfaces, CIELAB distance of 30 or more under normal, protan, deutan and tritan
+     vision, and none near the critical, major or minor severity colours that paint incident marks on the same charts. */
+  --hop-1: #328afb;
+  --hop-2: #d46a85;
+  --hop-3: #b0da5c;
+  --hop-4: #f9b5fe;
+
+  /* ETR 290 priority groups P1/P2/P3 (alarm timeline graphs). Deliberately none of the severity hues,
+     so a P1 bar is never mistaken for a "major" one; tests keep them 4.5:1 visible and apart. */
+  --etr-p1: #d46bf0;
+  --etr-p2: #22c4b8;
+  --etr-p3: #a3c93a;
+  /* Alarm types of the P1/P2/P3 graphs (alarm timeline). One colour per alarm type, the same in chips, chart,
+     lanes and tooltip; features/alarmTimeline/alarmColour.ts maps alarm ids to slots. Slots 1-6 are P1, 7-11 P2,
+     12 P3, so no two alarms of one group look alike, also under protanopia, deuteranopia and tritanopia
+     (features/alarmTimeline/palette.test.ts checks it). Every slot also has its own marker shape, so
+     colour is never the only cue. */
+  --alarm-1: #fb9500;
+  --alarm-2: #b3d1fb;
+  --alarm-3: #45a07a;
+  --alarm-4: #f6fc96;
+  --alarm-5: #d74321;
+  --alarm-6: #cf3bc5;
+  --alarm-7: #6773fb;
+  --alarm-8: #d2d1e0;
+  --alarm-9: #87ce31;
+  --alarm-10: #d596f6;
+  --alarm-11: #3be193;
+  --alarm-12: #b78d56;
+
+  /* Flow view of the Path tab (features/path/DeviceFlow): the kind of block (input, processing, output), the wire,
+     the pulse that runs along a carrying wire, the scrambled and clear marks, and a block that is only downstream
+     of a failure. Decoration and grouping: the state itself is always a shape and a word (docs/UI_DESIGN.md §4.3). */
+  --flow-input: #5aa9ff;
+  --flow-block: #a78bfa;
+  --flow-output: #2dd4bf;
+  --flow-wire: #4a5a78;
+  --flow-pulse: #7fb0ff;
+  --flow-lock: #fbbf24;
+  --flow-clear: #2dd4bf;
+  --flow-affected: #fb923c;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-canvas: #f5f7fa;
+  --bg-surface: #ffffff;
+  --bg-raised: #ffffff;
+  --border: #d9dee7;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #8a94a6;
+  --accent: #1d6fe0;
+  --on-state: #ffffff;
+  --elevation-raised: 0 8px 24px rgb(17 24 39 / 0.16), 0 0 0 1px rgb(17 24 39 / 0.06);
+  --scrim: rgb(17 24 39 / 0.35);
+
+  /* Same hues as dark, darkened so they keep >= 4.5:1 on white/canvas. */
+  --state-alarm: #c8102e;
+  --state-warning: #b45309;
+  --state-ok: #15803d;
+  --state-unknown: #5b6678;
+  --state-maintenance: #6d28d9;
+
+  --sev-critical: #c8102e;
+  --sev-major: #c2410c;
+  --sev-minor: #a16207;
+  --sev-warning: #0369a1;
+  --sev-info: #5b6678;
+
+  /* Chart series, light steps. Three of them sit below 3:1 on white, so every chart also has a
+     labelled legend with values and a text summary table (relief rule). */
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --series-7: #6250d6;
+  --series-8: #e34948;
+
+  /* Hop hues, light steps; see the dark block. */
+  --hop-1: #1980f0;
+  --hop-2: #c95f7b;
+  --hop-3: #3e6318;
+  --hop-4: #76468b;
+
+  --etr-p1: #a21caf;
+  --etr-p2: #0f766e;
+  --etr-p3: #4d7c0f;
+
+  --alarm-1: #6c1d13;
+  --alarm-2: #006ce8;
+  --alarm-3: #1f6155;
+  --alarm-4: #ea5300;
+  --alarm-5: #a62c06;
+  --alarm-6: #6e2474;
+  --alarm-7: #4b32e6;
+  --alarm-8: #333b4d;
+  --alarm-9: #738c44;
+  --alarm-10: #6e309b;
+  --alarm-11: #0b9399;
+  --alarm-12: #7d583c;
+
+  --flow-input: #2563eb;
+  --flow-block: #7c3aed;
+  --flow-output: #0d7a70;
+  --flow-wire: #98a4b8;
+  --flow-pulse: #2f6bff;
+  --flow-lock: #b45309;
+  --flow-clear: #0d7a70;
+  --flow-affected: #c2410c;
+}
+
+/* Density, §3.4: Compact 28 px rows, Comfortable 36 px, Wall 48 px and 1.5x type. */
+:root,
+[data-density='compact'] {
+  --row-h: 28px;
+  --type-scale: 1;
+}
+
+[data-density='comfortable'] {
+  --row-h: 36px;
+  --type-scale: 1;
+}
+
+[data-density='wall'] {
+  --row-h: 48px;
+  --type-scale: 1.5;
+}
+
+:root {
+  font-size: calc(16px * var(--type-scale));
+  /* Big counters: 40 px, 64 px in wall mode (rem tracks the 1.5x root size). */
+  --text-counter-size: 2.5rem;
+}
+
+:root[data-density='wall'] {
+  --text-counter-size: 2.667rem;
+}

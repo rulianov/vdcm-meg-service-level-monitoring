@@ -1,0 +1,225 @@
+{
+  "stages": [
+    {
+      "index": 1,
+      "redundancy": "pair",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "v-1",
+            "name": "DGW 01",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "a-src",
+                "vdcmId": "v-1",
+                "vdcmName": "DGW 01",
+                "kind": "source",
+                "label": "IN 233.80.1.1:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:a-in",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "a-ts",
+                "vdcmId": "v-1",
+                "vdcmName": "DGW 01",
+                "kind": "output_ts",
+                "label": "OUT 233.81.1.1:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough"
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output",
+              "inputs": [
+                "a-src"
+              ],
+              "blocks": [
+                "blk:passthrough:a-in"
+              ],
+              "outputs": [
+                "a-ts"
+              ],
+              "packagers": []
+            }
+          ]
+        },
+        {
+          "vdcm": {
+            "id": "v-2",
+            "name": "DGW 02",
+            "reachable": true
+          },
+          "leg": "backup",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "b-src",
+                "vdcmId": "v-2",
+                "vdcmName": "DGW 02",
+                "kind": "source",
+                "label": "IN 233.80.1.1:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:b-in",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "b-ts",
+                "vdcmId": "v-2",
+                "vdcmName": "DGW 02",
+                "kind": "output_ts",
+                "label": "OUT 233.81.2.1:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough"
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output",
+              "inputs": [
+                "b-src"
+              ],
+              "blocks": [
+                "blk:passthrough:b-in"
+              ],
+              "outputs": [
+                "b-ts"
+              ],
+              "packagers": []
+            }
+          ]
+        }
+      ],
+      "haGroup": {
+        "id": "g-a",
+        "name": "DGW pair",
+        "type": "pair",
+        "spares": 0,
+        "spareTotal": 1,
+        "mode": "active_active"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "d:a-src\u003eblk:passthrough:a-in",
+      "fromEntity": "a-src",
+      "toEntity": "blk:passthrough:a-in",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:b-src\u003eblk:passthrough:b-in",
+      "fromEntity": "b-src",
+      "toEntity": "blk:passthrough:b-in",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:passthrough:a-in\u003ea-ts",
+      "fromEntity": "blk:passthrough:a-in",
+      "toEntity": "a-ts",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:passthrough:b-in\u003eb-ts",
+      "fromEntity": "blk:passthrough:b-in",
+      "toEntity": "b-ts",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    }
+  ],
+  "unresolved": []
+}

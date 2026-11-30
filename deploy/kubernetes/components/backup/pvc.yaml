@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: vdcm-monitor-backup
+spec:
+  accessModes: [ReadWriteOnce]
+  # storageClassName: vdcm-nfs      # for example, to keep the dumps on the NFS share
+  resources:
+    requests:
+      storage: 10Gi

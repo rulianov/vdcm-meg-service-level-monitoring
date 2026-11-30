@@ -1,0 +1,462 @@
+# How the catalogue's metrics are drawn (internal/metrics/panels.go). A section is a Grafana row for one protocol and
+# direction, a panel a Grafana panel, both in Grafana order (reference/grafana-dashboards). The service Metrics tab
+# groups its charts by section; "key" panels are shown at once, "more" ones behind "More charts". Titles are the
+# Grafana titles without "$instance"; a panel the dashboards do not have is marked extra, a deviation from Grafana
+# has a note. min is the lower bound of the axis (absent: automatic). Events panels draw dots for the steps with
+# events (Grafana: the per-step delta of the counter, clamp_min(x - x offset $__interval, 0), as points); a share
+# panel is the Grafana "X / TS" pie: a donut of every series' total over the range, which the client derives from the
+# events series of the panel in "of" (nothing more is queried).
+#
+# Every catalogue metric is drawn in a panel or listed under unlisted with the reason (tests/contract).
+
+sections:
+  # ---- blocks of a service -------------------------------------------------------------------------
+  - {id: ts-cc, title: "TS Packets", protocol: ts, direction: in, scope: entity, kinds: [source], order: 10, grafana: [basic]}
+  - {id: dejitter, title: "Input Dejittering", protocol: ts, direction: in, scope: entity, kinds: [source], order: 20, grafana: [basic, xgress-input-dejittering]}
+  - {id: fec, title: "RTP/FEC", protocol: fec, direction: in, scope: entity, kinds: [source], requires: [udp], order: 30, grafana: [basic]}
+  - {id: srt-in, title: "SRT Input Stats", protocol: srt, direction: in, scope: entity, kinds: [source], requires: [srt], order: 40, grafana: [srt]}
+  - {id: srt-out, title: "SRT Output Stats", protocol: srt, direction: out, scope: entity, kinds: [output_ts, output_ltts], requires: [srt], order: 50, grafana: [srt]}
+  - {id: rist-in, title: "RIST Input Stats", protocol: rist, direction: in, scope: entity, kinds: [source], requires: [rist], order: 60, grafana: [rist]}
+  - {id: rist-out, title: "RIST Output Stats", protocol: rist, direction: out, scope: entity, kinds: [output_ts, output_ltts], requires: [rist], order: 70, grafana: [rist]}
+  - {id: zixi-receiver, title: "Zixi Receiver", protocol: zixi, direction: in, scope: entity, kinds: [source], requires: [zixi], order: 80, grafana: [zixi-receiver]}
+  - {id: zixi-feeder, title: "Zixi Feeder", protocol: zixi, direction: out, scope: entity, kinds: [output_ts, output_ltts], requires: [zixi], order: 90, grafana: [zixi-feeder]}
+  - {id: rtmp, title: "RTMP", protocol: rtmp, direction: both, scope: entity, kinds: [source, output_ts, output_ltts], requires: [rtmp], order: 100, grafana: [rtmp]}
+  - {id: abr2ts-input, title: "ABR2TS input errors", protocol: abr2ts, direction: in, scope: entity, kinds: [source], requires: [abr2ts], order: 110, grafana: [abr2ts]}
+  - {id: abr2ts-conversion, title: "ABR2TS conversion errors", protocol: abr2ts, direction: in, scope: entity, kinds: [source], requires: [abr2ts], order: 120, grafana: [abr2ts]}
+  - {id: abr2ts-corrected, title: "ABR2TS Input stream errors corrected when converted to TS", protocol: abr2ts, direction: in, scope: entity, kinds: [source], requires: [abr2ts], order: 130, grafana: [abr2ts]}
+  - {id: abr2ts-metrics, title: "ABR2TS Metrics", protocol: abr2ts, direction: in, scope: entity, kinds: [source], requires: [abr2ts], order: 140, grafana: [abr2ts]}
+  - {id: svc-in, title: "Input services", protocol: ts, direction: in, scope: entity, kinds: [input_service], order: 150, grafana: [basic]}
+  - {id: processing, title: "Codec Statistics", protocol: processing, direction: both, scope: entity, kinds: [processing_service], order: 160, grafana: [eng-debug-stats]}
+  - {id: ts-out, title: "TS Packets (output)", protocol: ts, direction: out, scope: entity, kinds: [output_ts, output_ltts], order: 170, grafana: [basic]}
+  - {id: svc-out, title: "Output Channel status", protocol: scramble, direction: out, scope: entity, kinds: [output_service], order: 180, grafana: [basic, scramble]}
+  - {id: packager, title: "Packager", protocol: packager, direction: out, scope: entity, kinds: [packager], order: 190, grafana: [packager]}
+  - {id: status-ts, title: "Stream status flags", protocol: status, direction: both, scope: entity, kinds: [source, output_ts, output_ltts], order: 200}
+  - {id: status-svc, title: "Service status flags", protocol: status, direction: both, scope: entity, kinds: [input_service, output_service], order: 210}
+  # ---- SMPTE ST 2022-6 and 2110 inputs (not in the lab data)
+  - {id: smpte2022-frame-timing, title: "Frame Timing", protocol: smpte2022, direction: in, scope: entity, kinds: [source], requires: [smpte2022], order: 220, grafana: [smpte2022]}
+  - {id: smpte2022-sdi, title: "SDI Frame Statistics", protocol: smpte2022, direction: in, scope: entity, kinds: [source], requires: [smpte2022], order: 221, grafana: [smpte2022]}
+  - {id: smpte2022-rtp, title: "RTP Stats", protocol: smpte2022, direction: in, scope: entity, kinds: [source], requires: [smpte2022], order: 222, grafana: [smpte2022]}
+  - {id: smpte2022-path, title: "Path Differential Stats", protocol: smpte2022, direction: in, scope: entity, kinds: [source], requires: [smpte2022], order: 223, grafana: [smpte2022]}
+  - {id: smpte2022-merge, title: "Merge Stats", protocol: smpte2022, direction: in, scope: entity, kinds: [source], requires: [smpte2022], order: 224, grafana: [smpte2022]}
+  - {id: smpte2110-sdi, title: "SDI Frame Statistics", protocol: smpte2110, direction: in, scope: entity, kinds: [source], requires: [smpte2110], order: 230, grafana: [smpte2110]}
+  - {id: smpte2110-video, title: "Video Statistics", protocol: smpte2110, direction: in, scope: entity, kinds: [source], requires: [smpte2110], order: 231, grafana: [smpte2110]}
+  - {id: smpte2110-sync, title: "Sync Statistics", protocol: smpte2110, direction: in, scope: entity, kinds: [source], requires: [smpte2110], order: 232, grafana: [smpte2110]}
+  - {id: smpte2110-essence, title: "Common Essence Statistics", protocol: smpte2110, direction: in, scope: entity, kinds: [source], requires: [smpte2110], order: 233, grafana: [smpte2110]}
+  - {id: smpte2110-reorder, title: "Re-Ordered Statistics", protocol: smpte2110, direction: in, scope: entity, kinds: [source], requires: [smpte2110], order: 234, grafana: [smpte2110]}
+  - {id: smpte2110-jpegxs, title: "JPEG-XS Statistics", protocol: smpte2110, direction: in, scope: entity, kinds: [source], requires: [smpte2110], order: 235, grafana: [smpte2110]}
+  # ---- a vDCM (host and application) -----------------------------------------------------------------
+  - {id: host-network, title: "Network", protocol: host, scope: vdcm, order: 300, grafana: [basic, smpte2022]}
+  - {id: host-cpu, title: "CPU and load", protocol: host, scope: vdcm, order: 310, grafana: [basic]}
+  - {id: host-memory, title: "Memory", protocol: host, scope: vdcm, order: 320, grafana: [basic]}
+  - {id: host-disk, title: "Disk", protocol: host, scope: vdcm, order: 330, grafana: [basic]}
+  - {id: host-time, title: "Time sync", protocol: host, scope: vdcm, order: 340, grafana: [basic]}
+  - {id: host-processes, title: "Processes", protocol: host, scope: vdcm, order: 350}
+  - {id: host-app, title: "Application", protocol: app, scope: vdcm, order: 360, grafana: [basic]}
+  - {id: host-codec, title: "Codec Statistics", protocol: processing, scope: vdcm, order: 365, grafana: [eng-debug-stats]}
+  - {id: host-packager, title: "Packager (node)", protocol: packager, scope: vdcm, order: 370, grafana: [packager]}
+  - {id: tsohttp-output, title: "TSoHTTP Output Metrics", protocol: tsohttp, scope: vdcm, order: 380, grafana: [ts-over-http]}
+  - {id: tsohttp-errors, title: "TSoHTTP Output Errors", protocol: tsohttp, scope: vdcm, order: 381, grafana: [ts-over-http]}
+  - {id: scramble-proxies, title: "Proxies Status", protocol: scramble, scope: vdcm, order: 385, grafana: [scramble]}
+  - {id: realignment, title: "Delay / offset", protocol: realignment, scope: vdcm, order: 390, grafana: [realignment]}
+
+panels:
+  # ======== TS Packets (input): Grafana basic "Mux Stats I" and "TS Packets" =====================================
+  - {id: ts-cc-bitrate, section: ts-cc, title: "Input TS Bitrates", parts: [input.ts_bitrate], view: line, unit: bit/s, min: 0, tier: key, order: 10, note: "Grafana has no axis minimum here; every other bitrate panel starts at 0."}
+  - {id: ts-cc-errors, section: ts-cc, title: "CC Errors", parts: [input.cc_errors], view: events, unit: CC errors, min: 0, tier: key, order: 20}
+  - {id: ts-cc-errors-src, section: ts-cc, title: "CC Err / Src", parts: [input.cc_errors], view: share, of: ts-cc-errors, by: [entity], unit: CC errors, tier: key, order: 21}
+  - {id: ts-cc-errors-pid, section: ts-cc, title: "CC Err / PID", parts: [input.cc_errors], view: share, of: ts-cc-errors, by: [entity, pid], unit: CC errors, tier: key, order: 22}
+  - {id: ts-cc-pcr-disc, section: ts-cc, title: "PCR Discontinuities", parts: [input.pcr_discontinuities], view: events, unit: PCR discontinuities, min: 0, tier: key, order: 30, extra: true, note: "Grafana draws only the 'PCR Disc / TS' pie of this counter (and a log2 curve in the de-jitter chart); the events chart is added."}
+  - {id: ts-cc-pcr-disc-ts, section: ts-cc, title: "PCR Disc / TS", parts: [input.pcr_discontinuities], view: share, of: ts-cc-pcr-disc, by: [entity], unit: PCR discontinuities, tier: key, order: 31}
+  - {id: ts-cc-pcr-resets, section: ts-cc, title: "PCR Resets", parts: [input.pcr_resets], view: events, unit: PCR resets, min: 0, tier: key, order: 40, extra: true, note: "Grafana draws only the 'PCR Resets / TS' pie of this counter; the events chart is added."}
+  - {id: ts-cc-pcr-resets-ts, section: ts-cc, title: "PCR Resets / TS", parts: [input.pcr_resets], view: share, of: ts-cc-pcr-resets, by: [entity], unit: PCR resets, tier: key, order: 41}
+
+  # ======== Input Dejittering: basic "Mux Stats II", xgress-input-dejittering ======================================
+  - {id: dejitter-stats, section: dejitter, title: "Input Dejittering", parts: [input.dejitter_beta, input.dejitter_gamma, input.dejitter_driftadj, input.dejitter_minerr], view: line, draw: points, unit: ppm, min: -50, tier: more, order: 10, note: "Grafana's chart also draws maxerr, avgerr and log2 curves of the PCR counters; only the four statistics the operators use are shown, scaled /1000 like Grafana."}
+
+  # ======== RTP / FEC: basic ====================================================================================
+  - {id: fec-pre-ec, section: fec, title: "RTP / FEC Pre EC", parts: [fec.fixed, fec.missing_pre, fec.out_of_range, fec.reordered], view: events, unit: packets, min: 0, tier: key, order: 10}
+  - {id: fec-pre-ec-src, section: fec, title: "Pre EC / Src", parts: [fec.missing_pre], view: share, of: fec-pre-ec, by: [entity, type], unit: missing packets, tier: key, order: 11}
+  - {id: fec-post-ec-src, section: fec, title: "Post EC / Src", parts: [fec.missing_post], view: share, of: fec-post-ec, by: [entity], unit: missing packets, tier: key, order: 21}
+  - {id: fec-post-ec, section: fec, title: "RTP / FEC Post EC", parts: [fec.missing_post, fec.out_of_range], view: events, unit: packets, min: 0, tier: key, order: 20}
+  - {id: fec-duplicate, section: fec, title: "Duplicate packets", parts: [fec.duplicate], view: events, unit: duplicate packets, min: 0, tier: more, order: 30, extra: true, note: "The catalogue has the counter, the Grafana dashboards do not draw it."}
+
+  # ======== SRT Input Stats ======================================================================================
+  - {id: srt-in-errors, section: srt-in, title: "Transmission Errors", parts: [srt.lost, srt.belated], view: events, unit: packets, min: 0, tier: key, order: 10}
+  - {id: srt-in-lost-ts, section: srt-in, title: "Lost / TS", parts: [srt.lost], view: share, of: srt-in-errors, by: [entity, srt_config], unit: lost packets, tier: key, order: 11}
+  - {id: srt-in-belated-ts, section: srt-in, title: "Belated / TS", parts: [srt.belated], view: share, of: srt-in-errors, by: [entity, srt_config], unit: belated packets, tier: key, order: 12}
+  - {id: srt-in-loss-rate, section: srt-in, title: "Packets Lost / s", parts: [srt.loss_rate], view: line, unit: packets/s, min: 0, tier: key, order: 20}
+  - {id: srt-in-drops, section: srt-in, title: "Packet Drops", parts: [srt.dropped], view: events, unit: dropped packets, min: 0, tier: key, order: 30}
+  - {id: srt-in-dropped-ts, section: srt-in, title: "Dropped / TS", parts: [srt.dropped], view: share, of: srt-in-drops, by: [entity], unit: dropped packets, tier: key, order: 31}
+  - {id: srt-in-packets, section: srt-in, title: "Packets Received / s", parts: [srt.packets], view: line, unit: packets/s, min: 0, tier: key, order: 40}
+  - {id: srt-in-bitrate, section: srt-in, title: "Input TS Bitrate", parts: [srt.bitrate], view: line, unit: bit/s, min: 0, tier: key, order: 50}
+  - {id: srt-in-fec, section: srt-in, title: "FEC Packets Received / s", parts: [srt.fec], view: line, unit: packets/s, min: 0, tier: more, order: 60}
+  - {id: srt-in-fec-recovered, section: srt-in, title: "Packets Recovered through FEC / s", parts: [srt.fec_recovered], view: line, unit: packets/s, min: 0, tier: more, order: 70}
+  - {id: srt-in-rtt, section: srt-in, title: "Roundtrip Time", parts: [srt.rtt], view: line, unit: ms, min: 0, tier: key, order: 80}
+  - {id: srt-in-err-secs, section: srt-in, title: "Dropped Packets Errored Seconds", parts: [srt.dropped_err_secs], view: events, unit: errored seconds, min: 0, tier: key, order: 90}
+  - {id: srt-in-err-secs-ts, section: srt-in, title: "Drop. Pack. Err. Sec. / TS", parts: [srt.dropped_err_secs], view: share, of: srt-in-err-secs, by: [entity], unit: errored seconds, tier: key, order: 91}
+  - {id: srt-in-latency, section: srt-in, title: "Latency / Buffer Level", parts: [srt.packet_delay, srt.buffer_level], view: line, unit: ms, min: 0, tier: key, order: 100}
+  - {id: srt-in-connected, section: srt-in, title: "Connection Up", parts: [srt.connected], view: state, unit: "", tier: more, order: 110, extra: true, note: "Grafana shows the connection state of outputs only; inputs export it too."}
+  - {id: srt-in-uptime, section: srt-in, title: "Up Time", parts: [srt.uptime], view: bar, unit: s, tier: more, order: 120, extra: true, note: "Grafana shows the up time of outputs only; inputs export it too."}
+
+  # ======== SRT Output Stats =====================================================================================
+  - {id: srt-out-errors, section: srt-out, title: "Transmission Errors", parts: [srt.lost, srt.retransmitted], view: events, unit: packets, min: 0, tier: key, order: 10}
+  - {id: srt-out-lost-ts, section: srt-out, title: "Lost / TS", parts: [srt.lost], view: share, of: srt-out-errors, by: [entity, srt_config], unit: lost packets, tier: key, order: 11}
+  - {id: srt-out-retransmitted-ts, section: srt-out, title: "Retransmitted / TS", parts: [srt.retransmitted], view: share, of: srt-out-errors, by: [entity, srt_config], unit: retransmitted packets, tier: key, order: 12}
+  - {id: srt-out-loss-rate, section: srt-out, title: "Packets Lost / s", parts: [srt.loss_rate], view: line, unit: packets/s, min: 0, tier: key, order: 20}
+  - {id: srt-out-fec, section: srt-out, title: "FEC Packets Sent / s", parts: [srt.fec], view: line, unit: packets/s, min: 0, tier: more, order: 30}
+  - {id: srt-out-packets, section: srt-out, title: "Packets Transmitted / s", parts: [srt.packets], view: line, unit: packets/s, min: 0, tier: key, order: 40}
+  - {id: srt-out-uptime, section: srt-out, title: "Up Time", parts: [srt.uptime], view: bar, unit: s, tier: key, order: 50}
+  - {id: srt-out-bitrate, section: srt-out, title: "Output TS Bitrate", parts: [srt.bitrate], view: line, unit: bit/s, min: 0, tier: key, order: 60}
+  - {id: srt-out-connected-now, section: srt-out, title: "Connection Up (Current state)", parts: [srt.connected], view: state, unit: "", tier: key, order: 70}
+  - {id: srt-out-rtt, section: srt-out, title: "Roundtrip Time", parts: [srt.rtt], view: line, unit: ms, min: 0, tier: key, order: 80}
+  - {id: srt-out-connected, section: srt-out, title: "Connection Up", parts: [srt.connected], view: line, unit: "", min: 0, tier: more, order: 90}
+  - {id: srt-out-clients, section: srt-out, title: "# Clients Connected to output listeners", parts: [srt.clients], view: line, unit: clients, min: 0, tier: key, order: 100}
+  - {id: srt-out-latency, section: srt-out, title: "Latency / Buffer Level", parts: [srt.packet_delay, srt.buffer_level], view: line, unit: ms, min: 0, tier: key, order: 110}
+  - {id: srt-out-drops, section: srt-out, title: "Packet Drops", parts: [srt.dropped], view: events, unit: dropped packets, min: 0, tier: more, order: 120, extra: true, note: "The SRT dashboard draws drops for inputs only; outputs export the counter too."}
+  - {id: srt-out-retransmit-ratio, section: srt-out, title: "Retransmit ratio", parts: [srt.retransmit_rate], view: line, unit: ratio, min: 0, tier: more, order: 130, extra: true, note: "Derived: retransmitted packets over packets sent."}
+
+  # ======== RIST Input Stats =====================================================================================
+  - {id: rist-in-dropped, section: rist-in, title: "Packets Dropped", parts: [rist.dropped], view: events, unit: dropped packets, min: 0, tier: key, order: 10}
+  - {id: rist-in-dropped-ts, section: rist-in, title: "Dropped / TS", parts: [rist.dropped], view: share, of: rist-in-dropped, by: [entity], unit: dropped packets, tier: key, order: 11}
+  - {id: rist-in-packets, section: rist-in, title: "Packets Received / s", parts: [rist.packets], view: line, unit: packets/s, min: 0, tier: key, order: 20}
+  - {id: rist-in-recovered, section: rist-in, title: "Packets Recovered", parts: [rist.recovered], view: events, unit: recovered packets, min: 0, tier: key, order: 30, note: "Grafana's legend calls the series 'Dropped'; it is the recovered counter."}
+  - {id: rist-in-recovered-ts, section: rist-in, title: "Recovered / TS", parts: [rist.recovered], view: share, of: rist-in-recovered, by: [entity], unit: recovered packets, tier: key, order: 31}
+  - {id: rist-in-bitrate, section: rist-in, title: "Input TS Bitrate", parts: [rist.bitrate], view: line, unit: bit/s, min: 0, tier: key, order: 40}
+  - {id: rist-in-rtt, section: rist-in, title: "Round-trip Time", parts: [rist.rtt], view: line, unit: ms, min: 0, tier: key, order: 50}
+  - {id: rist-in-connected, section: rist-in, title: "Connection Up", parts: [rist.connected], view: state, unit: "", tier: more, order: 60, extra: true, note: "Grafana shows the connection state of outputs only."}
+
+  # ======== RIST Output Stats ====================================================================================
+  - {id: rist-out-retransmitted, section: rist-out, title: "Retransmitted", parts: [rist.retransmitted], view: events, unit: retransmitted packets, min: 0, tier: key, order: 10}
+  - {id: rist-out-retransmitted-ts, section: rist-out, title: "Retransmitted / TS", parts: [rist.retransmitted], view: share, of: rist-out-retransmitted, by: [entity], unit: retransmitted packets, tier: key, order: 11}
+  - {id: rist-out-packets, section: rist-out, title: "Packets Transmitted / s", parts: [rist.packets], view: line, unit: packets/s, min: 0, tier: key, order: 20}
+  - {id: rist-out-connected-now, section: rist-out, title: "Connection Up (Current state)", parts: [rist.connected], view: state, unit: "", tier: key, order: 30}
+  - {id: rist-out-bitrate, section: rist-out, title: "Output TS Bitrate", parts: [rist.bitrate], view: line, unit: bit/s, min: 0, tier: key, order: 40}
+  - {id: rist-out-connected, section: rist-out, title: "Connection Up", parts: [rist.connected], view: line, unit: "", min: 0, tier: more, order: 50}
+  - {id: rist-out-rtt, section: rist-out, title: "Round-trip Time", parts: [rist.rtt], view: line, unit: ms, min: 0, tier: key, order: 60}
+  - {id: rist-out-clients, section: rist-out, title: "# Clients Connected to output listeners", parts: [rist.clients], view: line, unit: clients, min: 0, tier: key, order: 70}
+  - {id: rist-out-retransmit-ratio, section: rist-out, title: "Retransmit ratio", parts: [rist.retransmit_rate], view: line, unit: ratio, min: 0, tier: more, order: 80, extra: true, note: "Derived: retransmitted packets over packets sent."}
+
+  # ======== Zixi Receiver ========================================================================================
+  - {id: zixi-rx-bitrate, section: zixi-receiver, title: "Input Bitrate", parts: [zixi.bitrate], view: line, unit: bit/s, min: 0, tier: key, order: 10}
+  - {id: zixi-rx-up, section: zixi-receiver, title: "Connection Up", parts: [zixi.up], view: line, unit: "", min: 0, tier: key, order: 20}
+  - {id: zixi-rx-uptime, section: zixi-receiver, title: "Connection Up Time", parts: [zixi.up_time], view: bar, unit: "", tier: more, order: 30, note: "The unit of the device's counter is not verified (the lab has no receiver); the raw value is shown."}
+  - {id: zixi-rx-jitter, section: zixi-receiver, title: "Network Jitter", parts: [zixi.jitter], view: line, unit: ms, min: 0, tier: key, order: 40}
+  - {id: zixi-rx-rtt, section: zixi-receiver, title: "Round-trip Time", parts: [zixi.rtt], view: line, unit: ms, min: 0, tier: key, order: 50}
+  - {id: zixi-rx-latency, section: zixi-receiver, title: "Network Latency", parts: [zixi.latency], view: bar, unit: ms, tier: key, order: 60}
+  - {id: zixi-rx-pre-ec, section: zixi-receiver, title: "Pre EC", parts: [zixi.lost, zixi.out_of_order, zixi.arq_recovered, zixi.fec_recovered, zixi.arq_packets, zixi.overflow], view: events, unit: packets, min: 0, tier: key, order: 70, note: "Overflow is counted in overflows, the other series in packets."}
+  - {id: zixi-rx-post-ec, section: zixi-receiver, title: "Post EC", parts: [zixi.not_recovered, zixi.duplicate], view: events, unit: packets, min: 0, tier: key, order: 80}
+  - {id: zixi-rx-lost-id, section: zixi-receiver, title: "Lost / Id", parts: [zixi.lost], view: share, of: zixi-rx-pre-ec, by: [entity], unit: lost packets, tier: key, order: 71}
+  - {id: zixi-rx-ooo-id, section: zixi-receiver, title: "Out of Order / Id", parts: [zixi.out_of_order], view: share, of: zixi-rx-pre-ec, by: [entity], unit: out-of-order packets, tier: key, order: 72}
+  - {id: zixi-rx-fec-id, section: zixi-receiver, title: "FEC Recovered / Id", parts: [zixi.fec_recovered], view: share, of: zixi-rx-pre-ec, by: [entity], unit: FEC-recovered packets, tier: key, order: 73}
+  - {id: zixi-rx-arq-id, section: zixi-receiver, title: "ARQ Packets / Id", parts: [zixi.arq_packets], view: share, of: zixi-rx-pre-ec, by: [entity], unit: ARQ packets, tier: key, order: 74}
+  - {id: zixi-rx-arq-rec-id, section: zixi-receiver, title: "ARQ Recovered / Id", parts: [zixi.arq_recovered], view: share, of: zixi-rx-pre-ec, by: [entity], unit: ARQ-recovered packets, tier: key, order: 75}
+  - {id: zixi-rx-notrec-id, section: zixi-receiver, title: "Not Recovered after EC/ Id", parts: [zixi.not_recovered], view: share, of: zixi-rx-post-ec, by: [entity], unit: packets not recovered, tier: key, order: 81}
+  - {id: zixi-rx-source, section: zixi-receiver, title: "Main / BU", parts: [zixi.source_selection], view: state, unit: "", tier: key, order: 90}
+  - {id: zixi-rx-source-line, section: zixi-receiver, title: "Input Source Selection", parts: [zixi.source_selection], view: line, unit: "", min: 1, tier: more, order: 100}
+
+  # ======== Zixi Feeder ==========================================================================================
+  - {id: zixi-tx-bitrate, section: zixi-feeder, title: "Output Bitrate", parts: [zixi.bitrate], view: line, unit: bit/s, min: 0, tier: key, order: 10}
+  - {id: zixi-tx-up, section: zixi-feeder, title: "Connection Up", parts: [zixi.up], view: line, unit: "", min: 0, tier: key, order: 20}
+  - {id: zixi-tx-uptime, section: zixi-feeder, title: "Connection Up Time", parts: [zixi.up_time], view: bar, unit: "", tier: more, order: 30, note: "The unit of the device's counter is not verified (the lab feeder is down, value 0); the raw value is shown."}
+  - {id: zixi-tx-jitter, section: zixi-feeder, title: "Network Jitter", parts: [zixi.jitter], view: line, unit: ms, min: 0, tier: key, order: 40}
+  - {id: zixi-tx-rtt, section: zixi-feeder, title: "Round-trip Time", parts: [zixi.rtt], view: line, unit: ms, min: 0, tier: key, order: 50}
+  - {id: zixi-tx-latency, section: zixi-feeder, title: "Network Latency", parts: [zixi.latency], view: bar, unit: ms, tier: key, order: 60}
+  - {id: zixi-tx-pre-ec, section: zixi-feeder, title: "Pre EC", parts: [zixi.lost, zixi.out_of_order, zixi.arq_recovered, zixi.fec_recovered, zixi.arq_packets, zixi.overflow], view: events, unit: packets, min: 0, tier: key, order: 70, note: "Overflow is counted in overflows, the other series in packets."}
+  - {id: zixi-tx-post-ec, section: zixi-feeder, title: "Post EC", parts: [zixi.not_recovered, zixi.duplicate], view: events, unit: packets, min: 0, tier: key, order: 80}
+  - {id: zixi-tx-lost-id, section: zixi-feeder, title: "Lost / Id", parts: [zixi.lost], view: share, of: zixi-tx-pre-ec, by: [entity], unit: lost packets, tier: key, order: 71}
+  - {id: zixi-tx-ooo-id, section: zixi-feeder, title: "Out of Order / Id", parts: [zixi.out_of_order], view: share, of: zixi-tx-pre-ec, by: [entity], unit: out-of-order packets, tier: key, order: 72}
+  - {id: zixi-tx-fec-id, section: zixi-feeder, title: "FEC Recovered / Id", parts: [zixi.fec_recovered], view: share, of: zixi-tx-pre-ec, by: [entity], unit: FEC-recovered packets, tier: key, order: 73}
+  - {id: zixi-tx-arq-id, section: zixi-feeder, title: "ARQ Packets / Id", parts: [zixi.arq_packets], view: share, of: zixi-tx-pre-ec, by: [entity], unit: ARQ packets, tier: key, order: 74}
+  - {id: zixi-tx-arq-rec-id, section: zixi-feeder, title: "ARQ Recovered / Id", parts: [zixi.arq_recovered], view: share, of: zixi-tx-pre-ec, by: [entity], unit: ARQ-recovered packets, tier: key, order: 75}
+  - {id: zixi-tx-notrec-id, section: zixi-feeder, title: "Not Recovered after EC/ Id", parts: [zixi.not_recovered], view: share, of: zixi-tx-post-ec, by: [entity], unit: packets not recovered, tier: key, order: 81}
+
+  # ======== RTMP =================================================================================================
+  - {id: rtmp-up-now, section: rtmp, title: "Connection Up (Current state)", parts: [rtmp.up], view: state, unit: "", tier: key, order: 10}
+  - {id: rtmp-up, section: rtmp, title: "Connection Up", parts: [rtmp.up], view: line, unit: "", min: 0, tier: more, order: 20}
+  - {id: rtmp-bitrate, section: rtmp, title: "Output Bitrate", parts: [rtmp.bitrate], view: line, unit: bit/s, min: 0, tier: key, order: 30}
+  - {id: rtmp-realtime, section: rtmp, title: "Real Time Behavior", parts: [rtmp.realtime], view: line, unit: "", tier: key, order: 40}
+
+  # ======== ABR2TS (four Grafana rows) ===========================================================================
+  - {id: abr2ts-download-errors, section: abr2ts-input, title: "Download Errors", parts: [abr2ts.download_errors], view: events, unit: download errors, min: 0, tier: key, order: 10}
+  - {id: abr2ts-download-retries, section: abr2ts-input, title: "Download Retries", parts: [abr2ts.download_retries], view: events, unit: retries, min: 0, tier: key, order: 20}
+  - {id: abr2ts-download-timeouts, section: abr2ts-input, title: "Download Time-outs", parts: [abr2ts.download_timeouts], view: events, unit: timeouts, min: 0, tier: key, order: 30}
+  - {id: abr2ts-download-rate-low, section: abr2ts-input, title: "Download Rate Too Low", parts: [abr2ts.download_rate_low], view: events, unit: slow downloads, min: 0, tier: key, order: 40}
+  - {id: abr2ts-download-time-long, section: abr2ts-input, title: "Download Time Too Long", parts: [abr2ts.download_time_long], view: events, unit: over-long downloads, min: 0, tier: key, order: 50}
+  - {id: abr2ts-cc-errors, section: abr2ts-input, title: "CC Errors", parts: [abr2ts.cc_errors], view: events, unit: CC errors, min: 0, tier: key, order: 60}
+  - {id: abr2ts-send-errors, section: abr2ts-input, title: "Packet Send Errors", parts: [abr2ts.packet_send_errors], view: events, unit: packet send errors, min: 0, tier: key, order: 70}
+  - {id: abr2ts-late-schedules, section: abr2ts-conversion, title: "Late Schedules", parts: [abr2ts.late_schedules], view: events, unit: late schedules, min: 0, tier: key, order: 10}
+  - {id: abr2ts-timeline-restarts, section: abr2ts-conversion, title: "Timeline Restarts", parts: [abr2ts.timeline_restarts], view: events, unit: timeline restarts, min: 0, tier: key, order: 20}
+  - {id: abr2ts-negative-pcr, section: abr2ts-corrected, title: "Negative PCR skipped", parts: [abr2ts.negative_pcr_skipped], view: events, unit: skipped PCRs, min: 0, tier: more, order: 10}
+  - {id: abr2ts-injected-pcr, section: abr2ts-corrected, title: "Injected PCR", parts: [abr2ts.injected_pcr], view: events, unit: injected PCRs, min: 0, tier: more, order: 20}
+  - {id: abr2ts-short-pcr, section: abr2ts-corrected, title: "Short PCR skipped", parts: [abr2ts.short_pcr_skipped], view: events, unit: skipped PCRs, min: 0, tier: more, order: 30}
+  - {id: abr2ts-cdn-switches, section: abr2ts-metrics, title: "CDN Switches", parts: [abr2ts.cdn_switches], view: events, unit: CDN switches, min: 0, tier: key, order: 10}
+  - {id: abr2ts-rtt, section: abr2ts-metrics, title: "RTT Statistics", parts: [abr2ts.rtt_min, abr2ts.rtt_max, abr2ts.rtt_avg], view: line, unit: us, min: 0, tier: key, order: 20}
+  - {id: abr2ts-presentation-delay, section: abr2ts-metrics, title: "Presentation Delay", parts: [abr2ts.presentation_delay], view: line, draw: points, unit: ms, tier: more, order: 30}
+  - {id: abr2ts-cdn-set, section: abr2ts-metrics, title: "CDN Set In Use", parts: [abr2ts.cdn_set_in_use], view: line, unit: "", min: 0, tier: more, order: 40}
+  - {id: abr2ts-alternate-downloads, section: abr2ts-metrics, title: "CDN Alternate Downloads", parts: [abr2ts.alternate_downloads], view: events, unit: alternate downloads, min: 0, tier: more, order: 50}
+
+  # ======== Input services (basic "Mux Stats I") =================================================================
+  - {id: svc-in-bitrate, section: svc-in, title: "Input Service Bitrates", parts: [input.svc_bitrate], view: line, unit: bit/s, min: 0, tier: key, order: 10}
+  - {id: svc-in-errored-seconds, section: svc-in, title: "Errored seconds", parts: [input.errored_seconds], view: events, unit: errored seconds, min: 0, tier: key, order: 20, extra: true, note: "Not drawn by the Grafana dashboards of this set."}
+
+  # ======== Processing (not in the Grafana set) ==================================================================
+  - id: processing-limiter-normalized
+    section: processing
+    title: "Encoding Load Limiter Normalized"
+    description: "Normalized throttle is codec-independent and is always a fraction of the codec’s achievable maximum throttle range."
+    parts: [processing.normalised_throttle, processing.lt_delay]
+    view: line
+    draw: points
+    unit: "%"
+    min: 0
+    max: 100
+    thresholds: [{value: 80, colour: red}]
+    axisLabel: "Encoding Load Limiter"
+    overlays: [{part: processing.lt_delay, draw: line, axis: right, axisLabel: Delay, unit: s}]
+    tier: key
+    order: 10
+  - id: processing-limiter
+    section: processing
+    title: "Encoding Load Limiter Non-normalized"
+    description: "Non-normalized throttle is codec-dependent and the same value can result a different throttling behavior depending on the codec."
+    parts: [processing.throttle, processing.lt_delay]
+    view: line
+    draw: points
+    unit: "%"
+    min: 0
+    max: 100
+    thresholds: [{value: 80, colour: red}]
+    axisLabel: "Encoding Load Limiter"
+    overlays: [{part: processing.lt_delay, draw: line, axis: right, axisLabel: Delay, unit: s}]
+    tier: key
+    order: 20
+  - {id: processing-frames, section: processing, title: "Frame injections and drops", parts: [processing.frame_injections, processing.frame_drops], view: events, unit: frames, min: 0, tier: key, order: 30, extra: true}
+  - {id: processing-black-frames, section: processing, title: "Black-frame changes", parts: [processing.black_frames], view: events, unit: black-frame changes, min: 0, tier: more, order: 40, extra: true}
+  - {id: processing-pts, section: processing, title: "PTS offset changes", parts: [processing.pts_offset_changes], view: events, unit: PTS offset changes, min: 0, tier: more, order: 50, extra: true}
+  - {id: processing-buffers, section: processing, title: "Input underflows and overflows", parts: [processing.input_underflows, processing.input_overflows], view: events, unit: buffer events, min: 0, tier: key, order: 60, extra: true}
+  - {id: processing-video-discontinuities, section: processing, title: "Video discontinuities", parts: [processing.video_discontinuities], view: events, unit: discontinuities, min: 0, tier: key, order: 70, extra: true}
+
+  # ======== TS Packets (output): basic ===========================================================================
+  - {id: ts-out-bitrate, section: ts-out, title: "Output TS Bitrates", parts: [output.ts_bitrate], view: line, unit: bit/s, min: 0, tier: key, order: 10, note: "Grafana has no axis minimum here; every other bitrate panel starts at 0."}
+  - {id: ts-out-total-bitrate, section: ts-out, title: "Output TS total bitrate", parts: [output.ts_total_bitrate], view: line, unit: bit/s, min: 0, tier: more, order: 20, extra: true}
+  - {id: ts-out-dropped, section: ts-out, title: "Dropped Output TS Packets", parts: [output.dropped_packets], view: events, unit: dropped packets, min: 0, tier: key, order: 30}
+  - {id: ts-out-dropped-ts, section: ts-out, title: "Dropped packets / TS", parts: [output.dropped_packets], view: share, of: ts-out-dropped, by: [entity], unit: dropped packets, tier: key, order: 31}
+
+  # ======== Output services (basic, scramble) ====================================================================
+  - {id: svc-out-bitrate, section: svc-out, title: "Output Service Bitrates", parts: [output.svc_bitrate], view: line, unit: bit/s, min: 0, tier: key, order: 10}
+  - {id: svc-out-scrambled, section: svc-out, title: "Output Service Scrambled", parts: [output.scrambled], view: state, unit: "", tier: key, order: 20, description: "Clear: the output service is not scrambled. Scrambled: the vDCM scrambles it. Neither is a fault; a service that is meant to be scrambled and reads Clear is the one to look at."}
+  - {id: svc-out-algorithm, section: svc-out, title: "Output Service Algorithm mode", parts: [output.scrambling], view: state, unit: "", tier: more, order: 30, note: "Grafana shows a table; the mode and algorithm are series labels of this state.", description: "The scrambling mode and algorithm set for the output service. It is a setting, not a health state: the bar reads Set whenever the vDCM reports it."}
+
+  # ======== Packager: Grafana "Packager $packager" ===============================================================
+  - {id: packager-pcr-delta, section: packager, title: "PCR arrival delta", parts: [packager.pcr_delta_min, packager.pcr_delta_max, packager.pcr_delta_avg], view: line, unit: ms, min: 0, tier: key, order: 10, note: "The unit (ms) is inferred from the values; Grafana labels the axis 'short'."}
+  - {id: packager-origin-failures, section: packager, title: "Origin Failures", parts: [packager.origin_tx_failures, packager.origin_tx_retries, packager.origin_drops], view: events, unit: transfers, min: 0, tier: key, order: 20}
+  - {id: packager-frame-rate, section: packager, title: "Input Video Frame Rate", parts: [packager.frames], view: line, unit: frames/s, min: 0, tier: key, order: 30}
+  - {id: packager-segment-bytes, section: packager, title: "Storage URLs", parts: [packager.segment_bytes], view: line, unit: bytes/s, min: 0, tier: more, order: 40, note: "Grafana shows a table of the counters by destination; the byte rate per destination is drawn as a line."}
+  - {id: packager-successes, section: packager, title: "Origin Successes / min", parts: [packager.origin_tx_successes], view: line, unit: transfers/min, min: 0, tier: key, order: 50}
+  - {id: packager-alarmed, section: packager, title: "Alarmed", parts: [packager.alarmed], view: state, unit: "", tier: key, order: 60, extra: true}
+
+  # ======== Status flags (not in the Grafana set) =================================================================
+  # Two cards, because the vDCM keeps two families: `vdcm_ts_status_gauge` (the stream, one flag per TS) and
+  # `vdcm_service_status_gauge` (a service inside a stream, one flag per TS and service id). A row is one flag of one
+  # block (named "Input TS loss (TS :25000)"); every flag has its own 0/1 words, which the web draws (states.ts).
+  - id: status-ts-flags
+    section: status-ts
+    title: "Stream (TS) flags"
+    description: "One row per flag the vDCM keeps for each stream (TS): loss, running on the backup, backup lost; Input TS status is their combined code. Active, Main and OK are normal."
+    parts: [status.ts]
+    view: state
+    unit: ""
+    tier: more
+    order: 10
+    extra: true
+  - id: status-svc-flags
+    section: status-svc
+    title: "Service flags"
+    description: "One row per flag the vDCM keeps for each service inside a stream: present, lost, on the backup, scrambled. Active, Present, Main and Clear are normal."
+    parts: [status.svc]
+    view: state
+    unit: ""
+    tier: more
+    order: 10
+    extra: true
+
+  # ======== vDCM: Network (basic "Mux Stats II", "Various") =====================================================
+  - {id: host-net-bitrate, section: host-network, title: "Interface bitrate", parts: [host.net_tx, host.net_rx], view: line, unit: bit/s, min: 0, tier: key, order: 10}
+  - {id: host-net-errors, section: host-network, title: "Interface Errors", parts: [host.net_rx_errors, host.net_tx_errors, host.net_rx_drops, host.net_tx_drops], view: events, unit: packets, min: 0, tier: key, order: 20}
+  - {id: host-nic-drops, section: host-network, title: "NIC Drops", parts: [host.net_rx_drops, host.nic_rx_discards], view: events, unit: packets, min: 0, tier: more, order: 30, note: "From the SMPTE dashboards; the PHY discard counter is not exported by every vDCM."}
+  - {id: host-protocol-errors, section: host-network, title: "Protocol Errors", parts: [host.tcp_retransmits, host.udp_in_errors, host.udp_rcvbuf_errors, host.udp_sndbuf_errors], view: events, unit: errors, min: 0, tier: key, order: 40}
+  - {id: host-iface-up, section: host-network, title: "Interface up", parts: [host.net_up], view: state, unit: "", tier: more, order: 50, extra: true}
+  - {id: host-carrier-changes, section: host-network, title: "Carrier changes", parts: [host.net_carrier_changes], view: events, unit: carrier changes, min: 0, tier: more, order: 60, extra: true}
+  - {id: host-bond, section: host-network, title: "Bond members", parts: [host.bond_active, host.bond_slaves], view: line, unit: members, min: 0, tier: more, order: 70, extra: true}
+
+  # ======== vDCM: CPU and load (basic "CPU Load") ================================================================
+  # Grafana's "CPU Load (left) / # Cores in use (right)" is one chart with two axes: the CPU Load in percent (100 - idle, axis 0..100,
+  # red from 80) and node_load1/5/15 under the names "#cores shortterm/midterm/longterm". Here it is three charts that each read at a glance:
+  # the percentage, the cores in use (the busy CPU seconds per second, split by mode, next to the number of cores) and the load average
+  # next to the number of cores, so that "load against cores" is one look. The Health tab and the Overview of a device draw the first two.
+  - id: host-cpu-load
+    section: host-cpu
+    title: "CPU Load"
+    parts: [host.cpu_util]
+    view: line
+    unit: "%"
+    min: 0
+    max: 100
+    thresholds: [{value: 80, colour: red}]
+    tier: key
+    order: 10
+    extra: true
+    description: "Share of the CPU time of all cores that was not idle: 100 minus idle, as the Grafana CPU Load line. Waiting for the disk (iowait) counts as busy; the chart of the cores in use shows it as its own band."
+    note: "Grafana draws this line on the left axis of 'CPU Load (left) / # Cores in use (right)'; here it has a chart of its own."
+  - id: host-cpu-cores
+    section: host-cpu
+    title: "CPU cores in use"
+    parts: [host.cpu_active, host.cpu_busy, host.cpu_cores]
+    stack: [host.cpu_active]
+    reference: [host.cpu_cores]
+    view: line
+    unit: cores
+    min: 0
+    tier: key
+    order: 20
+    extra: true
+    axisLabel: "Cores"
+    description: "How many cores worked: the CPU seconds that were not idle in each second, summed over all cores. The bands split it by mode (user, system, iowait, nice, irq, softirq, steal), the line is the total and the dashed line is the number of cores of the device, the most that can be in use."
+    note: "Grafana has no such chart: its right axis '# Cores in use' draws the load average. This is the busy CPU time, stacked by mode, against the number of cores; a per-core view is not drawn (a host has 64 cores or more)."
+  - {id: host-load, section: host-cpu, title: "Load average", parts: [host.load1, host.load5, host.load15, host.load_cores], reference: [host.load_cores], view: line, unit: "", min: 0, tier: key, order: 30, extra: true, description: "Tasks that were running or waiting to run, averaged over 1, 5 and 15 minutes. A load above the number of cores (dashed line) means that tasks queue for a core.", note: "Grafana draws these three lines on the right axis of 'CPU Load (left) / # Cores in use (right)', named '#cores shortterm', 'midterm' and 'longterm'; the dashed line is the number of cores."}
+  - {id: host-cpu-modes, section: host-cpu, title: "CPU time by mode", parts: [host.cpu], view: line, unit: cores, min: 0, tier: more, order: 40, extra: true, note: "Every mode including idle, as lines; the CPU cores in use chart stacks the busy modes."}
+  - {id: host-proc-cpu, section: host-cpu, title: "Dataplane Proc Cpu Usage", parts: [process.cpu_user, process.cpu_system], view: line, unit: cores, tier: key, order: 50, note: "Grafana shows percent of a core for DCM*/Diag* and proc* processes in two charts; this is cores for every process, filterable by the process_name label."}
+  - {id: host-temperature, section: host-cpu, title: "Temperature", parts: [host.temperature], view: line, unit: C, tier: more, order: 60, extra: true}
+
+  # ======== vDCM: Memory (basic "CPU Mem") =======================================================================
+  - {id: host-mem-overview, section: host-memory, title: "Sys Mem Usage Overview", parts: [host.mem_total, host.mem_free, host.mem_buffers, host.mem_cached, host.mem_slab], view: line, unit: bytes, tier: key, order: 10}
+  - {id: host-mem-rss, section: host-memory, title: "Dataplane Proc RSS Mem", parts: [process.rss], view: line, unit: bytes, tier: key, order: 20}
+  - {id: host-mem-usage, section: host-memory, title: "Sys Mem Usage", parts: [host.mem_total, host.mem_available], view: line, unit: bytes, tier: key, order: 30}
+  - {id: host-mem-vms, section: host-memory, title: "Process virtual memory", parts: [process.vms], view: line, unit: bytes, tier: more, order: 40, extra: true}
+  - {id: host-mem-edac, section: host-memory, title: "Uncorrectable memory errors", parts: [host.edac_uncorrectable], view: events, unit: memory errors, min: 0, tier: more, order: 50, extra: true}
+
+  # ======== vDCM: Disk (basic "File System") =====================================================================
+  - {id: host-fs-usage, section: host-disk, title: "File System Usage", parts: [host.fs_size, host.fs_free, host.fs_avail], view: line, unit: bytes, tier: key, order: 10, note: "Grafana draws size minus free; the three series are served so the client can do the same."}
+  - {id: host-fs-app, section: host-disk, title: "App Disk Usage", parts: [host.folder_usage], view: line, unit: bytes, tier: key, order: 20}
+
+  # ======== vDCM: Time sync (basic "Various") ====================================================================
+  - {id: host-time-sync, section: host-time, title: "Time sync", parts: [host.chrony_offset], view: line, unit: s, min: -0.02, tier: key, order: 10}
+  - {id: host-time-state, section: host-time, title: "Kernel time sync state", parts: [host.time_sync], view: state, unit: "", tier: more, order: 20, extra: true}
+
+  # ======== vDCM: Processes ======================================================================================
+  - {id: host-proc-count, section: host-processes, title: "Process count", parts: [process.count], view: line, unit: processes, min: 0, tier: key, order: 10, extra: true}
+
+  # ======== vDCM: Application (basic "Mux Stats II", "Various") ==================================================
+  - {id: app-xgress-load, section: host-app, title: "XGress Load", parts: [app.xgress_load_avg, app.xgress_load_max, app.xgress_load_min], view: line, unit: "%", min: 0, tier: key, order: 10, note: "Grafana averages, takes the maximum and the minimum over every vDCM; here it is per vDCM."}
+  - {id: app-xgress-drift, section: host-app, title: "XGress Real-Time Behavior", parts: [app.xgress_drift], view: line, unit: ms, min: 0, tier: key, order: 20}
+  - {id: app-encoder-usage, section: host-app, title: "Encoder usage (internal)", parts: [app.encoder_usage], view: line, unit: "%", min: 0, tier: more, order: 30, extra: true}
+  - {id: app-heartbeat, section: host-app, title: "Heartbeat", parts: [app.heartbeat], view: state, unit: "", tier: more, order: 40, extra: true, note: "Grafana draws the heartbeat inside 'Total Diagnostics Time'."}
+  - {id: app-log-rate, section: host-app, title: "Log rate [lines/sec]", parts: [host.log_rate], view: line, unit: lines/s, min: 0, tier: more, order: 50}
+
+  # ======== vDCM: Codec Statistics (eng-debug-stats; one series per processing service of the vDCM) ==========
+  - id: codec-limiter-normalized
+    section: host-codec
+    title: "Encoding Load Limiter Normalized"
+    description: "Normalized throttle is codec-independent and is always a fraction of the codec’s achievable maximum throttle range."
+    parts: [codec.normalised_throttle, codec.lt_delay]
+    view: line
+    draw: points
+    unit: "%"
+    min: 0
+    max: 100
+    thresholds: [{value: 80, colour: red}]
+    axisLabel: "Encoding Load Limiter"
+    overlays: [{part: codec.lt_delay, draw: line, axis: right, axisLabel: Delay, unit: s}]
+    tier: key
+    order: 10
+    note: "One series per processing service of the vDCM (label usertag), as in Grafana."
+  - id: codec-limiter
+    section: host-codec
+    title: "Encoding Load Limiter Non-normalized"
+    description: "Non-normalized throttle is codec-dependent and the same value can result a different throttling behavior depending on the codec."
+    parts: [codec.throttle, codec.lt_delay]
+    view: line
+    draw: points
+    unit: "%"
+    min: 0
+    max: 100
+    thresholds: [{value: 80, colour: red}]
+    axisLabel: "Encoding Load Limiter"
+    overlays: [{part: codec.lt_delay, draw: line, axis: right, axisLabel: Delay, unit: s}]
+    tier: key
+    order: 20
+    note: "One series per processing service of the vDCM (label usertag), as in Grafana."
+
+  # ======== vDCM: Packager (node), Grafana packager row "Node" ===================================================
+  - {id: pkgnode-drift, section: host-packager, title: "Packager Real-Time Behavior", parts: [app.packager_max_drift], view: line, unit: ms, min: 0, tier: key, order: 10}
+  - {id: pkgnode-encryption, section: host-packager, title: "Packager Encryption Delay", parts: [app.packager_encryption_start_delay, app.packager_encryption_end_delay], view: line, unit: ms, min: 0, tier: key, order: 20}
+  - {id: pkgnode-memory, section: host-packager, title: "Packager Memory Usage", parts: [process.packager_rss, process.packager_vms], view: line, unit: bytes, min: 0, tier: key, order: 30}
+
+  # ======== SMPTE ST 2022-6 (Grafana smpte2022): counters are events, gauges are lines ===============================
+  - {id: s22-max-frame-interval, section: smpte2022-frame-timing, title: "Maximum Frame Interval", parts: [smpte2022.max_frame_interval], view: line, unit: "", tier: key, order: 10}
+  - {id: s22-frame-jitter, section: smpte2022-frame-timing, title: "Frame Jitter", parts: [smpte2022.frame_jitter], view: line, unit: "", tier: key, order: 20}
+  - {id: s22-cum-frame-jitter, section: smpte2022-frame-timing, title: "Cumulative Frame Jitter", parts: [smpte2022.cumulative_frame_jitter], view: line, unit: "", tier: key, order: 30}
+  - {id: s22-sdi-dropped, section: smpte2022-sdi, title: "SDI Dropped Frames", parts: [smpte2022.sdi_dropped_frames], view: events, unit: dropped frames, min: 0, tier: key, order: 10}
+  - {id: s22-sdi-recovered, section: smpte2022-sdi, title: "Recovered SDI Frames", parts: [smpte2022.sdi_recovered_frames], view: events, unit: recovered frames, min: 0, tier: key, order: 20}
+  - {id: s22-queue-threshold, section: smpte2022-sdi, title: "Queue Threshold", parts: [smpte2022.queue_threshold], view: events, unit: threshold crossings, min: 0, tier: more, order: 30}
+  - {id: s22-queue-full, section: smpte2022-sdi, title: "Queue Full", parts: [smpte2022.queue_full], view: events, unit: queue-full events, min: 0, tier: key, order: 40}
+  - {id: s22-stc-resets, section: smpte2022-sdi, title: "STC Resets", parts: [smpte2022.stc_resets], view: events, unit: STC resets, min: 0, tier: key, order: 50}
+  - {id: s22-bec-main, section: smpte2022-rtp, title: "Missing Packets BEC Main", parts: [smpte2022.missing_bec_main], view: events, unit: missing packets, min: 0, tier: key, order: 10}
+  - {id: s22-udp-main, section: smpte2022-rtp, title: "Main UDP Drop", parts: [smpte2022.udp_drop_main], view: events, unit: UDP drops, min: 0, tier: key, order: 20}
+  - {id: s22-udp-backup, section: smpte2022-rtp, title: "Backup UDP Drop", parts: [smpte2022.udp_drop_backup], view: events, unit: UDP drops, min: 0, tier: key, order: 30}
+  - {id: s22-bec-backup, section: smpte2022-rtp, title: "Missing Packets BEC Backup", parts: [smpte2022.missing_bec_backup], view: events, unit: missing packets, min: 0, tier: key, order: 40}
+  - {id: s22-aec, section: smpte2022-rtp, title: "Missing Packets AEC", parts: [smpte2022.missing_aec], view: events, unit: missing packets, min: 0, tier: key, order: 50}
+  - {id: s22-valid-packets, section: smpte2022-rtp, title: "Valid Packet Count", parts: [smpte2022.valid_packets], view: line, unit: "packets/s", min: 0, tier: key, order: 60}
+  - {id: s22-path-diff, section: smpte2022-path, title: "Path Differential", parts: [smpte2022.path_diff], view: line, unit: "", min: 0, tier: key, order: 10}
+  - {id: s22-period-pd, section: smpte2022-path, title: "Period Path Differential", parts: [smpte2022.period_path_diff], view: line, unit: "", min: 0, tier: key, order: 20}
+  - {id: s22-max-pd, section: smpte2022-path, title: "Max Path Differential", parts: [smpte2022.max_path_diff], view: line, unit: "", tier: key, order: 30}
+  - {id: s22-win-err, section: smpte2022-path, title: "Max Error Outside Window", parts: [smpte2022.window_error], view: line, unit: "", tier: key, order: 40}
+  - {id: s22-queue-size, section: smpte2022-path, title: "Queue Size", parts: [smpte2022.queue_size], view: line, draw: points, unit: "", min: 0, tier: key, order: 50}
+  - {id: s22-too-late, section: smpte2022-path, title: "Too Late", parts: [smpte2022.too_late], view: events, unit: late packets, min: 0, tier: key, order: 60}
+  - {id: s22-reordered, section: smpte2022-merge, title: "Re-Ordered", parts: [smpte2022.reordered], view: events, unit: reordered packets, min: 0, tier: key, order: 10}
+  - {id: s22-duplicated, section: smpte2022-merge, title: "Duplicated", parts: [smpte2022.duplicated], view: events, unit: duplicate packets, min: 0, tier: key, order: 20}
+  - {id: s22-oor, section: smpte2022-merge, title: "Out Of Range", parts: [smpte2022.out_of_range], view: events, unit: out-of-range packets, min: 0, tier: key, order: 30}
+  - {id: s22-mismatch, section: smpte2022-merge, title: "Mismatch", parts: [smpte2022.mismatch], view: events, unit: mismatches, min: 0, tier: key, order: 40}
+
+  # ======== SMPTE ST 2110 (Grafana smpte2110) ======================================================================
+  - {id: s2110-frame-jitter, section: smpte2110-sdi, title: "Frame Jitter", parts: [smpte2110.frame_jitter], view: line, unit: "", tier: key, order: 10}
+  - {id: s2110-cum-jitter, section: smpte2110-sdi, title: "Cumulative Frame Jitter", parts: [smpte2110.cumulative_jitter], view: line, unit: "", tier: key, order: 20}
+  - {id: s2110-max-interval, section: smpte2110-sdi, title: "Maximum Frame Interval", parts: [smpte2110.max_frame_interval], view: line, unit: "", tier: key, order: 30}
+  - {id: s2110-stc-resets, section: smpte2110-sdi, title: "STC Resets", parts: [smpte2110.stc_resets], view: events, unit: STC resets, min: 0, tier: key, order: 40}
+  - {id: s2110-dropped-frames, section: smpte2110-video, title: "Dropped Frames", parts: [smpte2110.dropped_frames], view: events, unit: dropped frames, min: 0, tier: key, order: 10}
+  - {id: s2110-recovered-frames, section: smpte2110-video, title: "Recovered Frames", parts: [smpte2110.recovered_frames], view: events, unit: recovered frames, min: 0, tier: key, order: 20}
+  - {id: s2110-sync, section: smpte2110-sync, title: "Synchronization", parts: [smpte2110.sync], view: line, unit: "", tier: key, order: 10}
+  - {id: s2110-dropped-packets, section: smpte2110-sync, title: "Dropped Packets", parts: [smpte2110.dropped_packets], view: events, unit: dropped packets, min: 0, tier: key, order: 20}
+  - {id: s2110-missing-packets, section: smpte2110-sync, title: "Missing Packets", parts: [smpte2110.missing_packets], view: events, unit: missing packets, min: 0, tier: key, order: 30}
+  - {id: s2110-udp-main, section: smpte2110-essence, title: "Main UDP Drops", parts: [smpte2110.udp_drops_main], view: events, unit: UDP drops, min: 0, tier: key, order: 10}
+  - {id: s2110-udp-backup, section: smpte2110-essence, title: "Backup UDP Drops", parts: [smpte2110.udp_drops_backup], view: events, unit: UDP drops, min: 0, tier: key, order: 20}
+  - {id: s2110-valid-packets, section: smpte2110-essence, title: "RTP Valid Packet Count", parts: [smpte2110.valid_packets], view: line, unit: "packets/s", min: 0, tier: key, order: 30}
+  - {id: s2110-queue-full, section: smpte2110-essence, title: "Re-Alignment Queue Full", parts: [smpte2110.queue_full], view: events, unit: queue-full events, min: 0, tier: key, order: 40}
+  - {id: s2110-path-diff, section: smpte2110-reorder, title: "Path Differential", parts: [smpte2110.path_diff], view: line, unit: "", min: 0, tier: key, order: 10, note: "Grafana differences this gauge with clamp_min(x - x offset); a path differential is a level and is drawn as one."}
+  - {id: s2110-period-pd, section: smpte2110-reorder, title: "Period Path Differential", parts: [smpte2110.period_path_diff], view: line, unit: "", min: 0, tier: key, order: 20, note: "Drawn as a level, not as Grafana's per-step difference."}
+  - {id: s2110-max-pd, section: smpte2110-reorder, title: "Maximum Path Differential", parts: [smpte2110.max_path_diff], view: line, unit: "", tier: key, order: 30, note: "Drawn as a level, not as Grafana's per-step difference."}
+  - {id: s2110-bec-main, section: smpte2110-reorder, title: "Missing Packets BEC Main", parts: [smpte2110.missing_bec_main], view: events, unit: missing packets, min: 0, tier: key, order: 40}
+  - {id: s2110-bec-backup, section: smpte2110-reorder, title: "Missing Packets BEC Backup", parts: [smpte2110.missing_bec_backup], view: events, unit: missing packets, min: 0, tier: key, order: 50}
+  - {id: s2110-aec, section: smpte2110-reorder, title: "Missing Packets AEC", parts: [smpte2110.missing_aec], view: events, unit: missing packets, min: 0, tier: key, order: 60}
+  - {id: s2110-win-err, section: smpte2110-reorder, title: "Max Error Outside Window", parts: [smpte2110.window_error], view: line, unit: "", tier: key, order: 70, note: "Drawn as a level, not as Grafana's per-step difference."}
+  - {id: s2110-oor, section: smpte2110-reorder, title: "Out of Range", parts: [smpte2110.out_of_range], view: events, unit: out-of-range packets, min: 0, tier: key, order: 80}
+  - {id: s2110-queue-size, section: smpte2110-reorder, title: "ReOrder Queue Size", parts: [smpte2110.queue_size], view: line, draw: points, unit: "", min: 0, tier: key, order: 90}
+  - {id: s2110-too-late, section: smpte2110-reorder, title: "Too Late", parts: [smpte2110.too_late], view: events, unit: late packets, min: 0, tier: key, order: 100}
+  - {id: s2110-mismatch, section: smpte2110-reorder, title: "Mismatch", parts: [smpte2110.mismatch], view: events, unit: mismatches, min: 0, tier: key, order: 110}
+  - {id: s2110-duplicated, section: smpte2110-reorder, title: "Duplicated", parts: [smpte2110.duplicated], view: events, unit: duplicate packets, min: 0, tier: key, order: 120}
+  - {id: s2110-reordered, section: smpte2110-reorder, title: "Re-Ordered", parts: [smpte2110.reordered], view: events, unit: reordered packets, min: 0, tier: key, order: 130}
+  - {id: s2110-frame-counter-errors, section: smpte2110-jpegxs, title: "Frame Counter Errors", parts: [smpte2110.frame_counter_errors], view: events, unit: frame counter errors, min: 0, tier: key, order: 10, note: "Grafana draws this counter a second time as 'Packet Counter Errors' (a copy of the same query); it is shown once."}
+
+  # ======== vDCM level: TS over HTTP, scrambling proxies, realignment ================================================
+  - {id: tsohttp-bitrate, section: tsohttp-output, title: "Output Bitrate", parts: [tsohttp.bitrate], view: line, unit: "bit/s", min: 0, tier: key, order: 10}
+  - {id: tsohttp-successes, section: tsohttp-output, title: "Successful Transmissions Rate", parts: [tsohttp.successes], view: line, unit: "transmissions/min", min: 0, tier: key, order: 20, note: "Grafana multiplies the main connection by 80 and the backup by 60; both are per minute (x60) here."}
+  - {id: tsohttp-dropped, section: tsohttp-errors, title: "Dropped Transmissions", parts: [tsohttp.drops], view: events, unit: dropped transmissions, min: 0, tier: key, order: 10}
+  - {id: tsohttp-failed, section: tsohttp-errors, title: "Failed Transmissions", parts: [tsohttp.failures], view: events, unit: failed transmissions, min: 0, tier: key, order: 20}
+  - {id: tsohttp-retried, section: tsohttp-errors, title: "Retried Transmissions", parts: [tsohttp.retries], view: events, unit: retried transmissions, min: 0, tier: key, order: 30}
+  - {id: scramble-emmg, section: scramble-proxies, title: "EMMg Proxy status", parts: [scramble.emmg_status], view: state, unit: "", tier: key, order: 10}
+  - {id: scramble-ecmg, section: scramble-proxies, title: "ECMg Proxy status", parts: [scramble.ecmg_status], view: state, unit: "", tier: key, order: 20}
+  - {id: realignment-delay, section: realignment, title: "Delay / offset TS", parts: [realignment.delay, realignment.pcr_offset, realignment.delta], view: line, unit: "s", tier: key, order: 10}
+
+unlisted:
+  - {metric: app.thread_pools, reason: "every thread-pool statistic in one metric with mixed units; the XGress load and drift metrics draw them with their units"}
+  - {metric: app.mfp_thread_pools, reason: "same shape as app.thread_pools for the processing pools; Grafana does not draw it"}

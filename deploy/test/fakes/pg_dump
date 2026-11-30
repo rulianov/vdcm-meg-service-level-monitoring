@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+out=""; while [ $# -gt 0 ]; do [ "$1" = -f ] && out="$2"; shift; done
+echo "pg_dump" >> "${FAKE_STATE:?}/events"
+if [ -n "${FAKE_PGDUMP_FAIL:-}" ]; then echo PGDMP-partial > "$out"; echo "pg_dump: error: connection lost" >&2; exit 1; fi
+printf 'PGDMP\nfake-%s\n' "$RANDOM$RANDOM" > "$out"

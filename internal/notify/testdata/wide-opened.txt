@@ -1,0 +1,18 @@
+MAJOR - SRT input link lost
+
+WHAT HAPPENED
+SRT input link lost on vdcm-lab-1 > Output TS 3, affecting 1 service. Open
+since 11:53 UTC (7 min ago).
+
+NEXT STEP
+Open the alarm to see what is affected and acknowledge it.
+https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000001
+
+DETAILS
+Where:     vdcm-lab-1 > Output TS 3
+Services:  News HD
+Since:     11:53 UTC (7 min ago)
+
+--
+Rule: Critical to NOC | Ref d-opened
+Sent 12:00 UTC (times are UTC) | Service Health Monitor

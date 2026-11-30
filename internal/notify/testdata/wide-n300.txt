@@ -1,0 +1,166 @@
+CRITICAL - 300 alarms
+
+WHAT HAPPENED
+300 alarms opened: 60 Critical, 60 Major, 60 Minor, 60 Warning, 60 Info.
+
+NEXT STEP
+Open the alarm list to see what is affected and acknowledge the alarms.
+https://monitor.example.com/alarms
+
+ALARMS (300)
+
+ 1. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 1
+    Services: Service 000, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000500
+
+ 2. [CRITICAL] SRT input link lost
+    Where:    vdcm-lab-1 > Output TS 2
+    Services: Service 001, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000501
+
+ 3. [CRITICAL] Packet loss high
+    Where:    vdcm-lab-1 > Output TS 3
+    Services: Service 002, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000502
+
+ 4. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 16
+    Services: Service 015, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000515
+
+ 5. [CRITICAL] SRT input link lost
+    Where:    vdcm-lab-1 > Output TS 17
+    Services: Service 016, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000516
+
+ 6. [CRITICAL] Packet loss high
+    Where:    vdcm-lab-1 > Output TS 18
+    Services: Service 017, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000517
+
+ 7. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 31
+    Services: Service 030, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000530
+
+ 8. [CRITICAL] SRT input link lost
+    Where:    vdcm-lab-1 > Output TS 32
+    Services: Service 031, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000531
+
+ 9. [CRITICAL] Packet loss high
+    Where:    vdcm-lab-1 > Output TS 33
+    Services: Service 032, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000532
+
+10. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 46
+    Services: Service 045, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000545
+
+11. [CRITICAL] SRT input link lost
+    Where:    vdcm-lab-1 > Output TS 47
+    Services: Service 046, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000546
+
+12. [CRITICAL] Packet loss high
+    Where:    vdcm-lab-1 > Output TS 48
+    Services: Service 047, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000547
+
+13. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 61
+    Services: Service 060, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000560
+
+14. [CRITICAL] SRT input link lost
+    Where:    vdcm-lab-1 > Output TS 62
+    Services: Service 061, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000561
+
+15. [CRITICAL] Packet loss high
+    Where:    vdcm-lab-1 > Output TS 63
+    Services: Service 062, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000562
+
+16. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 76
+    Services: Service 075, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000575
+
+17. [CRITICAL] SRT input link lost
+    Where:    vdcm-lab-1 > Output TS 77
+    Services: Service 076, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000576
+
+18. [CRITICAL] Packet loss high
+    Where:    vdcm-lab-1 > Output TS 78
+    Services: Service 077, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000577
+
+19. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 91
+    Services: Service 090, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000590
+
+20. [CRITICAL] SRT input link lost
+    Where:    vdcm-lab-1 > Output TS 92
+    Services: Service 091, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000591
+
+21. [CRITICAL] Packet loss high
+    Where:    vdcm-lab-1 > Output TS 93
+    Services: Service 092, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000592
+
+22. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 106
+    Services: Service 105, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000605
+
+23. [CRITICAL] SRT input link lost
+    Where:    vdcm-lab-1 > Output TS 107
+    Services: Service 106, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000606
+
+24. [CRITICAL] Packet loss high
+    Where:    vdcm-lab-1 > Output TS 108
+    Services: Service 107, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000607
+
+25. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 121
+    Services: Service 120, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000620
+
+... and 275 more
+
+--
+Rule: Everything | Ref d-n300
+Sent 12:00 UTC (times are UTC) | Service Health Monitor

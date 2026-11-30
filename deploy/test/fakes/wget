@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# VictoriaMetrics snapshot API double: state in $FAKE_STATE/snaps.
+S="${FAKE_STATE:?}"; url="${@: -1}"; echo "wget $url" >> "$S/events"
+[ -z "${FAKE_VM_DOWN:-}" ] || exit 1
+case "$url" in
+  */snapshot/create) n="20261113$(printf '%06d' "$(( $(wc -l < "$S/snaps" 2>/dev/null || echo 0) + 1 ))")-A$RANDOM"; echo "$n" >> "$S/snaps"; printf '{"status":"ok","snapshot":"%s"}' "$n" ;;
+  */snapshot/list) printf '{"status":"ok","snapshots":[%s]}' "$(sed 's/.*/"&"/' "$S/snaps" | paste -sd, -)" ;;
+  */snapshot/delete*) s="${url##*snapshot=}"; grep -vx "$s" "$S/snaps" > "$S/snaps.new" || true; mv "$S/snaps.new" "$S/snaps"; echo "deleted $s" >> "$S/events"; printf '{"status":"ok"}' ;;
+  *) exit 1 ;;
+esac

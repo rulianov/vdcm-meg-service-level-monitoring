@@ -1,0 +1,237 @@
+{
+  "stages": [
+    {
+      "index": 1,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "dev-1",
+            "name": "Transcoder",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "x-srcA",
+                "vdcmId": "dev-1",
+                "vdcmName": "Transcoder",
+                "kind": "source",
+                "label": "IN 239.20.0.2:5000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ],
+          "blocks": [
+            {
+              "id": "x-proc",
+              "type": "abr",
+              "label": "ABR transcode ×2",
+              "health": "OK",
+              "detail": {
+                "family": "abr",
+                "ladder": [
+                  "1280x720p25 @ 3000 kbps",
+                  "1920x1080p25 @ 6000 kbps"
+                ],
+                "name": "UCX",
+                "processingType": "ABR",
+                "profiles": 2
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:proc:x-proc"
+            },
+            {
+              "id": "x-pkg",
+              "type": "packager",
+              "label": "Packager DASH + HLS",
+              "health": "OK",
+              "detail": {
+                "formats": [
+                  "DASH",
+                  "HLS"
+                ],
+                "name": "origin"
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:proc:x-proc"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "x-srt",
+                "vdcmId": "dev-1",
+                "vdcmName": "Transcoder",
+                "kind": "output_ts",
+                "label": "OUT SRT listener :34003",
+                "protocol": "SRT"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "processed",
+                "lane": "lane:proc:x-proc",
+                "profile": {
+                  "id": "x-prof1",
+                  "name": "VideoProfile#2",
+                  "label": "720p25 @ 3 Mb/s",
+                  "width": 1280,
+                  "height": 720,
+                  "frameRate": "25",
+                  "kbps": 3000,
+                  "codec": "H264"
+                }
+              }
+            },
+            {
+              "entity": {
+                "entityId": "x-ts",
+                "vdcmId": "dev-1",
+                "vdcmName": "Transcoder",
+                "kind": "output_ts",
+                "label": "OUT 235.1.1.1:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "processed",
+                "lane": "lane:proc:x-proc",
+                "profile": {
+                  "id": "x-prof0",
+                  "name": "VideoProfile#1",
+                  "label": "1080p25 @ 6 Mb/s",
+                  "width": 1920,
+                  "height": 1080,
+                  "frameRate": "25",
+                  "kbps": 6000,
+                  "codec": "H264"
+                },
+                "packagers": [
+                  "x-pkg"
+                ]
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:proc:x-proc",
+              "kind": "processed",
+              "label": "ABR transcode ×2 · UCX",
+              "summary": "2 outputs · 2 rungs",
+              "inputs": [
+                "x-srcA"
+              ],
+              "blocks": [
+                "x-proc"
+              ],
+              "outputs": [
+                "x-ts",
+                "x-srt"
+              ],
+              "packagers": [
+                "x-pkg"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "d:x-proc\u003ex-pkg",
+      "fromEntity": "x-proc",
+      "toEntity": "x-pkg",
+      "protocol": "",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "processed",
+      "lane": "lane:proc:x-proc"
+    },
+    {
+      "id": "d:x-proc\u003ex-srt",
+      "fromEntity": "x-proc",
+      "toEntity": "x-srt",
+      "protocol": "SRT",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "processed",
+      "lane": "lane:proc:x-proc"
+    },
+    {
+      "id": "d:x-proc\u003ex-ts",
+      "fromEntity": "x-proc",
+      "toEntity": "x-ts",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "processed",
+      "lane": "lane:proc:x-proc"
+    },
+    {
+      "id": "d:x-srcA\u003ex-proc",
+      "fromEntity": "x-srcA",
+      "toEntity": "x-proc",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "processed",
+      "lane": "lane:proc:x-proc"
+    }
+  ],
+  "unresolved": [],
+  "loopbacks": [
+    {
+      "id": "lb:x-pkg\u003eh-src",
+      "side": "output",
+      "output": {
+        "entityId": "x-pkg",
+        "vdcmId": "dev-1",
+        "vdcmName": "Transcoder",
+        "kind": "packager",
+        "label": "PKG origin"
+      },
+      "input": {
+        "entityId": "h-src",
+        "vdcmId": "dev-1",
+        "vdcmName": "Transcoder",
+        "kind": "source",
+        "label": "IN HLS :20002",
+        "protocol": "HLS"
+      },
+      "address": "HTTP https://cdn.example.net/hls/news24.m3u8",
+      "services": [
+        {
+          "id": "svc-check",
+          "name": "News 24 check"
+        }
+      ]
+    }
+  ]
+}

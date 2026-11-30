@@ -1,0 +1,21 @@
+# links (0)
+
+# services (3)
+service "prog-00" devices=dev-02 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-02:output_ts:HTTP :0
+  output_ts dev-02:output_ts:SRT :26000
+  source dev-02:source:SRT listener :20000
+service "prog-02" devices=dev-01 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-01:output_ts:HTTP :0
+  output_ts dev-01:output_ts:SRT :26000
+  source dev-01:source:SRT listener :20000
+service "prog-05" devices=dev-01,dev-02 stages=1 twins=1 receivers=0 segments=2
+  output_ts dev-01:output_ts:HTTP :0
+  output_ts dev-02:output_ts:HTTP :0
+  source dev-01:source:SRT listener :20000
+  source dev-02:source:SRT listener :20000
+# inputs (resolved=0 resolved_weak=0 receive_only=0 ambiguous=0 unresolved_upstream=0 loopback=0 origin=4)
+origin               dev-01:source:SRT listener :20000
+origin               dev-01:source:source :25001
+origin               dev-02:source:SRT listener :20000
+origin               dev-02:source:source :25001

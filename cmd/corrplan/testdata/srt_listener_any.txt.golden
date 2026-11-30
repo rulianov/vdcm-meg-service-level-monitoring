@@ -1,0 +1,21 @@
+corrplan: dry run of redundancy_model=groups against the stored services (read only: nothing is written, no device is contacted)
+
+SUMMARY
+  services                          before 4   after 4
+  kept, members unchanged           4
+  kept, members changed (id kept)   0   members gained 0, lost 0
+  created                           0   (0 members), without a clear reason 0
+  retired                           0   forwarded 0, WITHOUT a forward 0
+  backup relations                  before 0   after 0   (0 added, 0 removed)
+  redundancy groups                 none
+  group states from the live flags  none
+  paths (groups graph v3)           same 4, changed 0, new 0, not built 0
+RESULT: OK, nothing stops the switch (every retire has a forward, every create has a reason, every path builds)
+
+SERVICES WITH A CHANGE, A GROUP OR A RELATION (0)
+
+SERVICES WITHOUT ANY OF THESE: membership and path stay as they are (4)
+  = "prog-02" #<id>  members 10  path: same
+  = "prog-06" #<id>  members 7  path: same
+  = "prog-07" #<id>  members 7  path: same
+  = "prog-07" #<id>  members 3  path: same

@@ -1,0 +1,294 @@
+{
+  "stages": [
+    {
+      "index": 1,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "dev-0",
+            "name": "Gateway",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "g-src",
+                "vdcmId": "dev-0",
+                "vdcmName": "Gateway",
+                "kind": "source",
+                "label": "IN 239.20.0.1:5000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:g-in",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "g-ts",
+                "vdcmId": "dev-0",
+                "vdcmName": "Gateway",
+                "kind": "output_ts",
+                "label": "OUT 239.20.0.2:5000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough"
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output",
+              "inputs": [
+                "g-src"
+              ],
+              "blocks": [
+                "blk:passthrough:g-in"
+              ],
+              "outputs": [
+                "g-ts"
+              ],
+              "packagers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "dev-1",
+            "name": "Transcoder",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "x-src",
+                "vdcmId": "dev-1",
+                "vdcmName": "Transcoder",
+                "kind": "source",
+                "label": "IN 239.20.0.2:5000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:x-in",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            },
+            {
+              "id": "blk:protocol_conversion:x-in",
+              "type": "protocol_conversion",
+              "label": "Protocol conversion UDP → SRT",
+              "health": "OK",
+              "detail": {
+                "from": [
+                  "UDP"
+                ],
+                "to": [
+                  "SRT"
+                ]
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "x-ts",
+                "vdcmId": "dev-1",
+                "vdcmName": "Transcoder",
+                "kind": "output_ts",
+                "label": "OUT SRT listener :34003",
+                "protocol": "SRT"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough",
+                "converted": true
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output · protocol conversion",
+              "inputs": [
+                "x-src"
+              ],
+              "blocks": [
+                "blk:passthrough:x-in",
+                "blk:protocol_conversion:x-in"
+              ],
+              "outputs": [
+                "x-ts"
+              ],
+              "packagers": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "d:blk:passthrough:g-in\u003eg-ts",
+      "fromEntity": "blk:passthrough:g-in",
+      "toEntity": "g-ts",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:passthrough:x-in\u003eblk:protocol_conversion:x-in",
+      "fromEntity": "blk:passthrough:x-in",
+      "toEntity": "blk:protocol_conversion:x-in",
+      "protocol": "",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:protocol_conversion:x-in\u003ex-ts",
+      "fromEntity": "blk:protocol_conversion:x-in",
+      "toEntity": "x-ts",
+      "protocol": "SRT",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:g-src\u003eblk:passthrough:g-in",
+      "fromEntity": "g-src",
+      "toEntity": "blk:passthrough:g-in",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:x-src\u003eblk:passthrough:x-in",
+      "fromEntity": "x-src",
+      "toEntity": "blk:passthrough:x-in",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "x:g-ts\u003ex-src",
+      "fromEntity": "g-ts",
+      "toEntity": "x-src",
+      "protocol": "UDP",
+      "label": "239.20.0.2:5000",
+      "active": true,
+      "health": "OK",
+      "linkId": "l-gx",
+      "ambiguous": false
+    }
+  ],
+  "unresolved": [],
+  "loopbacks": [
+    {
+      "id": "lb:x-ts\u003er-src",
+      "side": "output",
+      "output": {
+        "entityId": "x-ts",
+        "vdcmId": "dev-1",
+        "vdcmName": "Transcoder",
+        "kind": "output_ts",
+        "label": "OUT SRT listener :34003",
+        "protocol": "SRT"
+      },
+      "input": {
+        "entityId": "r-src",
+        "vdcmId": "dev-1",
+        "vdcmName": "Transcoder",
+        "kind": "source",
+        "label": "IN SRT caller :20001",
+        "protocol": "SRT"
+      },
+      "address": "SRT 192.0.2.27:34003",
+      "services": [
+        {
+          "id": "svc-return",
+          "name": "News 24 return"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Test double for ssh: "the host" is this machine. Options and the host name are dropped; a single command string runs
+# through bash -c, several words run as they are (bash -s -- args reads the script from stdin, as with the real ssh).
+echo "ssh $*" >> "${FAKE_STATE:?}/ssh.log"
+while [ "${1:-}" = -o ]; do shift 2; done
+shift   # the host
+if [ $# -eq 1 ]; then exec bash -c "$1"; fi
+exec "$@"

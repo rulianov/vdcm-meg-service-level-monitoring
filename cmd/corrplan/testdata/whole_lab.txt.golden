@@ -1,0 +1,291 @@
+corrplan: dry run of redundancy_model=groups against the stored services (read only: nothing is written, no device is contacted)
+
+SUMMARY
+  services                          before 106   after 108
+  kept, members unchanged           99
+  kept, members changed (id kept)   7   members gained 14, lost 28
+  created                           2   (18 members), without a clear reason 0
+  retired                           0   forwarded 0, WITHOUT a forward 0
+  backup relations                  before 1   after 4   (3 added, 0 removed)
+  redundancy groups                 total 13: input_ts 11, out_alternate 1, svc_alternate 1
+  group states from the live flags  total 13: unknown 13
+  paths (groups graph v3)           same 99, changed 7, new 2, not built 0
+RESULT: OK, nothing stops the switch (every retire has a forward, every create has a reason, every path builds)
+
+SERVICES WITH A CHANGE, A GROUP OR A RELATION (9)
+
++ "prog-05" (new)  CREATE  members 7
+    devices: dev-11, dev-13
+    why created (clear reason): split off prog-168 #<id>: 7 of its members (2 delivery) are now a service of their own; the legacy model joined them through backup edges
+    path: new (0 groups, 0 legs)
+
+~ "prog-06" #<id>  KEEP  members 11 -> 11
+    devices: dev-11, dev-13
+    members lost (1):
+      dev-13:source:233.30.1.4:50000 (Data1) (source)
+    members gained (1):
+      dev-13:source:233.30.1.4:50000 (Data1) (leg)
+    backup services before: none
+    backup services after:  prog-05 (ts_backup, backup) [added]
+    path: changed (1 groups, 2 legs)
+      + stage 2 dev-13 group <uuid>:input_ts level=input_ts selection=select mode="Floating"
+      + stage 2 dev-13 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=true upstream=in_service
+      + stage 2 dev-13 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=external
+    group input_ts (select, Floating, edges) owner dev-13:source:233.30.1.3:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-13:source:233.30.1.3:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-13:source:233.30.1.4:50000 (Data1)  [standby; in the service]
+
+~ "prog-12" #<id>  KEEP  members 22 -> 22
+    devices: dev-07, dev-08, dev-09, dev-10
+    members lost (2):
+      dev-07:source:234.1.2.1:50000 (Data2) (source)
+      dev-08:source:234.1.2.1:50000 (Data2) (source)
+    members gained (2):
+      dev-07:source:234.1.2.1:50000 (Data2) (leg)
+      dev-08:source:234.1.2.1:50000 (Data2) (leg)
+    path: changed (2 groups, 4 legs)
+      + stage 2 dev-07 group <uuid>:input_ts level=input_ts selection=select mode="Revertive"
+      + stage 2 dev-07 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=true upstream=in_service
+      + stage 2 dev-07 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=in_service
+      + stage 2 dev-08 group <uuid>:input_ts level=input_ts selection=select mode="Revertive"
+      + stage 2 dev-08 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=false upstream=in_service
+      + stage 2 dev-08 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=in_service
+    group input_ts (select, Revertive, edges) owner dev-08:source:234.1.2.1:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-08:source:234.1.2.1:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-08:source:234.1.2.1:50000 (Data2)  [standby; in the service]
+    group input_ts (select, Revertive, edges) owner dev-07:source:234.1.2.1:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-07:source:234.1.2.1:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-07:source:234.1.2.1:50000 (Data2)  [standby; in the service]
+
+~ "prog-16" #<id>  KEEP  members 20 -> 20
+    devices: dev-07, dev-08, dev-09, dev-10
+    members lost (2):
+      dev-07:source:234.1.4.1:50000 (Data2) (source)
+      dev-08:source:234.1.4.1:50000 (Data2) (source)
+    members gained (2):
+      dev-07:source:234.1.4.1:50000 (Data2) (leg)
+      dev-08:source:234.1.4.1:50000 (Data2) (leg)
+    path: changed (2 groups, 4 legs)
+      + stage 2 dev-07 group <uuid>:input_ts level=input_ts selection=select mode="Revertive"
+      + stage 2 dev-07 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=true upstream=in_service
+      + stage 2 dev-07 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=in_service
+      + stage 2 dev-08 group <uuid>:input_ts level=input_ts selection=select mode="Revertive"
+      + stage 2 dev-08 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=false upstream=in_service
+      + stage 2 dev-08 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=in_service
+    group input_ts (select, Revertive, edges) owner dev-08:source:234.1.4.1:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-08:source:234.1.4.1:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-08:source:234.1.4.1:50000 (Data2)  [standby; in the service]
+    group input_ts (select, Revertive, edges) owner dev-07:source:234.1.4.1:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-07:source:234.1.4.1:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-07:source:234.1.4.1:50000 (Data2)  [standby; in the service]
+
+~ "prog-168" #<id>  KEEP  members 31 -> 17
+    devices: dev-11, dev-13
+    services split off it: prog-05, prog-70
+    members lost (19):
+      dev-11:input_service:prog-05 (input)
+      dev-11:input_service:prog-70 (input)
+      dev-11:output_service:prog-05 (output)
+      dev-11:output_service:prog-70 (output)
+      dev-11:output_service:prog-70 (output)
+      dev-11:output_ts:SRT :26006 (output_ts)
+      dev-11:output_ts:UDP 233.30.1.4:50000 (output_ts)
+      dev-11:output_ts:UDP 233.31.1.8:50000 (output_ts)
+      dev-11:processing_service:prog-05 (processing)
+      dev-11:processing_service:prog-70 (processing)
+      dev-11:source:source :25003 (source)
+      dev-11:source:source :25006 (source)
+      ... 7 more
+    members gained (5):
+      dev-13:input_service:prog-05 (leg)
+      dev-13:input_service:prog-70 (leg)
+      dev-13:source:233.30.1.4:50000 (Data1) (leg)
+      dev-13:source:233.31.1.8:50000 (Data1) (leg)
+      dev-13:source:SRT caller 10.200.0.27:55012 (leg)
+    backup services before: prog-172 (ts_backup, backup)
+    backup services after:  prog-05 (svc_backup, backup) [added]; prog-172 (ts_backup, backup); prog-70 (out_alternate, backup) [added]
+    path: changed (3 groups, 6 legs)
+      - stage 1 dev-11 input "IN TSFILE :25003" role=main active=true
+      - stage 1 dev-11 input "IN TSFILE :25006" role=main active=true
+      - stage 2 dev-13 input "IN 233.31.1.8:50000" role=main active=true
+      + stage 2 dev-13 input "IN 233.31.1.8:50000" role=backup active=false
+      + stage 2 dev-13 group <uuid>:input_ts level=input_ts selection=select mode="Floating"
+      + stage 2 dev-13 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=true upstream=in_service
+      + stage 2 dev-13 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=external
+      + stage 2 dev-13 group <uuid>:svc_alternate level=svc_alternate selection=select mode=""
+      + stage 2 dev-13 group <uuid>:svc_alternate leg 0 role=main entity=<uuid> via=<uuid> active=true upstream=in_service
+      + stage 2 dev-13 group <uuid>:svc_alternate leg 1 role=backup entity=<uuid> via=<uuid> active=false upstream=external
+      + stage 2 dev-13 group <uuid>:out_alternate level=out_alternate selection=select mode=""
+      + stage 2 dev-13 group <uuid>:out_alternate leg 0 role=main entity=<uuid> via= active=true upstream=none
+      ... 1 more lines
+    group svc_alternate (select, mode not stated, edges) owner dev-13:processing_service:prog-168  state unknown [rest]
+      leg 0 main      #0 dev-13:input_service:prog-168  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-13:input_service:prog-05  [standby; in the service]
+    group input_ts (select, Floating, edges) owner dev-13:source:SRT caller 10.200.0.27:55010  state unknown [rest]
+      leg 0 main      #0 dev-13:source:SRT caller 10.200.0.27:55010  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-13:source:SRT caller 10.200.0.27:55012  [standby; in the service]
+    group out_alternate (select, mode not stated, edges) owner dev-13:output_service:prog-168  state unknown [rest]
+      leg 0 main      #0 dev-13:processing_service:prog-168  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-13:input_service:prog-70  [standby; in the service]
+
+~ "prog-17" #<id>  KEEP  members 5 -> 5
+    devices: dev-03
+    members lost (1):
+      dev-03:source:SRT caller 10.200.0.35:10004 (source)
+    members gained (1):
+      dev-03:source:SRT caller 10.200.0.35:10004 (leg)
+    path: changed (1 groups, 2 legs)
+      + stage 1 dev-03 group <uuid>:input_ts level=input_ts selection=select mode="Floating"
+      + stage 1 dev-03 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=true upstream=none
+      + stage 1 dev-03 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=none
+    group input_ts (select, Floating, edges) owner dev-03:source:SRT caller 10.200.0.36:10004  state unknown [rest]
+      leg 0 main      #0 dev-03:source:SRT caller 10.200.0.36:10004  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-03:source:SRT caller 10.200.0.35:10004  [standby; in the service]
+
+~ "prog-22" #<id>  KEEP  members 22 -> 22
+    devices: dev-07, dev-08, dev-09, dev-10
+    members lost (2):
+      dev-07:source:234.1.1.1:50000 (Data2) (source)
+      dev-08:source:234.1.1.1:50000 (Data2) (source)
+    members gained (2):
+      dev-07:source:234.1.1.1:50000 (Data2) (leg)
+      dev-08:source:234.1.1.1:50000 (Data2) (leg)
+    path: changed (2 groups, 4 legs)
+      + stage 2 dev-07 group <uuid>:input_ts level=input_ts selection=select mode="Revertive"
+      + stage 2 dev-07 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=true upstream=in_service
+      + stage 2 dev-07 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=in_service
+      + stage 2 dev-08 group <uuid>:input_ts level=input_ts selection=select mode="Revertive"
+      + stage 2 dev-08 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=false upstream=in_service
+      + stage 2 dev-08 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=in_service
+    group input_ts (select, Revertive, edges) owner dev-08:source:234.1.1.1:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-08:source:234.1.1.1:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-08:source:234.1.1.1:50000 (Data2)  [standby; in the service]
+    group input_ts (select, Revertive, edges) owner dev-07:source:234.1.1.1:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-07:source:234.1.1.1:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-07:source:234.1.1.1:50000 (Data2)  [standby; in the service]
+
+~ "prog-23" #<id>  KEEP  members 23 -> 23
+    devices: dev-07, dev-08, dev-09, dev-10
+    members lost (1):
+      dev-08:source:234.1.3.1:50000 (Data2) (source)
+    members gained (1):
+      dev-08:source:234.1.3.1:50000 (Data2) (leg)
+    path: changed (2 groups, 4 legs)
+      + stage 2 dev-07 group <uuid>:input_ts level=input_ts selection=select mode="Revertive"
+      + stage 2 dev-07 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=true upstream=in_service
+      + stage 2 dev-07 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=in_service
+      + stage 2 dev-08 group <uuid>:input_ts level=input_ts selection=select mode="Revertive"
+      + stage 2 dev-08 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=false upstream=in_service
+      + stage 2 dev-08 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=in_service
+    group input_ts (select, Revertive, edges) owner dev-07:source:234.1.3.1:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-07:source:234.1.3.1:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-07:source:234.1.3.1:50000 (Data2)  [standby; in the service]
+    group input_ts (select, Revertive, edges) owner dev-08:source:234.1.3.1:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-08:source:234.1.3.1:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-08:source:234.1.3.1:50000 (Data2)  [standby; in the service]
+
++ "prog-70" (new)  CREATE  members 11
+    devices: dev-11, dev-13
+    why created (clear reason): split off prog-168 #<id>: 11 of its members (6 delivery) are now a service of their own; the legacy model joined them through backup edges
+    path: new (0 groups, 0 legs)
+
+SERVICES WITHOUT ANY OF THESE: membership and path stay as they are (99)
+  = "prog-02" #<id>  members 5  path: same
+  = "prog-02" #<id>  members 9  path: same
+  = "prog-04" #<id>  members 7  path: same
+  = "prog-04" #<id>  members 7  path: same
+  = "prog-05" #<id>  members 7  path: same
+  = "prog-06" #<id>  members 7  path: same
+  = "prog-07" #<id>  members 15  path: same
+  = "prog-07" #<id>  members 12  path: same
+  = "prog-08" #<id>  members 8  path: same
+  = "prog-08" #<id>  members 6  path: same
+  = "prog-102" #<id>  members 4  path: same
+  = "prog-104" #<id>  members 4  path: same
+  = "prog-106" #<id>  members 4  path: same
+  = "prog-11" #<id>  members 10  path: same
+  = "prog-11" #<id>  members 7  path: same
+  = "prog-11" #<id>  members 3  path: same
+  = "prog-112" #<id>  members 4  path: same
+  = "prog-114" #<id>  members 4  path: same
+  = "prog-115" #<id>  members 5  path: same
+  = "prog-115" #<id>  members 10  path: same
+  = "prog-118" #<id>  members 4  path: same
+  = "prog-118" #<id>  members 4  path: same
+  = "prog-12" #<id>  members 7  path: same
+  = "prog-12" #<id>  members 3  path: same
+  = "prog-124" #<id>  members 4  path: same
+  = "prog-128" #<id>  members 4  path: same
+  = "prog-129" #<id>  members 4  path: same
+  = "prog-132" #<id>  members 4  path: same
+  = "prog-135" #<id>  members 4  path: same
+  = "prog-135" #<id>  members 4  path: same
+  = "prog-136" #<id>  members 4  path: same
+  = "prog-141" #<id>  members 4  path: same
+  = "prog-143" #<id>  members 4  path: same
+  = "prog-147" #<id>  members 4  path: same
+  = "prog-149" #<id>  members 4  path: same
+  = "prog-150" #<id>  members 5  path: same
+  = "prog-150" #<id>  members 7  path: same
+  = "prog-153" #<id>  members 4  path: same
+  = "prog-153" #<id>  members 4  path: same
+  = "prog-154" #<id>  members 4  path: same
+  = "prog-154" #<id>  members 4  path: same
+  = "prog-156" #<id>  members 4  path: same
+  = "prog-162" #<id>  members 4  path: same
+  = "prog-162" #<id>  members 4  path: same
+  = "prog-168" #<id>  members 5  path: same
+  = "prog-170" #<id>  members 5  path: same
+  = "prog-170" #<id>  members 7  path: same
+  = "prog-172" #<id>  members 9  path: same
+  = "prog-172" #<id>  members 5  path: same
+  = "prog-175" #<id>  members 4  path: same
+  = "prog-175" #<id>  members 4  path: same
+  = "prog-177" #<id>  members 5  path: same
+  = "prog-177" #<id>  members 7  path: same
+  = "prog-180" #<id>  members 4  path: same
+  = "prog-182" #<id>  members 4  path: same
+  = "prog-183" #<id>  members 4  path: same
+  = "prog-19" #<id>  members 10  path: same
+  = "prog-19" #<id>  members 5  path: same
+  = "prog-195" #<id>  members 4  path: same
+  = "prog-195" #<id>  members 4  path: same
+  = "prog-196" #<id>  members 4  path: same
+  = "prog-196" #<id>  members 4  path: same
+  = "prog-20" #<id>  members 10  path: same
+  = "prog-20" #<id>  members 5  path: same
+  = "prog-201" #<id>  members 15  path: same
+  = "prog-21" #<id>  members 7  path: same
+  = "prog-21" #<id>  members 10  path: same
+  = "prog-215" #<id>  members 13  path: same
+  = "prog-220" #<id>  members 11  path: same
+  = "prog-23" #<id>  members 4  path: same
+  = "prog-23" #<id>  members 4  path: same
+  = "prog-38" #<id>  members 4  path: same
+  = "prog-39" #<id>  members 4  path: same
+  = "prog-39" #<id>  members 7  path: same
+  = "prog-40" #<id>  members 32  path: same
+  = "prog-41" #<id>  members 4  path: same
+  = "prog-46" #<id>  members 4  path: same
+  = "prog-46" #<id>  members 4  path: same
+  = "prog-68" #<id>  members 7  path: same
+  = "prog-68" #<id>  members 7  path: same
+  = "prog-70" #<id>  members 5  path: same
+  = "prog-72" #<id>  members 4  path: same
+  = "prog-74" #<id>  members 4  path: same
+  = "prog-81" #<id>  members 4  path: same
+  = "prog-83" #<id>  members 7  path: same
+  = "prog-83" #<id>  members 5  path: same
+  = "prog-88" #<id>  members 4  path: same
+  = "prog-88" #<id>  members 4  path: same
+  = "prog-89" #<id>  members 4  path: same
+  = "prog-89" #<id>  members 4  path: same
+  = "prog-90" #<id>  members 4  path: same
+  = "prog-90" #<id>  members 4  path: same
+  = "prog-93" #<id>  members 4  path: same
+  = "prog-93" #<id>  members 4  path: same
+  = "prog-94" #<id>  members 4  path: same
+  = "prog-94" #<id>  members 4  path: same
+  = "prog-96" #<id>  members 4  path: same
+  = "prog-96" #<id>  members 4  path: same
+  = "prog-99" #<id>  members 4  path: same

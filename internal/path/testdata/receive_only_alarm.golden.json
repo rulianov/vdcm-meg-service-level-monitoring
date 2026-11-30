@@ -1,0 +1,235 @@
+{
+  "stages": [
+    {
+      "index": 1,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "v-g",
+            "name": "vDCM-Source-01",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "g-src",
+                "vdcmId": "v-g",
+                "vdcmName": "vDCM-Source-01",
+                "kind": "source",
+                "label": "IN SRT :25004",
+                "protocol": "SRT"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:g-in",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            },
+            {
+              "id": "blk:protocol_conversion:g-in",
+              "type": "protocol_conversion",
+              "label": "Protocol conversion SRT → UDP",
+              "health": "OK",
+              "detail": {
+                "from": [
+                  "SRT"
+                ],
+                "to": [
+                  "UDP"
+                ]
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "g-ts",
+                "vdcmId": "v-g",
+                "vdcmName": "vDCM-Source-01",
+                "kind": "output_ts",
+                "label": "OUT 233.31.1.1:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough",
+                "converted": true
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output · protocol conversion",
+              "inputs": [
+                "g-src"
+              ],
+              "blocks": [
+                "blk:passthrough:g-in",
+                "blk:protocol_conversion:g-in"
+              ],
+              "outputs": [
+                "g-ts"
+              ],
+              "packagers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "redundancy": "pair",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "v-1",
+            "name": "MUX 01",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "WARNING",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "r1-src",
+                "vdcmId": "v-1",
+                "vdcmName": "MUX 01",
+                "kind": "source",
+                "label": "IN 233.31.1.1:50000",
+                "protocol": "UDP"
+              },
+              "health": "WARNING",
+              "role": "main",
+              "active": true,
+              "rootCause": true,
+              "alarmCount": 2
+            }
+          ],
+          "blocks": [],
+          "outputs": [],
+          "receiveOnly": true
+        },
+        {
+          "vdcm": {
+            "id": "v-2",
+            "name": "MUX 02",
+            "reachable": true
+          },
+          "leg": "backup",
+          "active": false,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "r2-src",
+                "vdcmId": "v-2",
+                "vdcmName": "MUX 02",
+                "kind": "source",
+                "label": "IN 233.31.1.1:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": false,
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ],
+          "blocks": [],
+          "outputs": [],
+          "receiveOnly": true
+        }
+      ],
+      "receiveOnly": true
+    }
+  ],
+  "edges": [
+    {
+      "id": "d:blk:passthrough:g-in\u003eblk:protocol_conversion:g-in",
+      "fromEntity": "blk:passthrough:g-in",
+      "toEntity": "blk:protocol_conversion:g-in",
+      "protocol": "",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:protocol_conversion:g-in\u003eg-ts",
+      "fromEntity": "blk:protocol_conversion:g-in",
+      "toEntity": "g-ts",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:g-src\u003eblk:passthrough:g-in",
+      "fromEntity": "g-src",
+      "toEntity": "blk:passthrough:g-in",
+      "protocol": "SRT",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "x:g-ts\u003er1-src",
+      "fromEntity": "g-ts",
+      "toEntity": "r1-src",
+      "protocol": "UDP",
+      "label": "233.31.1.1:50000",
+      "active": true,
+      "health": "WARNING",
+      "linkId": "l-1",
+      "ambiguous": false
+    },
+    {
+      "id": "x:g-ts\u003er2-src",
+      "fromEntity": "g-ts",
+      "toEntity": "r2-src",
+      "protocol": "UDP",
+      "label": "233.31.1.1:50000",
+      "active": false,
+      "health": "OK",
+      "linkId": "l-2",
+      "ambiguous": false
+    }
+  ],
+  "unresolved": []
+}

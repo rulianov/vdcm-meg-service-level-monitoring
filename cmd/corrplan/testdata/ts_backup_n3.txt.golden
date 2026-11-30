@@ -1,0 +1,42 @@
+corrplan: dry run of redundancy_model=groups against the stored services (read only: nothing is written, no device is contacted)
+
+SUMMARY
+  services                          before 2   after 2
+  kept, members unchanged           1
+  kept, members changed (id kept)   1   members gained 3, lost 3
+  created                           0   (0 members), without a clear reason 0
+  retired                           0   forwarded 0, WITHOUT a forward 0
+  backup relations                  before 1   after 1   (0 added, 0 removed)
+  redundancy groups                 total 1: input_ts 1
+  group states from the live flags  total 1: unknown 1
+  paths (groups graph v3)           same 1, changed 1, new 0, not built 0
+RESULT: OK, nothing stops the switch (every retire has a forward, every create has a reason, every path builds)
+
+SERVICES WITH A CHANGE, A GROUP OR A RELATION (1)
+
+~ "prog-01" #<id>  KEEP  members 23 -> 23
+    devices: dev-01, dev-02, dev-03
+    members lost (3):
+      dev-01:source:233.41.1.2:50000 (Data1) (source)
+      dev-01:source:233.41.1.3:50000 (Data1) (source)
+      dev-01:source:233.41.1.4:50000 (Data1) (source)
+    members gained (3):
+      dev-01:source:233.41.1.2:50000 (Data1) (leg)
+      dev-01:source:233.41.1.3:50000 (Data1) (leg)
+      dev-01:source:233.41.1.4:50000 (Data1) (leg)
+    backup services before: prog-02 (ts_backup, backup)
+    backup services after:  prog-02 (ts_backup, backup)
+    path: changed (1 groups, 4 legs)
+      + stage 2 dev-01 group <uuid>:input_ts level=input_ts selection=select mode="Mixed"
+      + stage 2 dev-01 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=true upstream=in_service
+      + stage 2 dev-01 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=in_service
+      + stage 2 dev-01 group <uuid>:input_ts leg 2 role=backup entity=<uuid> via= active=false upstream=in_service
+      + stage 2 dev-01 group <uuid>:input_ts leg 3 role=backup entity=<uuid> via= active=false upstream=external
+    group input_ts (select, Mixed, edges) owner dev-01:source:233.41.1.1:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-01:source:233.41.1.1:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-01:source:233.41.1.2:50000 (Data1)  [standby; in the service]
+      leg 2 backup    #2 dev-01:source:233.41.1.3:50000 (Data1)  [standby; in the service]
+      leg 3 backup    #3 dev-01:source:233.41.1.4:50000 (Data1)  [standby; in the service]
+
+SERVICES WITHOUT ANY OF THESE: membership and path stay as they are (1)
+  = "prog-02" #<id>  members 7  path: same

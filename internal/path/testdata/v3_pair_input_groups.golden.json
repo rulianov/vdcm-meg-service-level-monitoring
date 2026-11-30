@@ -1,0 +1,445 @@
+{
+  "stages": [
+    {
+      "index": 1,
+      "redundancy": "pair",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "v-m",
+            "name": "MUX 01",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "m-src",
+                "vdcmId": "v-m",
+                "vdcmName": "MUX 01",
+                "kind": "source",
+                "label": "IN SRT :25004",
+                "protocol": "SRT"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "groups": [
+                "m-src:input_ts"
+              ]
+            },
+            {
+              "entity": {
+                "entityId": "mb-src",
+                "vdcmId": "v-m",
+                "vdcmName": "MUX 01",
+                "kind": "source",
+                "label": "IN SRT :25005",
+                "protocol": "SRT"
+              },
+              "health": "OK",
+              "role": "backup",
+              "active": false,
+              "rootCause": false,
+              "alarmCount": 0,
+              "groups": [
+                "m-src:input_ts"
+              ]
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:m-in",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            },
+            {
+              "id": "blk:protocol_conversion:m-in",
+              "type": "protocol_conversion",
+              "label": "Protocol conversion SRT → UDP",
+              "health": "OK",
+              "detail": {
+                "from": [
+                  "SRT"
+                ],
+                "to": [
+                  "UDP"
+                ]
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "m-ts",
+                "vdcmId": "v-m",
+                "vdcmName": "MUX 01",
+                "kind": "output_ts",
+                "label": "OUT 233.31.1.11:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough",
+                "converted": true
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output · protocol conversion",
+              "inputs": [
+                "m-src",
+                "mb-src"
+              ],
+              "blocks": [
+                "blk:passthrough:m-in",
+                "blk:protocol_conversion:m-in"
+              ],
+              "outputs": [
+                "m-ts"
+              ],
+              "packagers": [],
+              "groups": [
+                "m-src:input_ts"
+              ]
+            }
+          ],
+          "groups": [
+            {
+              "id": "m-src:input_ts",
+              "level": "input_ts",
+              "selection": "select",
+              "policy": {
+                "mode": "Revertive",
+                "activation": "Always",
+                "delayMainToBackupS": 0,
+                "delayBackupToMainS": 10
+              },
+              "owner": "m-src",
+              "lane": "lane:passthrough",
+              "legs": [
+                {
+                  "entity": "m-src",
+                  "role": "main",
+                  "index": 0,
+                  "active": true,
+                  "upstream": "none"
+                },
+                {
+                  "entity": "mb-src",
+                  "role": "backup",
+                  "index": 1,
+                  "parent": 0,
+                  "active": false,
+                  "upstream": "external",
+                  "candidates": [
+                    {
+                      "linkId": "l-m",
+                      "entityId": "m-snd",
+                      "vdcmId": "v-o",
+                      "vdcmName": "v-o",
+                      "label": "OUT :25005",
+                      "confidence": 0.95
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "vdcm": {
+            "id": "v-k",
+            "name": "MUX 02",
+            "reachable": true
+          },
+          "leg": "backup",
+          "active": false,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "k-src",
+                "vdcmId": "v-k",
+                "vdcmName": "MUX 02",
+                "kind": "source",
+                "label": "IN SRT :25004",
+                "protocol": "SRT"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": false,
+              "rootCause": false,
+              "alarmCount": 0,
+              "groups": [
+                "k-src:input_ts"
+              ]
+            },
+            {
+              "entity": {
+                "entityId": "kb-src",
+                "vdcmId": "v-k",
+                "vdcmName": "MUX 02",
+                "kind": "source",
+                "label": "IN SRT :25005",
+                "protocol": "SRT"
+              },
+              "health": "OK",
+              "role": "backup",
+              "active": false,
+              "rootCause": false,
+              "alarmCount": 0,
+              "groups": [
+                "k-src:input_ts"
+              ]
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:k-in",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            },
+            {
+              "id": "blk:protocol_conversion:k-in",
+              "type": "protocol_conversion",
+              "label": "Protocol conversion SRT → UDP",
+              "health": "OK",
+              "detail": {
+                "from": [
+                  "SRT"
+                ],
+                "to": [
+                  "UDP"
+                ]
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "k-ts",
+                "vdcmId": "v-k",
+                "vdcmName": "MUX 02",
+                "kind": "output_ts",
+                "label": "OUT 233.31.1.11:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": false,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough",
+                "converted": true
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output · protocol conversion",
+              "inputs": [
+                "k-src",
+                "kb-src"
+              ],
+              "blocks": [
+                "blk:passthrough:k-in",
+                "blk:protocol_conversion:k-in"
+              ],
+              "outputs": [
+                "k-ts"
+              ],
+              "packagers": [],
+              "groups": [
+                "k-src:input_ts"
+              ]
+            }
+          ],
+          "groups": [
+            {
+              "id": "k-src:input_ts",
+              "level": "input_ts",
+              "selection": "select",
+              "policy": {
+                "mode": "Revertive",
+                "activation": "Always",
+                "delayMainToBackupS": 0,
+                "delayBackupToMainS": 10
+              },
+              "owner": "k-src",
+              "lane": "lane:passthrough",
+              "legs": [
+                {
+                  "entity": "k-src",
+                  "role": "main",
+                  "index": 0,
+                  "active": false,
+                  "upstream": "none"
+                },
+                {
+                  "entity": "kb-src",
+                  "role": "backup",
+                  "index": 1,
+                  "parent": 0,
+                  "active": false,
+                  "upstream": "external",
+                  "candidates": [
+                    {
+                      "linkId": "l-k",
+                      "entityId": "k-snd",
+                      "vdcmId": "v-o",
+                      "vdcmName": "v-o",
+                      "label": "OUT :25005",
+                      "confidence": 0.95
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "haGroup": {
+        "id": "g-1",
+        "name": "MUX pair",
+        "type": "pair",
+        "spares": 0,
+        "spareTotal": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "d:blk:passthrough:k-in\u003eblk:protocol_conversion:k-in",
+      "fromEntity": "blk:passthrough:k-in",
+      "toEntity": "blk:protocol_conversion:k-in",
+      "protocol": "",
+      "label": "",
+      "active": false,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:passthrough:m-in\u003eblk:protocol_conversion:m-in",
+      "fromEntity": "blk:passthrough:m-in",
+      "toEntity": "blk:protocol_conversion:m-in",
+      "protocol": "",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:protocol_conversion:k-in\u003ek-ts",
+      "fromEntity": "blk:protocol_conversion:k-in",
+      "toEntity": "k-ts",
+      "protocol": "UDP",
+      "label": "",
+      "active": false,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:protocol_conversion:m-in\u003em-ts",
+      "fromEntity": "blk:protocol_conversion:m-in",
+      "toEntity": "m-ts",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:k-src\u003eblk:passthrough:k-in",
+      "fromEntity": "k-src",
+      "toEntity": "blk:passthrough:k-in",
+      "protocol": "SRT",
+      "label": "",
+      "active": false,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:kb-src\u003eblk:passthrough:k-in",
+      "fromEntity": "kb-src",
+      "toEntity": "blk:passthrough:k-in",
+      "protocol": "SRT",
+      "label": "",
+      "active": false,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:m-src\u003eblk:passthrough:m-in",
+      "fromEntity": "m-src",
+      "toEntity": "blk:passthrough:m-in",
+      "protocol": "SRT",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:mb-src\u003eblk:passthrough:m-in",
+      "fromEntity": "mb-src",
+      "toEntity": "blk:passthrough:m-in",
+      "protocol": "SRT",
+      "label": "",
+      "active": false,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    }
+  ],
+  "unresolved": [],
+  "schema": 3
+}

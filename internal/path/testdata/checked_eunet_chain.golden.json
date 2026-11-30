@@ -1,0 +1,630 @@
+{
+  "stages": [
+    {
+      "index": 1,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "eaee71f0-f3bb-442a-8d8d-fc602eac1a20",
+            "name": "vDCM-Source-01",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "7103398d",
+                "vdcmId": "eaee71f0-f3bb-442a-8d8d-fc602eac1a20",
+                "vdcmName": "vDCM-Source-01",
+                "kind": "source",
+                "label": "IN TSFILE :25030",
+                "protocol": "TSFILE"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:7103398d",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            },
+            {
+              "id": "blk:protocol_conversion:7103398d",
+              "type": "protocol_conversion",
+              "label": "Protocol conversion TSFILE → UDP",
+              "health": "OK",
+              "detail": {
+                "from": [
+                  "TSFILE"
+                ],
+                "to": [
+                  "UDP"
+                ]
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "7febfad0",
+                "vdcmId": "eaee71f0-f3bb-442a-8d8d-fc602eac1a20",
+                "vdcmName": "vDCM-Source-01",
+                "kind": "output_ts",
+                "label": "OUT 233.34.1.7:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough",
+                "converted": true
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output · protocol conversion",
+              "inputs": [
+                "7103398d"
+              ],
+              "blocks": [
+                "blk:passthrough:7103398d",
+                "blk:protocol_conversion:7103398d"
+              ],
+              "outputs": [
+                "7febfad0"
+              ],
+              "packagers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "f8586a8b-dae4-45ab-96b0-d59931e8babf",
+            "name": "CX vDCM-xCoder-03",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "53687d1a",
+                "vdcmId": "f8586a8b-dae4-45ab-96b0-d59931e8babf",
+                "vdcmName": "CX vDCM-xCoder-03",
+                "kind": "source",
+                "label": "IN 233.34.1.7:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:1458817d",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "1458817d",
+                "vdcmId": "f8586a8b-dae4-45ab-96b0-d59931e8babf",
+                "vdcmName": "CX vDCM-xCoder-03",
+                "kind": "output_ts",
+                "label": "OUT 232.100.1.1:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough"
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output",
+              "inputs": [
+                "53687d1a"
+              ],
+              "blocks": [
+                "blk:passthrough:1458817d"
+              ],
+              "outputs": [
+                "1458817d"
+              ],
+              "packagers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "ba0bb3aa-90a6-4ba5-8bb6-24cbdcad12ce",
+            "name": "CX vDCM-xCoder-02",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "ALARM",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "b5812953",
+                "vdcmId": "ba0bb3aa-90a6-4ba5-8bb6-24cbdcad12ce",
+                "vdcmName": "CX vDCM-xCoder-02",
+                "kind": "source",
+                "label": "IN 232.100.1.1:50000",
+                "protocol": "UDP"
+              },
+              "health": "ALARM",
+              "role": "main",
+              "active": true,
+              "rootCause": true,
+              "alarmCount": 1
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:083cd0d6",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "WARNING",
+              "detail": {},
+              "rootCause": false,
+              "affectedBy": "b5812953",
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "1f9923a4",
+                "vdcmId": "ba0bb3aa-90a6-4ba5-8bb6-24cbdcad12ce",
+                "vdcmName": "CX vDCM-xCoder-02",
+                "kind": "output_ts",
+                "label": "OUT 232.100.1.2:50000",
+                "protocol": "UDP"
+              },
+              "health": "ALARM",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "affectedBy": "b5812953",
+              "alarmCount": 1,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough"
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output",
+              "inputs": [
+                "b5812953"
+              ],
+              "blocks": [
+                "blk:passthrough:083cd0d6"
+              ],
+              "outputs": [
+                "1f9923a4"
+              ],
+              "packagers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "98597b6d-d37b-414a-b6a5-53062ec6ddd0",
+            "name": "CX vDCM-xCoder-04",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "ALARM",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "0dd6c7d3",
+                "vdcmId": "98597b6d-d37b-414a-b6a5-53062ec6ddd0",
+                "vdcmName": "CX vDCM-xCoder-04",
+                "kind": "source",
+                "label": "IN 232.100.1.2:50000",
+                "protocol": "UDP"
+              },
+              "health": "ALARM",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "affectedBy": "b5812953",
+              "alarmCount": 1
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:0dd6c7d3",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "WARNING",
+              "detail": {},
+              "rootCause": false,
+              "affectedBy": "b5812953",
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "1503d4e7",
+                "vdcmId": "98597b6d-d37b-414a-b6a5-53062ec6ddd0",
+                "vdcmName": "CX vDCM-xCoder-04",
+                "kind": "output_ts",
+                "label": "OUT 232.100.1.3:50000",
+                "protocol": "UDP"
+              },
+              "health": "ALARM",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "affectedBy": "b5812953",
+              "alarmCount": 1,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough"
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output",
+              "inputs": [
+                "0dd6c7d3"
+              ],
+              "blocks": [
+                "blk:passthrough:0dd6c7d3"
+              ],
+              "outputs": [
+                "1503d4e7"
+              ],
+              "packagers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "69191c67-8d01-46c7-b015-403d21e7c856",
+            "name": "CX vDCM-xCoder-05",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "ALARM",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "3642858a",
+                "vdcmId": "69191c67-8d01-46c7-b015-403d21e7c856",
+                "vdcmName": "CX vDCM-xCoder-05",
+                "kind": "source",
+                "label": "IN 232.100.1.3:50000",
+                "protocol": "UDP"
+              },
+              "health": "ALARM",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "affectedBy": "b5812953",
+              "alarmCount": 1
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:3642858a",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "WARNING",
+              "detail": {},
+              "rootCause": false,
+              "affectedBy": "b5812953",
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "7088717a",
+                "vdcmId": "69191c67-8d01-46c7-b015-403d21e7c856",
+                "vdcmName": "CX vDCM-xCoder-05",
+                "kind": "output_ts",
+                "label": "OUT 232.100.1.4:50000",
+                "protocol": "UDP"
+              },
+              "health": "ALARM",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "affectedBy": "b5812953",
+              "alarmCount": 1,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough"
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output",
+              "inputs": [
+                "3642858a"
+              ],
+              "blocks": [
+                "blk:passthrough:3642858a"
+              ],
+              "outputs": [
+                "7088717a"
+              ],
+              "packagers": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "d:0dd6c7d3\u003eblk:passthrough:0dd6c7d3",
+      "fromEntity": "0dd6c7d3",
+      "toEntity": "blk:passthrough:0dd6c7d3",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "ALARM",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:3642858a\u003eblk:passthrough:3642858a",
+      "fromEntity": "3642858a",
+      "toEntity": "blk:passthrough:3642858a",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "ALARM",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:53687d1a\u003eblk:passthrough:1458817d",
+      "fromEntity": "53687d1a",
+      "toEntity": "blk:passthrough:1458817d",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:7103398d\u003eblk:passthrough:7103398d",
+      "fromEntity": "7103398d",
+      "toEntity": "blk:passthrough:7103398d",
+      "protocol": "TSFILE",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:b5812953\u003eblk:passthrough:083cd0d6",
+      "fromEntity": "b5812953",
+      "toEntity": "blk:passthrough:083cd0d6",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "ALARM",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:passthrough:083cd0d6\u003e1f9923a4",
+      "fromEntity": "blk:passthrough:083cd0d6",
+      "toEntity": "1f9923a4",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "ALARM",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:passthrough:0dd6c7d3\u003e1503d4e7",
+      "fromEntity": "blk:passthrough:0dd6c7d3",
+      "toEntity": "1503d4e7",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "ALARM",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:passthrough:1458817d\u003e1458817d",
+      "fromEntity": "blk:passthrough:1458817d",
+      "toEntity": "1458817d",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:passthrough:3642858a\u003e7088717a",
+      "fromEntity": "blk:passthrough:3642858a",
+      "toEntity": "7088717a",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "ALARM",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:passthrough:7103398d\u003eblk:protocol_conversion:7103398d",
+      "fromEntity": "blk:passthrough:7103398d",
+      "toEntity": "blk:protocol_conversion:7103398d",
+      "protocol": "",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:protocol_conversion:7103398d\u003e7febfad0",
+      "fromEntity": "blk:protocol_conversion:7103398d",
+      "toEntity": "7febfad0",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "x:1458817d\u003eb5812953",
+      "fromEntity": "1458817d",
+      "toEntity": "b5812953",
+      "protocol": "UDP",
+      "label": "232.100.1.1:50000",
+      "active": true,
+      "health": "ALARM",
+      "linkId": "l-03-02",
+      "ambiguous": false
+    },
+    {
+      "id": "x:1503d4e7\u003e3642858a",
+      "fromEntity": "1503d4e7",
+      "toEntity": "3642858a",
+      "protocol": "UDP",
+      "label": "232.100.1.3:50000",
+      "active": true,
+      "health": "ALARM",
+      "linkId": "l-04-05",
+      "ambiguous": false
+    },
+    {
+      "id": "x:1f9923a4\u003e0dd6c7d3",
+      "fromEntity": "1f9923a4",
+      "toEntity": "0dd6c7d3",
+      "protocol": "UDP",
+      "label": "232.100.1.2:50000",
+      "active": true,
+      "health": "ALARM",
+      "linkId": "l-02-04",
+      "ambiguous": false
+    },
+    {
+      "id": "x:7febfad0\u003e53687d1a",
+      "fromEntity": "7febfad0",
+      "toEntity": "53687d1a",
+      "protocol": "UDP",
+      "label": "233.34.1.7:50000",
+      "active": true,
+      "health": "OK",
+      "linkId": "l-s01-03",
+      "ambiguous": false
+    }
+  ],
+  "unresolved": []
+}

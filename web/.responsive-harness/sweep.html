@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="UTF-8" /><title>sweep</title></head>
+<body style="margin:0;background:#222;color:#ddd;font:12px monospace">
+<div id="out">sweep harness: call await window.sweep({widths, routes, theme, data, ...})</div>
+<script>
+const wait = (ms) => new Promise((r) => setTimeout(r, ms))
+// Loads the app in an iframe of each width (true CSS viewport), visits every route, returns the audit of each.
+window.sweep = async function ({ widths, routes, theme = 'dark', data = 'varied', density = 'compact', height = 900, settle = 1500, n = 2, rail = '' }) {
+  const out = []
+  for (const w of widths) {
+    const f = document.createElement('iframe')
+    f.style.cssText = `width:${w}px;height:${height}px;border:0;display:block`
+    f.src = `/index.html?route=${encodeURIComponent(routes[0])}&theme=${theme}&data=${data}&density=${density}${rail ? '&rail=' + rail : ''}`
+    document.body.appendChild(f)
+    await wait(settle + 1500)
+    // Firefox sometimes needs longer for the app to start after several loads: wait for its hook instead of failing.
+    for (let t = 0; t < 30000 && typeof f.contentWindow.__go !== 'function'; t += 200) await wait(200)
+    for (const r of routes) {
+      f.contentWindow.__go(r)
+      await wait(settle)
+      let res
+      try { res = f.contentWindow.__audit(n) } catch (e) { res = { error: String(e) } }
+      const failed = (f.contentWindow.__failed || []).splice(0)
+      out.push({ w, r, main: res.main, failed, counts: res.counts, samples: res.samples, error: res.error })
+    }
+    f.remove()
+  }
+  return out
+}
+
+// Shows one page at a true CSS width w, scaled down to fit the window: window.view({w, h, route, theme, data})
+window.view = async function ({ w, h = 900, route, theme = 'dark', data = 'varied', density = 'compact', settle = 2500, rail = '', scrollTo = null }) {
+  document.querySelectorAll('iframe').forEach((x) => x.remove())
+  const f = document.createElement('iframe')
+  const k = Math.min(1, window.innerWidth / w)
+  f.style.cssText = `width:${w}px;height:${h}px;border:0;display:block;transform:scale(${k});transform-origin:0 0;`
+  f.src = `/index.html?route=${encodeURIComponent(route)}&theme=${theme}&data=${data}&density=${density}${rail ? '&rail=' + rail : ''}`
+  document.body.appendChild(f)
+  document.getElementById('out').style.display = 'none'
+  await wait(settle)
+  return k
+}
+
+// Natural (untruncated) content width per column of every grid on the page at a very wide window: window.natural({route, w})
+window.natural = async function ({ route, w = 3600, data = 'varied', settle = 2500 }) {
+  document.querySelectorAll('iframe').forEach((x) => x.remove())
+  const f = document.createElement('iframe')
+  f.style.cssText = `width:${w}px;height:900px;border:0;display:block`
+  f.src = `/index.html?route=${encodeURIComponent(route)}&data=${data}&theme=dark`
+  document.body.appendChild(f)
+  await wait(settle)
+  const doc = f.contentDocument
+  const res = []
+  for (const g of doc.querySelectorAll('[role=grid]')) {
+    const head = [...g.querySelectorAll('[role=columnheader]')]
+    const rows = [...g.querySelectorAll('[role=row]')].slice(1)
+    const cols = head.map((h, i) => {
+      let max = 0
+      for (const r of rows) {
+        const c = r.querySelectorAll('[role=gridcell]')[i]
+        if (!c) continue
+        const cl = c.getBoundingClientRect().left
+        let ext = 0
+        for (const d of c.querySelectorAll('*')) {
+          const rr = d.getBoundingClientRect()
+          if (rr.width > 0) ext = Math.max(ext, rr.right - cl, (d.scrollWidth > d.clientWidth ? d.scrollWidth + rr.left - cl : 0))
+        }
+        max = Math.max(max, Math.round(ext))
+      }
+      const hb = h.firstElementChild || h
+      return `${(h.textContent||'').trim().slice(0,20)}: head ${Math.round(hb.scrollWidth)} cell ${max} col ${Math.round(h.getBoundingClientRect().width)}`
+    })
+    res.push({ label: g.getAttribute('aria-label'), cols })
+  }
+  f.remove()
+  return res
+}
+
+// Natural width of every column header (the text, the sort arrow, the padding) of every grid on the pages: window.headers(['/devices', ...])
+window.headers = async function (routes, w = 3000) {
+  const out = {}
+  const f = document.createElement('iframe')
+  f.style.cssText = `width:${w}px;height:900px;border:0;display:block`
+  f.src = `/index.html?route=${encodeURIComponent(routes[0])}&data=varied&theme=dark`
+  document.body.appendChild(f)
+  await wait(3000)
+  for (const r of routes) {
+    f.contentWindow.__go(r)
+    await wait(1800)
+    for (const g of f.contentDocument.querySelectorAll('[role=grid]')) {
+      const key = r + ' ' + g.getAttribute('aria-label')
+      out[key] = [...g.querySelectorAll('[role=columnheader]')].map((h) => {
+        const range = f.contentDocument.createRange(); range.selectNodeContents(h)
+        const b = h.querySelector('button')
+        const width = Math.ceil(range.getBoundingClientRect().width)
+        return `${(h.textContent || '').trim().slice(0, 28)}=${width + 8}`
+      }).join(' | ')
+    }
+  }
+  f.remove()
+  return out
+}
+
+// Runs a sweep in the background (the browser tool gives a script 45 s): window.sweepBg(opts) then poll window.SWEEP_DONE / window.SWEEP_RESULT.
+window.sweepBg = function (opts) { window.SWEEP_DONE = false; window.SWEEP_RESULT = null; window.sweep(opts).then((r) => { window.SWEEP_RESULT = r; window.SWEEP_DONE = true }); return 'started' }
+
+window.ROUTES = ['/','/services','/services/s0?tab=issues','/services/s0?tab=members','/services/s0?tab=alarms','/services/s0?tab=history','/services/gp?tab=path','/services/s0?tab=metrics','/devices','/devices/v1?tab=overview','/devices/v1?tab=services','/devices/v1?tab=alarms','/devices/v1?tab=health','/devices/v1?tab=interfaces','/devices/v1?tab=processes','/devices/v1?tab=licences','/alarms','/alarms?view=incidents','/notifications?tab=rules','/notifications?tab=channels','/notifications?tab=maintenance','/notifications?tab=deliveries','/admin?tab=system','/admin?tab=users','/admin?tab=audit-log','/admin?tab=alarm-policy','/admin?tab=masks','/admin?tab=identity','/admin?tab=programmes','/admin?tab=services','/admin?tab=data','/reports','/alarm-audit']
+// Compact summary: the lines of a sweep result that have a defect kind (table-scroll-x is the table scrolling sideways on purpose).
+window.summ = (res, keep = ['page-scroll-x','main-scroll-x','beyond-viewport','overlap','cell-spill','widens-main','truncated-NO-TITLE','table-needs-sideways-scroll']) => res.map((x) => {
+  const c = Object.fromEntries(Object.entries(x.counts || {}).filter(([k]) => keep.includes(k)))
+  const smp = Object.entries(x.samples || {}).filter(([k]) => keep.includes(k)).map(([k, v]) => k + ': ' + v.map((f) => f.where.split('>').slice(-3).join('>') + ' ' + f.detail).join(' ;; ')).join('\n   ')
+  return Object.keys(c).length ? `${x.w} ${x.r} ${JSON.stringify(c)}\n   ${smp}` : ''
+}).filter(Boolean).join('\n')
+window.SWEEPS = {}
+window.runSweep = function (name, opts) { window.SWEEPS[name] = { done: false, result: null }; window.sweep({ routes: window.ROUTES, settle: 1100, n: 3, ...opts }).then((r) => { window.SWEEPS[name] = { done: true, result: r } }); return 'started ' + name }
+</script></body></html>

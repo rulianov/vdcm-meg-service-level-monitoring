@@ -1,0 +1,11 @@
+[RESOLVED] Resolved: SRT input link lost
+
+- SRT input link lost (major)
+  Where: vdcm-lab-1 › Output TS 3
+  Services: News HD
+  Since 2026-11-06 11:53 UTC, cleared 2026-11-06 11:59 UTC
+  Duration: 6 min
+
+Open in Service Health Monitor: https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000001
+
+Rule: Critical to NOC

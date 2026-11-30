@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+out=""; while [ $# -gt 0 ]; do [ "$1" = -o ] && out="$2"; shift; done
+[ -z "$out" ] || printf 'fake-binary\n' > "$out"

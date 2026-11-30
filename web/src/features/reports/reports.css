@@ -1,0 +1,52 @@
+/*
+ * Print styles of the Reports page (docs/UI_DESIGN.md §4.10): A4 landscape, light theme, no navigation.
+ * The light theme itself is applied by ReportsPage (it wraps the report in data-theme="light" while
+ * printing); these rules take the application frame out of the way and keep rows from splitting.
+ */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+  html:has([data-print-root]) {
+    background: white !important;
+  }
+  body:has([data-print-root]) {
+    background: white !important;
+  }
+  body:has([data-print-root]) :is(header, nav):not([data-print-root] *) {
+    display: none !important;
+  }
+  body:has([data-print-root]) [role='tablist'] {
+    display: none !important;
+  }
+  body:has([data-print-root]) .h-dvh {
+    height: auto !important;
+    display: block !important;
+  }
+  body:has([data-print-root]) main {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  [data-print-root] {
+    font-size: 9pt;
+    color: black;
+  }
+  [data-print-root] table {
+    width: 100%;
+  }
+  [data-print-root] :is(td, th) {
+    padding-top: 3px !important;
+    padding-bottom: 3px !important;
+  }
+  [data-print-root] thead {
+    display: table-header-group;
+  }
+  [data-print-root] tr {
+    break-inside: avoid;
+  }
+  [data-print-root] a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

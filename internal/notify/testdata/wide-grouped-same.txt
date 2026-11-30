@@ -1,0 +1,98 @@
+CRITICAL - 14 x Output bitrate zero
+
+WHAT HAPPENED
+Output bitrate zero: 14 alarms opened. Open since 11:53 UTC.
+
+NEXT STEP
+Open the alarm list to see what is affected and acknowledge the alarms.
+https://monitor.example.com/alarms
+
+ALARMS (14)
+
+ 1. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 3
+    Services: Service 00, Shared, Third and 1 more
+    Since:    11:53 UTC, lasted 6 min
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000100
+
+ 2. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 3
+    Services: Service 01, Shared, Third and 1 more
+    Since:    11:53 UTC, lasted 5 min
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000101
+
+ 3. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 3
+    Services: Service 02, Shared, Third and 1 more
+    Since:    11:53 UTC, lasted 4 min
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000102
+
+ 4. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 3
+    Services: Service 03, Shared, Third and 1 more
+    Since:    11:53 UTC, lasted 3 min
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000103
+
+ 5. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 3
+    Services: Service 04, Shared, Third and 1 more
+    Since:    11:53 UTC, lasted 6 min
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000104
+
+ 6. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 3
+    Services: Service 05, Shared, Third and 1 more
+    Since:    11:53 UTC, lasted 5 min
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000105
+
+ 7. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 3
+    Services: Service 06, Shared, Third and 1 more
+    Since:    11:53 UTC, lasted 4 min
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000106
+
+ 8. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 3
+    Services: Service 07, Shared, Third and 1 more
+    Since:    11:53 UTC, lasted 3 min
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000107
+
+ 9. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 3
+    Services: Service 08, Shared, Third and 1 more
+    Since:    11:53 UTC, lasted 6 min
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000108
+
+10. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 3
+    Services: Service 09, Shared, Third and 1 more
+    Since:    11:53 UTC, lasted 5 min
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000109
+
+11. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 3
+    Services: Service 10, Shared, Third and 1 more
+    Since:    11:53 UTC, lasted 4 min
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000110
+
+12. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 3
+    Services: Service 11, Shared, Third and 1 more
+    Since:    11:53 UTC, lasted 3 min
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000111
+
+13. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 3
+    Services: Service 12, Shared, Third and 1 more
+    Since:    11:53 UTC, lasted 6 min
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000112
+
+14. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 3
+    Services: Service 13, Shared, Third and 1 more
+    Since:    11:53 UTC, lasted 5 min
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000113
+
+--
+Rule: Critical to NOC | Ref d-groupe
+Sent 12:00 UTC (times are UTC) | Service Health Monitor

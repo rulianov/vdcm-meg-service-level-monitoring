@@ -1,0 +1,36 @@
+# PostgreSQL and VictoriaMetrics have no login: only the monitor may reach them. Enforced when the cluster's network
+# plugin supports NetworkPolicy (Calico, Cilium, ...); a plugin without support ignores these objects without a message.
+# The monitor itself is not restricted: it must reach the devices you monitor (any address), DNS, and your webhook targets.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: postgres-from-monitor
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: postgres
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: vdcm-monitor
+      ports:
+        - port: 5432
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: victoriametrics-from-monitor
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: victoriametrics
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: vdcm-monitor
+      ports:
+        - port: 8428

@@ -1,0 +1,118 @@
+corrplan: dry run of redundancy_model=groups against the stored services (read only: nothing is written, no device is contacted)
+
+SUMMARY
+  services                          before 101   after 101
+  kept, members unchanged           101
+  kept, members changed (id kept)   0   members gained 0, lost 0
+  created                           0   (0 members), without a clear reason 0
+  retired                           0   forwarded 0, WITHOUT a forward 0
+  backup relations                  before 0   after 0   (0 added, 0 removed)
+  redundancy groups                 none
+  group states from the live flags  none
+  paths (groups graph v3)           same 101, changed 0, new 0, not built 0
+RESULT: OK, nothing stops the switch (every retire has a forward, every create has a reason, every path builds)
+
+SERVICES WITH A CHANGE, A GROUP OR A RELATION (0)
+
+SERVICES WITHOUT ANY OF THESE: membership and path stay as they are (101)
+  = "prog-02" #<id>  members 5  path: same
+  = "prog-02" #<id>  members 9  path: same
+  = "prog-04" #<id>  members 5  path: same
+  = "prog-04" #<id>  members 7  path: same
+  = "prog-05" #<id>  members 5  path: same
+  = "prog-05" #<id>  members 12  path: same
+  = "prog-06" #<id>  members 7  path: same
+  = "prog-06" #<id>  members 5  path: same
+  = "prog-07" #<id>  members 4  path: same
+  = "prog-08" #<id>  members 20  path: same
+  = "prog-08" #<id>  members 4  path: same
+  = "prog-09" #<id>  members 9  path: same
+  = "prog-10" #<id>  members 5  path: same
+  = "prog-103" #<id>  members 4  path: same
+  = "prog-105" #<id>  members 4  path: same
+  = "prog-107" #<id>  members 4  path: same
+  = "prog-107" #<id>  members 4  path: same
+  = "prog-113" #<id>  members 4  path: same
+  = "prog-117" #<id>  members 4  path: same
+  = "prog-118" #<id>  members 4  path: same
+  = "prog-12" #<id>  members 17  path: same
+  = "prog-12" #<id>  members 7  path: same
+  = "prog-121" #<id>  members 4  path: same
+  = "prog-121" #<id>  members 4  path: same
+  = "prog-124" #<id>  members 4  path: same
+  = "prog-124" #<id>  members 4  path: same
+  = "prog-126" #<id>  members 4  path: same
+  = "prog-13" #<id>  members 4  path: same
+  = "prog-13" #<id>  members 12  path: same
+  = "prog-130" #<id>  members 4  path: same
+  = "prog-133" #<id>  members 4  path: same
+  = "prog-136" #<id>  members 4  path: same
+  = "prog-138" #<id>  members 4  path: same
+  = "prog-139" #<id>  members 7  path: same
+  = "prog-141" #<id>  members 4  path: same
+  = "prog-141" #<id>  members 4  path: same
+  = "prog-143" #<id>  members 4  path: same
+  = "prog-149" #<id>  members 4  path: same
+  = "prog-149" #<id>  members 4  path: same
+  = "prog-153" #<id>  members 5  path: same
+  = "prog-153" #<id>  members 7  path: same
+  = "prog-156" #<id>  members 5  path: same
+  = "prog-158" #<id>  members 7  path: same
+  = "prog-158" #<id>  members 5  path: same
+  = "prog-16" #<id>  members 3  path: same
+  = "prog-161" #<id>  members 4  path: same
+  = "prog-161" #<id>  members 4  path: same
+  = "prog-163" #<id>  members 7  path: same
+  = "prog-163" #<id>  members 7  path: same
+  = "prog-164" #<id>  members 7  path: same
+  = "prog-164" #<id>  members 5  path: same
+  = "prog-167" #<id>  members 4  path: same
+  = "prog-169" #<id>  members 4  path: same
+  = "prog-17" #<id>  members 3  path: same
+  = "prog-17" #<id>  members 3  path: same
+  = "prog-171" #<id>  members 4  path: same
+  = "prog-18" #<id>  members 10  path: same
+  = "prog-185" #<id>  members 4  path: same
+  = "prog-185" #<id>  members 4  path: same
+  = "prog-186" #<id>  members 4  path: same
+  = "prog-186" #<id>  members 4  path: same
+  = "prog-22" #<id>  members 10  path: same
+  = "prog-22" #<id>  members 7  path: same
+  = "prog-24" #<id>  members 7  path: same
+  = "prog-24" #<id>  members 10  path: same
+  = "prog-26" #<id>  members 4  path: same
+  = "prog-26" #<id>  members 9  path: same
+  = "prog-27" #<id>  members 7  path: same
+  = "prog-27" #<id>  members 10  path: same
+  = "prog-28" #<id>  members 10  path: same
+  = "prog-30" #<id>  members 7  path: same
+  = "prog-30" #<id>  members 12  path: same
+  = "prog-31" #<id>  members 9  path: same
+  = "prog-31" #<id>  members 12  path: same
+  = "prog-31" #<id>  members 4  path: same
+  = "prog-33" #<id>  members 4  path: same
+  = "prog-34" #<id>  members 4  path: same
+  = "prog-38" #<id>  members 4  path: same
+  = "prog-38" #<id>  members 4  path: same
+  = "prog-63" #<id>  members 5  path: same
+  = "prog-63" #<id>  members 7  path: same
+  = "prog-65" #<id>  members 4  path: same
+  = "prog-66" #<id>  members 6  path: same
+  = "prog-66" #<id>  members 6  path: same
+  = "prog-74" #<id>  members 4  path: same
+  = "prog-78" #<id>  members 4  path: same
+  = "prog-78" #<id>  members 4  path: same
+  = "prog-80" #<id>  members 4  path: same
+  = "prog-80" #<id>  members 4  path: same
+  = "prog-82" #<id>  members 4  path: same
+  = "prog-82" #<id>  members 4  path: same
+  = "prog-84" #<id>  members 4  path: same
+  = "prog-84" #<id>  members 4  path: same
+  = "prog-85" #<id>  members 4  path: same
+  = "prog-85" #<id>  members 4  path: same
+  = "prog-88" #<id>  members 4  path: same
+  = "prog-88" #<id>  members 4  path: same
+  = "prog-90" #<id>  members 4  path: same
+  = "prog-92" #<id>  members 4  path: same
+  = "prog-94" #<id>  members 4  path: same
+  = "prog-96" #<id>  members 4  path: same

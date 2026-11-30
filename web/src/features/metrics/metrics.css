@@ -1,0 +1,19 @@
+/* uPlot chrome in the app's tokens (the library's own sheet hard-codes colours). */
+.metric-plot .u-select {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.metric-plot .u-cursor-x,
+.metric-plot .u-cursor-y {
+  border-color: var(--text-secondary);
+}
+.metric-plot .u-over {
+  cursor: crosshair;
+}
+/* Patterns that carry a state when colour alone must not (state timeline, state bar): hatched is bad, dotted is degraded. */
+.state-hatch {
+  background-image: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in srgb, var(--bg-surface) 55%, transparent) 4px 6px) !important;
+}
+.state-dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--bg-surface) 55%, transparent) 1px, transparent 1.5px) !important;
+  background-size: 6px 6px !important;
+}

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+[ -z "${FAKE_PSQL_FAIL:-}" ] || { echo "psql: error: connection refused" >&2; exit 2; }
+case "$*" in *to_regclass*) if [ -n "${FAKE_DB_EMPTY:-}" ] && [ -f "$FAKE_DB_EMPTY" ]; then echo f; else echo t; fi; exit 0 ;; esac
+echo "${FAKE_DB_BYTES:-1048576}"

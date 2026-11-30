@@ -1,0 +1,492 @@
+{
+  "stages": [
+    {
+      "index": 1,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "v-s",
+            "name": "Source",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "s-src",
+                "vdcmId": "v-s",
+                "vdcmName": "Source",
+                "kind": "source",
+                "label": "IN 233.30.0.1:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:s-in",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            },
+            {
+              "id": "blk:protocol_conversion:s-in",
+              "type": "protocol_conversion",
+              "label": "Protocol conversion UDP → SRT",
+              "health": "OK",
+              "detail": {
+                "from": [
+                  "UDP"
+                ],
+                "to": [
+                  "SRT"
+                ]
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "s-ts",
+                "vdcmId": "v-s",
+                "vdcmName": "Source",
+                "kind": "output_ts",
+                "label": "OUT SRT :25011",
+                "protocol": "SRT"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough",
+                "converted": true
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output · protocol conversion",
+              "inputs": [
+                "s-src"
+              ],
+              "blocks": [
+                "blk:passthrough:s-in",
+                "blk:protocol_conversion:s-in"
+              ],
+              "outputs": [
+                "s-ts"
+              ],
+              "packagers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "v-x",
+            "name": "xCoder 01",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "gpA-src",
+                "vdcmId": "v-x",
+                "vdcmName": "xCoder 01",
+                "kind": "source",
+                "label": "IN SRT caller :25011",
+                "protocol": "SRT"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "groups": [
+                "gpA-src:input_ts",
+                "gp-proc:svc_alternate"
+              ]
+            },
+            {
+              "entity": {
+                "entityId": "gpB-src",
+                "vdcmId": "v-x",
+                "vdcmName": "xCoder 01",
+                "kind": "source",
+                "label": "IN SRT caller :55012",
+                "protocol": "SRT"
+              },
+              "health": "OK",
+              "role": "backup",
+              "active": false,
+              "rootCause": false,
+              "alarmCount": 0,
+              "groups": [
+                "gpA-src:input_ts"
+              ]
+            },
+            {
+              "entity": {
+                "entityId": "gpJ-src",
+                "vdcmId": "v-x",
+                "vdcmName": "xCoder 01",
+                "kind": "source",
+                "label": "IN 233.30.1.4:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "backup",
+              "active": false,
+              "rootCause": false,
+              "alarmCount": 0,
+              "groups": [
+                "gp-proc:svc_alternate"
+              ]
+            },
+            {
+              "entity": {
+                "entityId": "gpS-src",
+                "vdcmId": "v-x",
+                "vdcmName": "xCoder 01",
+                "kind": "source",
+                "label": "IN 233.30.3.1:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "backup",
+              "active": false,
+              "rootCause": false,
+              "alarmCount": 0,
+              "groups": [
+                "gp-osvc:out_alternate"
+              ]
+            }
+          ],
+          "blocks": [
+            {
+              "id": "gp-proc",
+              "type": "transcode",
+              "label": "Transcode",
+              "health": "OK",
+              "detail": {
+                "family": "transcode",
+                "ladder": [
+                  "1920x1080p25 @ 6000 kbps"
+                ],
+                "name": "The Gold Plaza",
+                "processingType": "Transcode",
+                "profiles": 1
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:proc:gp-proc"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "gp-ts",
+                "vdcmId": "v-x",
+                "vdcmName": "xCoder 01",
+                "kind": "output_ts",
+                "label": "OUT SRT listener :26007",
+                "protocol": "SRT"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "processed",
+                "lane": "lane:proc:gp-proc",
+                "profile": {
+                  "id": "gp-prof",
+                  "name": "VideoProfile#1",
+                  "label": "1080p25 @ 6 Mb/s",
+                  "width": 1920,
+                  "height": 1080,
+                  "frameRate": "25",
+                  "kbps": 6000,
+                  "codec": "H264"
+                }
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:proc:gp-proc",
+              "kind": "processed",
+              "label": "Transcode · The Gold Plaza",
+              "summary": "1 output · 1 rung",
+              "inputs": [
+                "gpA-src",
+                "gpB-src",
+                "gpJ-src"
+              ],
+              "blocks": [
+                "gp-proc"
+              ],
+              "outputs": [
+                "gp-ts"
+              ],
+              "packagers": [],
+              "groups": [
+                "gpA-src:input_ts",
+                "gp-proc:svc_alternate",
+                "gp-osvc:out_alternate"
+              ]
+            }
+          ],
+          "groups": [
+            {
+              "id": "gpA-src:input_ts",
+              "level": "input_ts",
+              "selection": "select",
+              "policy": {
+                "mode": "Floating",
+                "activation": "Always",
+                "delayMainToBackupS": 0,
+                "delayBackupToMainS": 10
+              },
+              "owner": "gpA-src",
+              "lane": "lane:proc:gp-proc",
+              "legs": [
+                {
+                  "entity": "gpA-src",
+                  "role": "main",
+                  "index": 0,
+                  "active": true,
+                  "upstream": "in_service"
+                },
+                {
+                  "entity": "gpB-src",
+                  "role": "backup",
+                  "index": 1,
+                  "parent": 0,
+                  "active": false,
+                  "upstream": "external",
+                  "candidates": [
+                    {
+                      "linkId": "l-b",
+                      "entityId": "nova-ts",
+                      "vdcmId": "v-o",
+                      "vdcmName": "v-o",
+                      "label": "OUT 233.30.2.1:50000",
+                      "confidence": 0.95
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "gp-proc:svc_alternate",
+              "level": "svc_alternate",
+              "selection": "select",
+              "policy": {
+                "mode": "NonRevertive",
+                "delayMainToBackupS": 0,
+                "delayBackupToMainS": 10
+              },
+              "owner": "gp-proc",
+              "lane": "lane:proc:gp-proc",
+              "legs": [
+                {
+                  "entity": "gpA-src",
+                  "via": "gpA-in",
+                  "role": "main",
+                  "index": 0,
+                  "active": true,
+                  "upstream": "in_service"
+                },
+                {
+                  "entity": "gpJ-src",
+                  "via": "gpJ-in",
+                  "role": "backup",
+                  "index": 1,
+                  "parent": 0,
+                  "active": false,
+                  "upstream": "external",
+                  "candidates": [
+                    {
+                      "linkId": "l-j",
+                      "entityId": "jeo-ts",
+                      "vdcmId": "v-o",
+                      "vdcmName": "v-o",
+                      "label": "OUT 233.30.1.4:50000",
+                      "confidence": 0.95
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "gp-osvc:out_alternate",
+              "level": "out_alternate",
+              "selection": "select",
+              "policy": {},
+              "owner": "gp-ts",
+              "lane": "lane:proc:gp-proc",
+              "legs": [
+                {
+                  "entity": "gp-proc",
+                  "role": "main",
+                  "index": 0,
+                  "active": true,
+                  "upstream": "none"
+                },
+                {
+                  "entity": "gpS-src",
+                  "via": "gpS-in",
+                  "role": "backup",
+                  "index": 1,
+                  "parent": 0,
+                  "active": false,
+                  "upstream": "external",
+                  "candidates": [
+                    {
+                      "linkId": "l-so",
+                      "entityId": "soc-ts",
+                      "vdcmId": "v-o",
+                      "vdcmName": "v-o",
+                      "label": "OUT 233.30.3.1:50000",
+                      "confidence": 0.95
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "d:blk:passthrough:s-in\u003eblk:protocol_conversion:s-in",
+      "fromEntity": "blk:passthrough:s-in",
+      "toEntity": "blk:protocol_conversion:s-in",
+      "protocol": "",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:protocol_conversion:s-in\u003es-ts",
+      "fromEntity": "blk:protocol_conversion:s-in",
+      "toEntity": "s-ts",
+      "protocol": "SRT",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:gp-proc\u003egp-ts",
+      "fromEntity": "gp-proc",
+      "toEntity": "gp-ts",
+      "protocol": "SRT",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "processed",
+      "lane": "lane:proc:gp-proc"
+    },
+    {
+      "id": "d:gpA-src\u003egp-proc",
+      "fromEntity": "gpA-src",
+      "toEntity": "gp-proc",
+      "protocol": "SRT",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "processed",
+      "lane": "lane:proc:gp-proc"
+    },
+    {
+      "id": "d:gpB-src\u003egp-proc",
+      "fromEntity": "gpB-src",
+      "toEntity": "gp-proc",
+      "protocol": "SRT",
+      "label": "",
+      "active": false,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "processed",
+      "lane": "lane:proc:gp-proc"
+    },
+    {
+      "id": "d:gpJ-src\u003egp-proc",
+      "fromEntity": "gpJ-src",
+      "toEntity": "gp-proc",
+      "protocol": "UDP",
+      "label": "",
+      "active": false,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "processed",
+      "lane": "lane:proc:gp-proc"
+    },
+    {
+      "id": "d:s-src\u003eblk:passthrough:s-in",
+      "fromEntity": "s-src",
+      "toEntity": "blk:passthrough:s-in",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "x:s-ts\u003egpA-src",
+      "fromEntity": "s-ts",
+      "toEntity": "gpA-src",
+      "protocol": "SRT",
+      "label": ":25011",
+      "active": true,
+      "health": "OK",
+      "linkId": "l-s",
+      "ambiguous": false
+    }
+  ],
+  "unresolved": [],
+  "schema": 3
+}

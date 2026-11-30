@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Test double for docker in deploy/test/compose.sh: the registry, images and containers of one host. Database commands inside the
+# postgres container go to ../fakes/docker. State in $FAKE_STATE: registry and images (one ref per line), pg_running, volume,
+# other_dir (a working directory of the same project). Knobs: FAKE_NOT_READY, FAKE_CONFIG_FAIL, FAKE_UP_FAIL and those of ../fakes/docker.
+S="${FAKE_STATE:?FAKE_STATE not set}"
+ref() { echo "$(grep '^VDCM_MON_IMAGE=' .env | tail -1 | cut -d= -f2):$(grep '^VDCM_MON_TAG=' .env | tail -1 | cut -d= -f2)"; }
+case "${1:-} ${2:-}" in
+  "info "*|"compose version") echo "docker $*" >> "$S/calls.log"; [ -z "${FAKE_NO_DOCKER:-}" ] || exit 1; mkdir -p "$S/dockerroot"; echo "$S/dockerroot"; exit 0 ;;
+  "ps -a") [ ! -f "$S/other_dir" ] || cat "$S/other_dir"; exit 0 ;;
+  "volume inspect") echo "docker $*" >> "$S/calls.log"; [ -f "$S/volume" ]; exit ;;
+  "pull "*) echo "docker $*" >> "$S/calls.log"; grep -qxF "$2" "$S/registry" 2>/dev/null || { echo "manifest unknown" >&2; exit 1; }; echo "$2" >> "$S/images"; exit 0 ;;
+  "image inspect") echo "docker $*" >> "$S/calls.log"; grep -qxF "$3" "$S/images" 2>/dev/null; exit ;;
+  "compose config") echo "docker $*" >> "$S/calls.log"; [ -z "${FAKE_CONFIG_FAIL:-}" ]; exit ;;
+  "compose port") [ -z "${FAKE_PUBLISHED:-}" ] || echo "$FAKE_PUBLISHED"; exit 0 ;;
+  "compose down") echo "docker $*" >> "$S/calls.log"; exit 0 ;;
+  "compose up")
+    echo "docker $*" >> "$S/calls.log"
+    [ -z "${FAKE_UP_FAIL:-}" ] || exit 1
+    r="$(ref)"; grep -qxF "$r" "$S/images" 2>/dev/null || grep -qxF "$r" "$S/registry" 2>/dev/null || { echo "no such image $r" >&2; exit 1; }
+    echo "$r env_image=${VDCM_MON_IMAGE:-unset}" >> "$S/up.log"; touch "$S/pg_running" "$S/volume"; exit 0 ;;
+  "compose exec")
+    case "$*" in
+      *readyz*) [ -z "${FAKE_NOT_READY:-}" ] || exit 1; echo '{"status":"ok"}'; exit 0 ;;
+      *--version*) echo 1.0.0; exit 0 ;;
+    esac ;;
+esac
+exec "$(dirname "$0")/../fakes/docker" "$@"

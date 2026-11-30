@@ -1,0 +1,31 @@
+{
+  "alarms": [
+    {
+      "ageSeconds": 420,
+      "category": "redundancy",
+      "detail": "Service The Gold Plaza: Backup lost: IN SRT caller :55012 on xCoder 01 (programme \"Nova Tournament\") is not healthy, a failure of the active leg would take it off air (feed chain: Transcode Nova Tournament on Source alarm Service Loss (critical))",
+      "entity": "SRT caller :55012",
+      "id": "00000000-0000-4000-8000-000000000003",
+      "link": "https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000003",
+      "name": "Backup lost",
+      "services": [
+        "The Gold Plaza"
+      ],
+      "severity": "warning",
+      "since": "2026-11-06T11:53:00Z",
+      "vdcm": "vdcm-lab-1",
+      "where": "vdcm-lab-1 › SRT caller :55012 › Service The Gold Plaza: Backup lost: IN SRT caller :55012 on xCoder 01 (programme \"Nova Tournament\") is not healthy, a failure of the active leg would take it off air (feed chain: Transcode Nova Tournament on Source alarm Service Loss (critical))"
+    }
+  ],
+  "deliveryId": "d-backup",
+  "event": "open",
+  "headline": "Warning · Backup lost",
+  "link": "https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000003",
+  "rule": "Critical to NOC",
+  "sentAt": "2026-11-06T12:00:00Z",
+  "severity": "warning",
+  "subject": "WARNING · Backup lost · SRT caller :55012",
+  "title": "[WARNING] Alarm opened: Backup lost",
+  "total": 1,
+  "version": 1
+}

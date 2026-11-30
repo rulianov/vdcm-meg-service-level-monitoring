@@ -1,0 +1,535 @@
+{
+  "edges": [
+    {
+      "active": true,
+      "ambiguous": false,
+      "fromEntity": "east/p1080",
+      "health": "OK",
+      "id": "d:east/p1080\u003eeast/p1080/ts/HTTP",
+      "label": "",
+      "lane": "lane:proc:east/p1080",
+      "origin": "processed",
+      "protocol": "HTTP",
+      "services": [
+        "svc/ESPORT 1080 SDR S"
+      ],
+      "toEntity": "east/p1080/ts/HTTP"
+    },
+    {
+      "active": true,
+      "ambiguous": false,
+      "fromEntity": "east/p1080",
+      "health": "OK",
+      "id": "d:east/p1080\u003eeast/p1080/ts/SRT",
+      "label": "",
+      "lane": "lane:proc:east/p1080",
+      "origin": "processed",
+      "protocol": "SRT",
+      "services": [
+        "svc/ESPORT 1080 SDR S"
+      ],
+      "toEntity": "east/p1080/ts/SRT"
+    },
+    {
+      "active": true,
+      "ambiguous": false,
+      "fromEntity": "east/p720",
+      "health": "OK",
+      "id": "d:east/p720\u003eeast/p720/ts/HTTP",
+      "label": "",
+      "lane": "lane:proc:east/p720",
+      "origin": "processed",
+      "protocol": "HTTP",
+      "services": [
+        "svc/ESPORT 720 SDR S"
+      ],
+      "toEntity": "east/p720/ts/HTTP"
+    },
+    {
+      "active": true,
+      "ambiguous": false,
+      "fromEntity": "east/src",
+      "health": "OK",
+      "id": "d:east/src\u003eeast/p1080",
+      "label": "",
+      "lane": "lane:proc:east/p1080",
+      "origin": "processed",
+      "protocol": "SRT",
+      "services": [
+        "svc/ESPORT 1080 SDR S"
+      ],
+      "toEntity": "east/p1080"
+    },
+    {
+      "active": true,
+      "ambiguous": false,
+      "fromEntity": "east/src",
+      "health": "OK",
+      "id": "d:east/src\u003eeast/p720",
+      "label": "",
+      "lane": "lane:proc:east/p720",
+      "origin": "processed",
+      "protocol": "SRT",
+      "services": [
+        "svc/ESPORT 720 SDR S"
+      ],
+      "toEntity": "east/p720"
+    },
+    {
+      "active": true,
+      "ambiguous": false,
+      "fromEntity": "west/p1080",
+      "health": "OK",
+      "id": "d:west/p1080\u003ewest/p1080/ts/HTTP",
+      "label": "",
+      "lane": "lane:proc:west/p1080",
+      "origin": "processed",
+      "protocol": "HTTP",
+      "services": [
+        "svc/ESPORT 1080 SDR N"
+      ],
+      "toEntity": "west/p1080/ts/HTTP"
+    },
+    {
+      "active": true,
+      "ambiguous": false,
+      "fromEntity": "west/p1080",
+      "health": "OK",
+      "id": "d:west/p1080\u003ewest/p1080/ts/SRT",
+      "label": "",
+      "lane": "lane:proc:west/p1080",
+      "origin": "processed",
+      "protocol": "SRT",
+      "services": [
+        "svc/ESPORT 1080 SDR N"
+      ],
+      "toEntity": "west/p1080/ts/SRT"
+    },
+    {
+      "active": true,
+      "ambiguous": false,
+      "fromEntity": "west/p720",
+      "health": "OK",
+      "id": "d:west/p720\u003ewest/p720/ts/HTTP",
+      "label": "",
+      "lane": "lane:proc:west/p720",
+      "origin": "processed",
+      "protocol": "HTTP",
+      "services": [
+        "svc/ESPORT 720 SDR S"
+      ],
+      "toEntity": "west/p720/ts/HTTP"
+    },
+    {
+      "active": true,
+      "ambiguous": false,
+      "fromEntity": "west/src",
+      "health": "OK",
+      "id": "d:west/src\u003ewest/p1080",
+      "label": "",
+      "lane": "lane:proc:west/p1080",
+      "origin": "processed",
+      "protocol": "SRT",
+      "services": [
+        "svc/ESPORT 1080 SDR N"
+      ],
+      "toEntity": "west/p1080"
+    },
+    {
+      "active": true,
+      "ambiguous": false,
+      "fromEntity": "west/src",
+      "health": "OK",
+      "id": "d:west/src\u003ewest/p720",
+      "label": "",
+      "lane": "lane:proc:west/p720",
+      "origin": "processed",
+      "protocol": "SRT",
+      "services": [
+        "svc/ESPORT 720 SDR S"
+      ],
+      "toEntity": "west/p720"
+    }
+  ],
+  "stages": [
+    {
+      "haGroup": {
+        "id": "ha/oci",
+        "mode": "active_active",
+        "name": "oci",
+        "spareTotal": 1,
+        "spares": 0,
+        "type": "pair"
+      },
+      "hops": [
+        {
+          "active": true,
+          "blocks": [
+            {
+              "alarmCount": 0,
+              "detail": {
+                "family": "transcode",
+                "name": "ESPORT 720 SDR S",
+                "processingType": "HD_Transcode",
+                "profiles": 0
+              },
+              "health": "OK",
+              "id": "east/p720",
+              "label": "Transcode",
+              "lane": "lane:proc:east/p720",
+              "rootCause": false,
+              "services": [
+                "svc/ESPORT 720 SDR S"
+              ],
+              "type": "transcode"
+            },
+            {
+              "alarmCount": 0,
+              "detail": {
+                "family": "transcode",
+                "name": "ESPORT 1080 SDR S",
+                "processingType": "FHD_Transcode",
+                "profiles": 0
+              },
+              "health": "OK",
+              "id": "east/p1080",
+              "label": "Transcode",
+              "lane": "lane:proc:east/p1080",
+              "rootCause": false,
+              "services": [
+                "svc/ESPORT 1080 SDR S"
+              ],
+              "type": "transcode"
+            }
+          ],
+          "health": "OK",
+          "inputs": [
+            {
+              "active": true,
+              "alarmCount": 0,
+              "entity": {
+                "entityId": "east/src",
+                "kind": "source",
+                "label": "IN SRT listener :25002",
+                "protocol": "SRT",
+                "vdcmId": "east",
+                "vdcmName": "vdcm-gw-tc-pkg-us-east"
+              },
+              "health": "OK",
+              "role": "main",
+              "rootCause": false,
+              "services": [
+                "svc/ESPORT 720 SDR S",
+                "svc/ESPORT 1080 SDR S"
+              ]
+            }
+          ],
+          "lanes": [
+            {
+              "blocks": [
+                "east/p1080"
+              ],
+              "id": "lane:proc:east/p1080",
+              "inputs": [
+                "east/src"
+              ],
+              "kind": "processed",
+              "label": "Transcode · ESPORT 1080 SDR S",
+              "outputs": [
+                "east/p1080/ts/SRT",
+                "east/p1080/ts/HTTP"
+              ],
+              "packagers": [],
+              "services": [
+                "svc/ESPORT 1080 SDR S"
+              ],
+              "summary": "2 outputs"
+            },
+            {
+              "blocks": [
+                "east/p720"
+              ],
+              "id": "lane:proc:east/p720",
+              "inputs": [
+                "east/src"
+              ],
+              "kind": "processed",
+              "label": "Transcode · ESPORT 720 SDR S",
+              "outputs": [
+                "east/p720/ts/HTTP"
+              ],
+              "packagers": [],
+              "services": [
+                "svc/ESPORT 720 SDR S"
+              ],
+              "summary": "1 output"
+            }
+          ],
+          "leg": "main",
+          "outputs": [
+            {
+              "active": true,
+              "alarmCount": 0,
+              "entity": {
+                "entityId": "east/p720/ts/HTTP",
+                "kind": "output_ts",
+                "label": "OUT HTTP :0",
+                "protocol": "HTTP",
+                "vdcmId": "east",
+                "vdcmName": "vdcm-gw-tc-pkg-us-east"
+              },
+              "health": "OK",
+              "origin": {
+                "kind": "processed",
+                "lane": "lane:proc:east/p720"
+              },
+              "role": "main",
+              "rootCause": false,
+              "services": [
+                "svc/ESPORT 720 SDR S"
+              ]
+            },
+            {
+              "active": true,
+              "alarmCount": 0,
+              "entity": {
+                "entityId": "east/p1080/ts/SRT",
+                "kind": "output_ts",
+                "label": "OUT SRT :26000",
+                "protocol": "SRT",
+                "vdcmId": "east",
+                "vdcmName": "vdcm-gw-tc-pkg-us-east"
+              },
+              "health": "OK",
+              "origin": {
+                "kind": "processed",
+                "lane": "lane:proc:east/p1080"
+              },
+              "role": "main",
+              "rootCause": false,
+              "services": [
+                "svc/ESPORT 1080 SDR S"
+              ]
+            },
+            {
+              "active": true,
+              "alarmCount": 0,
+              "entity": {
+                "entityId": "east/p1080/ts/HTTP",
+                "kind": "output_ts",
+                "label": "OUT HTTP :0",
+                "protocol": "HTTP",
+                "vdcmId": "east",
+                "vdcmName": "vdcm-gw-tc-pkg-us-east"
+              },
+              "health": "OK",
+              "origin": {
+                "kind": "processed",
+                "lane": "lane:proc:east/p1080"
+              },
+              "role": "main",
+              "rootCause": false,
+              "services": [
+                "svc/ESPORT 1080 SDR S"
+              ]
+            }
+          ],
+          "services": [
+            "svc/ESPORT 720 SDR S",
+            "svc/ESPORT 1080 SDR S"
+          ],
+          "vdcm": {
+            "id": "east",
+            "name": "vdcm-gw-tc-pkg-us-east",
+            "reachable": true
+          }
+        },
+        {
+          "active": true,
+          "blocks": [
+            {
+              "alarmCount": 0,
+              "detail": {
+                "family": "transcode",
+                "name": "ESPORT 1080 SDR N",
+                "processingType": "FHD_Transcode",
+                "profiles": 0
+              },
+              "health": "OK",
+              "id": "west/p1080",
+              "label": "Transcode",
+              "lane": "lane:proc:west/p1080",
+              "rootCause": false,
+              "services": [
+                "svc/ESPORT 1080 SDR N"
+              ],
+              "type": "transcode"
+            },
+            {
+              "alarmCount": 0,
+              "detail": {
+                "family": "transcode",
+                "name": "ESPORT 720 SDR S",
+                "processingType": "HD_Transcode",
+                "profiles": 0
+              },
+              "health": "OK",
+              "id": "west/p720",
+              "label": "Transcode",
+              "lane": "lane:proc:west/p720",
+              "rootCause": false,
+              "services": [
+                "svc/ESPORT 720 SDR S"
+              ],
+              "type": "transcode"
+            }
+          ],
+          "health": "OK",
+          "inputs": [
+            {
+              "active": true,
+              "alarmCount": 0,
+              "entity": {
+                "entityId": "west/src",
+                "kind": "source",
+                "label": "IN SRT listener :25002",
+                "protocol": "SRT",
+                "vdcmId": "west",
+                "vdcmName": "vdcm-gw-tc-pkg-us-west"
+              },
+              "health": "OK",
+              "role": "main",
+              "rootCause": false,
+              "services": [
+                "svc/ESPORT 1080 SDR N",
+                "svc/ESPORT 720 SDR S"
+              ]
+            }
+          ],
+          "lanes": [
+            {
+              "blocks": [
+                "west/p1080"
+              ],
+              "id": "lane:proc:west/p1080",
+              "inputs": [
+                "west/src"
+              ],
+              "kind": "processed",
+              "label": "Transcode · ESPORT 1080 SDR N",
+              "outputs": [
+                "west/p1080/ts/SRT",
+                "west/p1080/ts/HTTP"
+              ],
+              "packagers": [],
+              "services": [
+                "svc/ESPORT 1080 SDR N"
+              ],
+              "summary": "2 outputs"
+            },
+            {
+              "blocks": [
+                "west/p720"
+              ],
+              "id": "lane:proc:west/p720",
+              "inputs": [
+                "west/src"
+              ],
+              "kind": "processed",
+              "label": "Transcode · ESPORT 720 SDR S",
+              "outputs": [
+                "west/p720/ts/HTTP"
+              ],
+              "packagers": [],
+              "services": [
+                "svc/ESPORT 720 SDR S"
+              ],
+              "summary": "1 output"
+            }
+          ],
+          "leg": "backup",
+          "outputs": [
+            {
+              "active": true,
+              "alarmCount": 0,
+              "entity": {
+                "entityId": "west/p1080/ts/SRT",
+                "kind": "output_ts",
+                "label": "OUT SRT :26000",
+                "protocol": "SRT",
+                "vdcmId": "west",
+                "vdcmName": "vdcm-gw-tc-pkg-us-west"
+              },
+              "health": "OK",
+              "origin": {
+                "kind": "processed",
+                "lane": "lane:proc:west/p1080"
+              },
+              "role": "main",
+              "rootCause": false,
+              "services": [
+                "svc/ESPORT 1080 SDR N"
+              ]
+            },
+            {
+              "active": true,
+              "alarmCount": 0,
+              "entity": {
+                "entityId": "west/p1080/ts/HTTP",
+                "kind": "output_ts",
+                "label": "OUT HTTP :0",
+                "protocol": "HTTP",
+                "vdcmId": "west",
+                "vdcmName": "vdcm-gw-tc-pkg-us-west"
+              },
+              "health": "OK",
+              "origin": {
+                "kind": "processed",
+                "lane": "lane:proc:west/p1080"
+              },
+              "role": "main",
+              "rootCause": false,
+              "services": [
+                "svc/ESPORT 1080 SDR N"
+              ]
+            },
+            {
+              "active": true,
+              "alarmCount": 0,
+              "entity": {
+                "entityId": "west/p720/ts/HTTP",
+                "kind": "output_ts",
+                "label": "OUT HTTP :0",
+                "protocol": "HTTP",
+                "vdcmId": "west",
+                "vdcmName": "vdcm-gw-tc-pkg-us-west"
+              },
+              "health": "OK",
+              "origin": {
+                "kind": "processed",
+                "lane": "lane:proc:west/p720"
+              },
+              "role": "main",
+              "rootCause": false,
+              "services": [
+                "svc/ESPORT 720 SDR S"
+              ]
+            }
+          ],
+          "services": [
+            "svc/ESPORT 1080 SDR N",
+            "svc/ESPORT 720 SDR S"
+          ],
+          "vdcm": {
+            "id": "west",
+            "name": "vdcm-gw-tc-pkg-us-west",
+            "reachable": true
+          }
+        }
+      ],
+      "index": 1,
+      "redundancy": "pair"
+    }
+  ],
+  "unresolved": []
+}

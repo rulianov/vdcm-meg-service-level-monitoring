@@ -1,0 +1,193 @@
+{
+  "stages": [
+    {
+      "index": 1,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "v-x",
+            "name": "xCoder 01",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "m-src",
+                "vdcmId": "v-x",
+                "vdcmName": "xCoder 01",
+                "kind": "source",
+                "label": "IN SRT caller :25004",
+                "protocol": "SRT"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "groups": [
+                "m-src:input_merge"
+              ]
+            }
+          ],
+          "blocks": [
+            {
+              "id": "x-proc",
+              "type": "transcode",
+              "label": "Transcode",
+              "health": "OK",
+              "detail": {
+                "family": "transcode",
+                "ladder": [
+                  "1920x1080p25 @ 6000 kbps"
+                ],
+                "name": "News",
+                "processingType": "Transcode",
+                "profiles": 1
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:proc:x-proc"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "x-ts",
+                "vdcmId": "v-x",
+                "vdcmName": "xCoder 01",
+                "kind": "output_ts",
+                "label": "OUT SRT listener :26007",
+                "protocol": "SRT"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "processed",
+                "lane": "lane:proc:x-proc",
+                "profile": {
+                  "id": "x-prof",
+                  "name": "VideoProfile#1",
+                  "label": "1080p25 @ 6 Mb/s",
+                  "width": 1920,
+                  "height": 1080,
+                  "frameRate": "25",
+                  "kbps": 6000,
+                  "codec": "H264"
+                }
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:proc:x-proc",
+              "kind": "processed",
+              "label": "Transcode · News",
+              "summary": "1 output · 1 rung",
+              "inputs": [
+                "m-src"
+              ],
+              "blocks": [
+                "x-proc"
+              ],
+              "outputs": [
+                "x-ts"
+              ],
+              "packagers": [],
+              "groups": [
+                "m-src:input_merge",
+                "x-ts:out_merge"
+              ]
+            }
+          ],
+          "groups": [
+            {
+              "id": "m-src:input_merge",
+              "level": "input_merge",
+              "selection": "merge",
+              "policy": {},
+              "owner": "m-src",
+              "lane": "lane:proc:x-proc",
+              "legs": [
+                {
+                  "entity": "m-src",
+                  "role": "main",
+                  "index": 0,
+                  "active": true,
+                  "upstream": "none"
+                },
+                {
+                  "entity": "m-src",
+                  "sub": "backup_socket",
+                  "role": "backup",
+                  "index": 1,
+                  "active": true,
+                  "upstream": "none"
+                }
+              ]
+            },
+            {
+              "id": "x-ts:out_merge",
+              "level": "out_merge",
+              "selection": "merge",
+              "policy": {},
+              "owner": "x-ts",
+              "lane": "lane:proc:x-proc",
+              "legs": [
+                {
+                  "entity": "x-ts",
+                  "role": "main",
+                  "index": 0,
+                  "active": true,
+                  "upstream": "none"
+                },
+                {
+                  "entity": "x-ts",
+                  "sub": "backup_socket",
+                  "role": "backup",
+                  "index": 1,
+                  "active": true,
+                  "upstream": "none"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "d:m-src\u003ex-proc",
+      "fromEntity": "m-src",
+      "toEntity": "x-proc",
+      "protocol": "SRT",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "processed",
+      "lane": "lane:proc:x-proc"
+    },
+    {
+      "id": "d:x-proc\u003ex-ts",
+      "fromEntity": "x-proc",
+      "toEntity": "x-ts",
+      "protocol": "SRT",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "processed",
+      "lane": "lane:proc:x-proc"
+    }
+  ],
+  "unresolved": [],
+  "schema": 3
+}

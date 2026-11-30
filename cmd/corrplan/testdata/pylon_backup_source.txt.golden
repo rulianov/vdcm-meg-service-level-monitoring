@@ -1,0 +1,103 @@
+corrplan: dry run of redundancy_model=groups against the stored services (read only: nothing is written, no device is contacted)
+
+SUMMARY
+  services                          before 4   after 4
+  kept, members unchanged           0
+  kept, members changed (id kept)   4   members gained 7, lost 7
+  created                           0   (0 members), without a clear reason 0
+  retired                           0   forwarded 0, WITHOUT a forward 0
+  backup relations                  before 0   after 0   (0 added, 0 removed)
+  redundancy groups                 total 8: input_ts 8
+  group states from the live flags  total 8: unknown 8
+  paths (groups graph v3)           same 0, changed 4, new 0, not built 0
+RESULT: OK, nothing stops the switch (every retire has a forward, every create has a reason, every path builds)
+
+SERVICES WITH A CHANGE, A GROUP OR A RELATION (4)
+
+~ "prog-01" #<id>  KEEP  members 22 -> 22
+    devices: dev-01, dev-02, dev-03, dev-04
+    members lost (2):
+      dev-01:source:234.1.1.1:50000 (Data2) (source)
+      dev-02:source:234.1.1.1:50000 (Data2) (source)
+    members gained (2):
+      dev-01:source:234.1.1.1:50000 (Data2) (leg)
+      dev-02:source:234.1.1.1:50000 (Data2) (leg)
+    path: changed (2 groups, 4 legs)
+      + stage 2 dev-01 group <uuid>:input_ts level=input_ts selection=select mode="Revertive"
+      + stage 2 dev-01 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=true upstream=in_service
+      + stage 2 dev-01 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=in_service
+      + stage 2 dev-02 group <uuid>:input_ts level=input_ts selection=select mode="Revertive"
+      + stage 2 dev-02 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=false upstream=in_service
+      + stage 2 dev-02 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=in_service
+    group input_ts (select, Revertive, edges) owner dev-01:source:234.1.1.1:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-01:source:234.1.1.1:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-01:source:234.1.1.1:50000 (Data2)  [standby; in the service]
+    group input_ts (select, Revertive, edges) owner dev-02:source:234.1.1.1:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-02:source:234.1.1.1:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-02:source:234.1.1.1:50000 (Data2)  [standby; in the service]
+
+~ "prog-02" #<id>  KEEP  members 22 -> 22
+    devices: dev-01, dev-02, dev-03, dev-04
+    members lost (2):
+      dev-01:source:234.1.2.1:50000 (Data2) (source)
+      dev-02:source:234.1.2.1:50000 (Data2) (source)
+    members gained (2):
+      dev-01:source:234.1.2.1:50000 (Data2) (leg)
+      dev-02:source:234.1.2.1:50000 (Data2) (leg)
+    path: changed (2 groups, 4 legs)
+      + stage 2 dev-01 group <uuid>:input_ts level=input_ts selection=select mode="Revertive"
+      + stage 2 dev-01 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=true upstream=in_service
+      + stage 2 dev-01 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=in_service
+      + stage 2 dev-02 group <uuid>:input_ts level=input_ts selection=select mode="Revertive"
+      + stage 2 dev-02 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=false upstream=in_service
+      + stage 2 dev-02 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=in_service
+    group input_ts (select, Revertive, edges) owner dev-01:source:234.1.2.1:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-01:source:234.1.2.1:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-01:source:234.1.2.1:50000 (Data2)  [standby; in the service]
+    group input_ts (select, Revertive, edges) owner dev-02:source:234.1.2.1:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-02:source:234.1.2.1:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-02:source:234.1.2.1:50000 (Data2)  [standby; in the service]
+
+~ "prog-03" #<id>  KEEP  members 23 -> 23
+    devices: dev-01, dev-02, dev-03, dev-04
+    members lost (1):
+      dev-02:source:234.1.3.1:50000 (Data2) (source)
+    members gained (1):
+      dev-02:source:234.1.3.1:50000 (Data2) (leg)
+    path: changed (2 groups, 4 legs)
+      + stage 2 dev-01 group <uuid>:input_ts level=input_ts selection=select mode="Revertive"
+      + stage 2 dev-01 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=true upstream=in_service
+      + stage 2 dev-01 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=in_service
+      + stage 2 dev-02 group <uuid>:input_ts level=input_ts selection=select mode="Revertive"
+      + stage 2 dev-02 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=false upstream=in_service
+      + stage 2 dev-02 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=in_service
+    group input_ts (select, Revertive, edges) owner dev-02:source:234.1.3.1:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-02:source:234.1.3.1:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-02:source:234.1.3.1:50000 (Data2)  [standby; in the service]
+    group input_ts (select, Revertive, edges) owner dev-01:source:234.1.3.1:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-01:source:234.1.3.1:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-01:source:234.1.3.1:50000 (Data2)  [standby; in the service]
+
+~ "prog-06" #<id>  KEEP  members 20 -> 20
+    devices: dev-01, dev-02, dev-03, dev-04
+    members lost (2):
+      dev-01:source:234.1.4.1:50000 (Data2) (source)
+      dev-02:source:234.1.4.1:50000 (Data2) (source)
+    members gained (2):
+      dev-01:source:234.1.4.1:50000 (Data2) (leg)
+      dev-02:source:234.1.4.1:50000 (Data2) (leg)
+    path: changed (2 groups, 4 legs)
+      + stage 2 dev-01 group <uuid>:input_ts level=input_ts selection=select mode="Revertive"
+      + stage 2 dev-01 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=true upstream=in_service
+      + stage 2 dev-01 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=in_service
+      + stage 2 dev-02 group <uuid>:input_ts level=input_ts selection=select mode="Revertive"
+      + stage 2 dev-02 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=false upstream=in_service
+      + stage 2 dev-02 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=in_service
+    group input_ts (select, Revertive, edges) owner dev-01:source:234.1.4.1:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-01:source:234.1.4.1:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-01:source:234.1.4.1:50000 (Data2)  [standby; in the service]
+    group input_ts (select, Revertive, edges) owner dev-02:source:234.1.4.1:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-02:source:234.1.4.1:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-02:source:234.1.4.1:50000 (Data2)  [standby; in the service]
+
+SERVICES WITHOUT ANY OF THESE: membership and path stay as they are (0)

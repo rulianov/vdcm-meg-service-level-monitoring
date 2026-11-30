@@ -1,0 +1,241 @@
+From: "Monitor" <monitor@example.com>
+To: <noc@example.com>, <duty@example.com>
+Subject: =?utf-8?q?CRITICAL_=C2=B7_12_alarms_opened?=
+Date: Fri, 06 Nov 2026 12:00:00 +0000
+Message-ID: <11111111-2222-4333-8444-000000000006@example.com>
+MIME-Version: 1.0
+Auto-Submitted: auto-generated
+X-Auto-Response-Suppress: All
+Importance: high
+X-Priority: 1
+X-VDCM-Delivery: 11111111-2222-4333-8444-000000000006
+X-VDCM-Event: open
+X-VDCM-Severity: critical
+Content-Type: multipart/alternative; boundary="vdcm-11111111222243338444000000000006"
+
+--vdcm-11111111222243338444000000000006
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+[CRITICAL] Alarm opened: 12 alarms
+
+- Output bitrate zero (critical)
+  Where: vdcm-lab-1 =E2=80=BA Output TS 1
+  Services: News HD
+  Since 2026-11-06 11:53 UTC (7 min ago)
+  https://monitor.example.com/alarms?alarm=3D00000000-0000-4000-8000-000000=
+000200
+
+- Input signal lost (critical)
+  Where: vdcm-lab-1 =E2=80=BA Output TS 4
+  Services: News HD
+  Since 2026-11-06 11:53 UTC (7 min ago)
+  https://monitor.example.com/alarms?alarm=3D00000000-0000-4000-8000-000000=
+000203
+
+- SRT input link lost (major)
+  Where: vdcm-lab-1 =E2=80=BA Output TS 2
+  Services: News HD
+  Since 2026-11-06 11:53 UTC (7 min ago)
+  https://monitor.example.com/alarms?alarm=3D00000000-0000-4000-8000-000000=
+000201
+
+- SRT input link lost (major)
+  Where: vdcm-lab-1 =E2=80=BA Output TS 3
+  Services: News HD
+  Since 2026-11-06 11:53 UTC (7 min ago)
+  https://monitor.example.com/alarms?alarm=3D00000000-0000-4000-8000-000000=
+000202
+
+- Packet loss high (minor)
+  Where: vdcm-lab-1 =E2=80=BA Output TS 5
+  Services: News HD
+  Since 2026-11-06 11:53 UTC (7 min ago)
+  https://monitor.example.com/alarms?alarm=3D00000000-0000-4000-8000-000000=
+000204
+
+- Packet loss high (warning)
+  Where: vdcm-lab-1 =E2=80=BA Output TS 6
+  Services: News HD
+  Since 2026-11-06 11:53 UTC (7 min ago)
+  https://monitor.example.com/alarms?alarm=3D00000000-0000-4000-8000-000000=
+000205
+
+- Backup degraded (warning)
+  Where: vdcm-lab-1 =E2=80=BA SRT caller :55012
+  Services: News HD
+  Detail: Service The Gold Plaza: Backup degraded: IN SRT caller :55012 on =
+xCoder 01 (programme "Nova Tournament") has a degraded feed chain, it may n=
+ot deliver when it is needed (feed chain: OUT SRT :26010 on Source state WA=
+RNING)
+  Since 2026-11-06 11:53 UTC (7 min ago)
+  https://monitor.example.com/alarms?alarm=3D00000000-0000-4000-8000-000000=
+000210
+
+... and 5 more
+
+Open in Service Health Monitor: https://monitor.example.com/alarms
+
+Rule: Everything
+
+--vdcm-11111111222243338444000000000006
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html>
+<html lang=3D"en" xmlns=3D"http://www.w3.org/1999/xhtml"><head>
+<meta charset=3D"utf-8">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=3D1">
+<meta name=3D"color-scheme" content=3D"light dark">
+<meta name=3D"supported-color-schemes" content=3D"light dark">
+<title>CRITICAL =C2=B7 12 alarms opened</title>
+<style>@media (prefers-color-scheme: dark){.bg-page{background:#121417 !imp=
+ortant}.card{background:#1e2227 !important}.txt{color:#e8eaed !important}.m=
+ute{color:#9aa4ae !important}.rule{border-color:#343a41 !important}}</style=
+>
+</head>
+<body bgcolor=3D"#f4f5f7" class=3D"bg-page" style=3D"margin:0;padding:0;bac=
+kground:#f4f5f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Rob=
+oto,Helvetica,Arial,sans-serif;color:#1a1d21;-webkit-text-size-adjust:100%"=
+>
+<div style=3D"display:none;max-height:0;max-width:0;overflow:hidden;opacity=
+:0;font-size:1px;line-height:1px;color:#f4f5f7;mso-hide:all">Alarm opened =
+=C2=B7 2 Critical =C2=B7 2 Major =C2=B7 1 Minor =C2=B7 2 Warning&zwnj;&nbsp=
+;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&z=
+wnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj=
+;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&n=
+bsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp=
+;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&z=
+wnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj=
+;&nbsp;&zwnj;&nbsp;</div>
+<table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" bgcolor=3D"#f4f5f7" class=3D"bg-page" style=3D"backgrou=
+nd:#f4f5f7"><tr><td align=3D"center" style=3D"padding:12px 8px">
+<table role=3D"presentation" width=3D"600" cellpadding=3D"0" cellspacing=3D=
+"0" border=3D"0" bgcolor=3D"#ffffff" class=3D"card" style=3D"width:100%;max=
+-width:600px;background:#ffffff;border-radius:8px">
+<tr><td bgcolor=3D"#c62828" style=3D"background:#c62828;color:#ffffff;paddi=
+ng:16px 20px;border-radius:8px 8px 0 0">
+<table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0"><tr><td style=3D"font-family:-apple-system,BlinkMacSyst=
+emFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-hei=
+ght:20px;font-weight:bold;letter-spacing:1px;color:#ffffff">ALARM OPENED</t=
+d><td align=3D"right" style=3D"font-family:-apple-system,BlinkMacSystemFont=
+,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"><span style=3D"display:inlin=
+e-block;background:#ffffff;color:#c62828;font-size:12px;line-height:18px;fo=
+nt-weight:bold;letter-spacing:1px;padding:1px 10px;border-radius:10px">CRIT=
+ICAL</span></td></tr></table>
+<h2 style=3D"margin:8px 0 0;font-family:-apple-system,BlinkMacSystemFont,'S=
+egoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:22px;line-height:28px;=
+font-weight:bold;color:#ffffff;word-break:break-word">12 alarms</h2>
+<div style=3D"margin:4px 0 0;font-family:-apple-system,BlinkMacSystemFont,'=
+Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:20px=
+;color:#ffffff">2 Critical =C2=B7 2 Major =C2=B7 1 Minor =C2=B7 2 Warning</=
+div>
+</td></tr>
+<tr><td style=3D"padding:8px 20px 4px;font-family:-apple-system,BlinkMacSys=
+temFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1a1d21" class=
+=3D"txt">
+<table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" class=3D"rule" style=3D"border-bottom:1px solid #e3e6ea=
+;"><tr><td width=3D"4" bgcolor=3D"#c62828" style=3D"width:4px;background:#c=
+62828;font-size:0;line-height:0">&nbsp;</td><td class=3D"txt" style=3D"padd=
+ing:10px 0 10px 12px;font-size:16px;line-height:22px;font-weight:bold;color=
+:#1a1d21;word-break:break-word"><a href=3D"https://monitor.example.com/alar=
+ms?alarm=3D00000000-0000-4000-8000-000000000200" class=3D"txt" style=3D"col=
+or:#1a1d21;text-decoration:none">Output bitrate zero</a><div class=3D"mute"=
+ style=3D"font-size:13px;line-height:20px;font-weight:normal;color:#5f6b76"=
+>Critical =C2=B7 vdcm-lab-1 =E2=80=BA Output TS 1 =C2=B7 opened 7 min ago</=
+div></td></tr></table>
+<table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" class=3D"rule" style=3D"border-bottom:1px solid #e3e6ea=
+;"><tr><td width=3D"4" bgcolor=3D"#c62828" style=3D"width:4px;background:#c=
+62828;font-size:0;line-height:0">&nbsp;</td><td class=3D"txt" style=3D"padd=
+ing:10px 0 10px 12px;font-size:16px;line-height:22px;font-weight:bold;color=
+:#1a1d21;word-break:break-word"><a href=3D"https://monitor.example.com/alar=
+ms?alarm=3D00000000-0000-4000-8000-000000000203" class=3D"txt" style=3D"col=
+or:#1a1d21;text-decoration:none">Input signal lost</a><div class=3D"mute" s=
+tyle=3D"font-size:13px;line-height:20px;font-weight:normal;color:#5f6b76">C=
+ritical =C2=B7 vdcm-lab-1 =E2=80=BA Output TS 4 =C2=B7 opened 7 min ago</di=
+v></td></tr></table>
+<table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" class=3D"rule" style=3D"border-bottom:1px solid #e3e6ea=
+;"><tr><td width=3D"4" bgcolor=3D"#d84315" style=3D"width:4px;background:#d=
+84315;font-size:0;line-height:0">&nbsp;</td><td class=3D"txt" style=3D"padd=
+ing:10px 0 10px 12px;font-size:16px;line-height:22px;font-weight:bold;color=
+:#1a1d21;word-break:break-word"><a href=3D"https://monitor.example.com/alar=
+ms?alarm=3D00000000-0000-4000-8000-000000000201" class=3D"txt" style=3D"col=
+or:#1a1d21;text-decoration:none">SRT input link lost</a><div class=3D"mute"=
+ style=3D"font-size:13px;line-height:20px;font-weight:normal;color:#5f6b76"=
+>Major =C2=B7 vdcm-lab-1 =E2=80=BA Output TS 2 =C2=B7 opened 7 min ago</div=
+></td></tr></table>
+<table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" class=3D"rule" style=3D"border-bottom:1px solid #e3e6ea=
+;"><tr><td width=3D"4" bgcolor=3D"#d84315" style=3D"width:4px;background:#d=
+84315;font-size:0;line-height:0">&nbsp;</td><td class=3D"txt" style=3D"padd=
+ing:10px 0 10px 12px;font-size:16px;line-height:22px;font-weight:bold;color=
+:#1a1d21;word-break:break-word"><a href=3D"https://monitor.example.com/alar=
+ms?alarm=3D00000000-0000-4000-8000-000000000202" class=3D"txt" style=3D"col=
+or:#1a1d21;text-decoration:none">SRT input link lost</a><div class=3D"mute"=
+ style=3D"font-size:13px;line-height:20px;font-weight:normal;color:#5f6b76"=
+>Major =C2=B7 vdcm-lab-1 =E2=80=BA Output TS 3 =C2=B7 opened 7 min ago</div=
+></td></tr></table>
+<table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" class=3D"rule" style=3D"border-bottom:1px solid #e3e6ea=
+;"><tr><td width=3D"4" bgcolor=3D"#f9a825" style=3D"width:4px;background:#f=
+9a825;font-size:0;line-height:0">&nbsp;</td><td class=3D"txt" style=3D"padd=
+ing:10px 0 10px 12px;font-size:16px;line-height:22px;font-weight:bold;color=
+:#1a1d21;word-break:break-word"><a href=3D"https://monitor.example.com/alar=
+ms?alarm=3D00000000-0000-4000-8000-000000000204" class=3D"txt" style=3D"col=
+or:#1a1d21;text-decoration:none">Packet loss high</a><div class=3D"mute" st=
+yle=3D"font-size:13px;line-height:20px;font-weight:normal;color:#5f6b76">Mi=
+nor =C2=B7 vdcm-lab-1 =E2=80=BA Output TS 5 =C2=B7 opened 7 min ago</div></=
+td></tr></table>
+<table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" class=3D"rule" style=3D"border-bottom:1px solid #e3e6ea=
+;"><tr><td width=3D"4" bgcolor=3D"#f9a825" style=3D"width:4px;background:#f=
+9a825;font-size:0;line-height:0">&nbsp;</td><td class=3D"txt" style=3D"padd=
+ing:10px 0 10px 12px;font-size:16px;line-height:22px;font-weight:bold;color=
+:#1a1d21;word-break:break-word"><a href=3D"https://monitor.example.com/alar=
+ms?alarm=3D00000000-0000-4000-8000-000000000205" class=3D"txt" style=3D"col=
+or:#1a1d21;text-decoration:none">Packet loss high</a><div class=3D"mute" st=
+yle=3D"font-size:13px;line-height:20px;font-weight:normal;color:#5f6b76">Wa=
+rning =C2=B7 vdcm-lab-1 =E2=80=BA Output TS 6 =C2=B7 opened 7 min ago</div>=
+</td></tr></table>
+<table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" class=3D"rule" style=3D"border-bottom:1px solid #e3e6ea=
+;"><tr><td width=3D"4" bgcolor=3D"#f9a825" style=3D"width:4px;background:#f=
+9a825;font-size:0;line-height:0">&nbsp;</td><td class=3D"txt" style=3D"padd=
+ing:10px 0 10px 12px;font-size:16px;line-height:22px;font-weight:bold;color=
+:#1a1d21;word-break:break-word"><a href=3D"https://monitor.example.com/alar=
+ms?alarm=3D00000000-0000-4000-8000-000000000210" class=3D"txt" style=3D"col=
+or:#1a1d21;text-decoration:none">Backup degraded</a><div class=3D"mute" sty=
+le=3D"font-size:13px;line-height:20px;font-weight:normal;color:#5f6b76">War=
+ning =C2=B7 vdcm-lab-1 =E2=80=BA SRT caller :55012 =C2=B7 opened 7 min ago<=
+/div><div class=3D"txt" style=3D"font-size:13px;line-height:20px;font-weigh=
+t:normal;font-style:italic;color:#1a1d21">OUT SRT :26010 on Source state WA=
+RNING =C2=B7 programme "Nova Tournament"</div></td></tr></table>
+<p class=3D"mute" style=3D"margin:8px 0 4px;font-size:14px;line-height:20px=
+;color:#5f6b76">+ 5 more</p>
+</td></tr>
+<tr><td style=3D"padding:12px 20px 20px"><table role=3D"presentation" width=
+=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0"><tr><td align=3D=
+"center" bgcolor=3D"#1f6feb" height=3D"48" style=3D"background:#1f6feb;bord=
+er-radius:6px;height:48px"><a href=3D"https://monitor.example.com/alarms" s=
+tyle=3D"display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe U=
+I',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:48px;height=
+:48px;mso-line-height-rule:exactly;font-weight:bold;color:#ffffff;text-deco=
+ration:none;text-align:center">Open all alarms</a></td></tr></table></td></=
+tr>
+<tr><td class=3D"rule" style=3D"padding:12px 20px 16px;border-top:1px solid=
+ #e3e6ea;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Hel=
+vetica,Arial,sans-serif;font-size:12px;line-height:18px;color:#5f6b76">
+<span class=3D"mute" style=3D"color:#5f6b76">Rule: Everything =C2=B7 sent 1=
+2:00 UTC</span><br>
+<span class=3D"mute" style=3D"color:#5f6b76">Service Health Monitor</span>
+</td></tr>
+</table>
+</td></tr></table>
+</body></html>
+
+--vdcm-11111111222243338444000000000006--

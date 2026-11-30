@@ -1,0 +1,33 @@
+# links (2)
+link dev-02:output_ts:SRT :26000 -> dev-01:source:SRT caller 10.200.0.3:34001 srt auto 0.96 single
+link dev-02:output_ts:SRT :26001 -> dev-01:source:SRT caller 10.200.0.3:34002 srt auto 0.96 single
+# services (4)
+service "prog-02" devices=dev-01 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-01:output_ts:RIST :26000
+  output_ts dev-01:output_ts:SRT :26001
+  output_ts dev-01:output_ts:UDP 235.1.1.1:50000
+  source dev-01:source:233.31.1.11:50000 (Data1)
+service "prog-06" devices=dev-01,dev-02 stages=2 twins=0 receivers=0 segments=2
+  output_ts dev-01:output_ltts:UDP 10.200.0.6:34001
+  output_ts dev-02:output_ts:SRT :26000
+  source dev-01:source:SRT caller 10.200.0.3:34001
+  source dev-02:source:source :25002
+service "prog-07" devices=dev-01 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-01:output_ltts:SRT :26010
+  source dev-01:source:source :25007
+service "prog-07" devices=dev-01,dev-02 stages=2 twins=0 receivers=0 segments=2
+  output_ts dev-01:output_ltts:UDP 10.200.0.6:34002
+  output_ts dev-02:output_ts:SRT :26001
+  source dev-01:source:SRT caller 10.200.0.3:34002
+  source dev-02:source:source :25000
+# inputs (resolved=2 resolved_weak=0 receive_only=0 ambiguous=0 unresolved_upstream=0 loopback=0 origin=8)
+origin               dev-01:source:233.31.1.11:50000 (Data1)
+origin               dev-01:source:233.36.1.1:50000 (Data1)
+origin               dev-01:source:source :25002
+origin               dev-01:source:source :25003
+origin               dev-01:source:source :25004
+origin               dev-01:source:source :25007
+origin               dev-02:source:source :25000
+origin               dev-02:source:source :25002
+resolved             dev-01:source:SRT caller 10.200.0.3:34001
+resolved             dev-01:source:SRT caller 10.200.0.3:34002

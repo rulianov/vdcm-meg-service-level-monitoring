@@ -1,0 +1,38 @@
+corrplan: dry run of redundancy_model=groups against the stored services (read only: nothing is written, no device is contacted)
+
+SUMMARY
+  services                          before 21   after 21
+  kept, members unchanged           21
+  kept, members changed (id kept)   0   members gained 0, lost 0
+  created                           0   (0 members), without a clear reason 0
+  retired                           0   forwarded 0, WITHOUT a forward 0
+  backup relations                  before 0   after 0   (0 added, 0 removed)
+  redundancy groups                 none
+  group states from the live flags  none
+  paths (groups graph v3)           same 21, changed 0, new 0, not built 0
+RESULT: OK, nothing stops the switch (every retire has a forward, every create has a reason, every path builds)
+
+SERVICES WITH A CHANGE, A GROUP OR A RELATION (0)
+
+SERVICES WITHOUT ANY OF THESE: membership and path stay as they are (21)
+  = "prog-a" #<id>  members 4  path: same
+  = "prog-a" #<id>  members 4  path: same
+  = "prog-b" #<id>  members 4  path: same
+  = "prog-b" #<id>  members 4  path: same
+  = "prog-c" #<id>  members 4  path: same
+  = "prog-c" #<id>  members 4  path: same
+  = "prog-d" #<id>  members 4  path: same
+  = "prog-d" #<id>  members 4  path: same
+  = "prog-e" #<id>  members 4  path: same
+  = "prog-e" #<id>  members 6  path: same
+  = "prog-f" #<id>  members 4  path: same
+  = "prog-f" #<id>  members 4  path: same
+  = "prog-g" #<id>  members 4  path: same
+  = "prog-g" #<id>  members 8  path: same
+  = "prog-h" #<id>  members 4  path: same
+  = "prog-h" #<id>  members 4  path: same
+  = "prog-i" #<id>  members 4  path: same
+  = "prog-i" #<id>  members 8  path: same
+  = "prog-j" #<id>  members 4  path: same
+  = "prog-j" #<id>  members 4  path: same
+  = "prog-k" #<id>  members 4  path: same

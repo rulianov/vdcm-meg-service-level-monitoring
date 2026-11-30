@@ -1,0 +1,185 @@
+{
+  "stages": [
+    {
+      "index": 1,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "f8586a8b-dae4-45ab-96b0-d59931e8babf",
+            "name": "CX vDCM-xCoder-03",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "e38247dd",
+                "vdcmId": "f8586a8b-dae4-45ab-96b0-d59931e8babf",
+                "vdcmName": "CX vDCM-xCoder-03",
+                "kind": "source",
+                "label": "IN 232.100.1.1:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:118ff600",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            },
+            {
+              "id": "f46d5d4e",
+              "type": "transcode",
+              "label": "Transcode",
+              "health": "OK",
+              "detail": {
+                "family": "linear_transcode",
+                "name": "Eunet",
+                "processingType": "HD_Transcode",
+                "profiles": 0
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:proc:f46d5d4e"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "118ff600",
+                "vdcmId": "f8586a8b-dae4-45ab-96b0-d59931e8babf",
+                "vdcmName": "CX vDCM-xCoder-03",
+                "kind": "output_ts",
+                "label": "OUT 232.101.1.1:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough"
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output",
+              "inputs": [
+                "e38247dd"
+              ],
+              "blocks": [
+                "blk:passthrough:118ff600"
+              ],
+              "outputs": [
+                "118ff600"
+              ],
+              "packagers": []
+            },
+            {
+              "id": "lane:proc:f46d5d4e",
+              "kind": "processed",
+              "label": "Transcode · Eunet",
+              "summary": "no outputs routed",
+              "inputs": [
+                "e38247dd"
+              ],
+              "blocks": [
+                "f46d5d4e"
+              ],
+              "outputs": [],
+              "packagers": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "d:blk:passthrough:118ff600\u003e118ff600",
+      "fromEntity": "blk:passthrough:118ff600",
+      "toEntity": "118ff600",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:e38247dd\u003eblk:passthrough:118ff600",
+      "fromEntity": "e38247dd",
+      "toEntity": "blk:passthrough:118ff600",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:e38247dd\u003ef46d5d4e",
+      "fromEntity": "e38247dd",
+      "toEntity": "f46d5d4e",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "processed",
+      "lane": "lane:proc:f46d5d4e"
+    }
+  ],
+  "unresolved": [],
+  "loopbacks": [
+    {
+      "id": "lb:1458817d\u003ee38247dd",
+      "side": "input",
+      "output": {
+        "entityId": "1458817d",
+        "vdcmId": "f8586a8b-dae4-45ab-96b0-d59931e8babf",
+        "vdcmName": "CX vDCM-xCoder-03",
+        "kind": "output_ts",
+        "label": "OUT 232.100.1.1:50000",
+        "protocol": "UDP"
+      },
+      "input": {
+        "entityId": "e38247dd",
+        "vdcmId": "f8586a8b-dae4-45ab-96b0-d59931e8babf",
+        "vdcmName": "CX vDCM-xCoder-03",
+        "kind": "source",
+        "label": "IN 232.100.1.1:50000",
+        "protocol": "UDP"
+      },
+      "address": "232.100.1.1:50000",
+      "services": [
+        {
+          "id": "92c4cda5-8c0d-4ccf-873c-a69dd2a2d047",
+          "name": "Eunet"
+        }
+      ]
+    }
+  ]
+}

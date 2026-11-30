@@ -1,0 +1,31 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+# The monitor serves HTTPS itself with its own private CA and a certificate for the addresses you list (VDCM_MON_TLS=auto,
+# docs/OPERATIONS.md section 12.1). Use it when there is no Ingress or load balancer that terminates TLS, for example a
+# LoadBalancer or NodePort Service reached by IP address. EDIT VDCM_MON_TLS_HOSTS: every IP address and name that people
+# type to open the UI (the load balancer's IP, the node IPs for a NodePort, the DNS name). The CA is kept in a small volume
+# so that browsers keep trusting it across restarts and upgrades.
+resources:
+  - pvc.yaml
+
+configMapGenerator:
+  - name: vdcm-monitor-config
+    behavior: merge
+    literals:
+      - VDCM_MON_TLS=auto
+
+patches:
+  - target: {kind: Deployment, name: vdcm-monitor}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/volumes/-
+        value:
+          name: tls
+          persistentVolumeClaim:
+            claimName: vdcm-monitor-tls
+      - op: add
+        path: /spec/template/spec/containers/0/volumeMounts/-
+        value:
+          name: tls
+          mountPath: /var/lib/vdcm-monitor/tls

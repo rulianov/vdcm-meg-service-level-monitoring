@@ -1,0 +1,127 @@
+{
+  "edges": [
+    {
+      "id": "d:a1f2c3d4-0001-4a5b-8c9d-0e1f2a3b4c5d>a1f2c3d4-0002-4a5b-8c9d-0e1f2a3b4c5d",
+      "lane": "lane:proc:a1f2c3d4-0002-4a5b-8c9d-0e1f2a3b4c5d",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "origin": "processed",
+      "protocol": "UDP",
+      "toEntity": "a1f2c3d4-0002-4a5b-8c9d-0e1f2a3b4c5d",
+      "ambiguous": false,
+      "fromEntity": "a1f2c3d4-0001-4a5b-8c9d-0e1f2a3b4c5d"
+    },
+    {
+      "id": "d:a1f2c3d4-0002-4a5b-8c9d-0e1f2a3b4c5d>a1f2c3d4-0003-4a5b-8c9d-0e1f2a3b4c5d",
+      "lane": "lane:proc:a1f2c3d4-0002-4a5b-8c9d-0e1f2a3b4c5d",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "origin": "processed",
+      "protocol": "SRT",
+      "toEntity": "a1f2c3d4-0003-4a5b-8c9d-0e1f2a3b4c5d",
+      "ambiguous": false,
+      "fromEntity": "a1f2c3d4-0002-4a5b-8c9d-0e1f2a3b4c5d"
+    }
+  ],
+  "schema": 3,
+  "stages": [
+    {
+      "hops": [
+        {
+          "leg": "main",
+          "vdcm": {
+            "id": "3b7c2f10-5a61-4d0e-9a3c-0c4e1d2b7f03",
+            "name": "CX vDCM-xCoder-03",
+            "reachable": true
+          },
+          "active": true,
+          "health": "OK",
+          "lanes": [
+            {
+              "id": "lane:proc:a1f2c3d4-0002-4a5b-8c9d-0e1f2a3b4c5d",
+              "kind": "processed",
+              "label": "Transcode · WXYZ NET50",
+              "blocks": [
+                "a1f2c3d4-0002-4a5b-8c9d-0e1f2a3b4c5d"
+              ],
+              "inputs": [
+                "a1f2c3d4-0001-4a5b-8c9d-0e1f2a3b4c5d"
+              ],
+              "outputs": [
+                "a1f2c3d4-0003-4a5b-8c9d-0e1f2a3b4c5d"
+              ],
+              "summary": "1 output",
+              "packagers": []
+            }
+          ],
+          "blocks": [
+            {
+              "id": "a1f2c3d4-0002-4a5b-8c9d-0e1f2a3b4c5d",
+              "lane": "lane:proc:a1f2c3d4-0002-4a5b-8c9d-0e1f2a3b4c5d",
+              "type": "transcode",
+              "label": "Transcode WXYZ NET50",
+              "detail": {
+                "name": "WXYZ NET50",
+                "family": "linear_transcode",
+                "profiles": 0,
+                "processingType": "Transcoding"
+              },
+              "health": "OK",
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ],
+          "inputs": [
+            {
+              "role": "main",
+              "active": true,
+              "entity": {
+                "kind": "source",
+                "label": "IN 233.30.1.5:50000",
+                "vdcmId": "3b7c2f10-5a61-4d0e-9a3c-0c4e1d2b7f03",
+                "entityId": "a1f2c3d4-0001-4a5b-8c9d-0e1f2a3b4c5d",
+                "protocol": "UDP",
+                "vdcmName": "CX vDCM-xCoder-03"
+              },
+              "health": "OK",
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ],
+          "outputs": [
+            {
+              "role": "main",
+              "active": true,
+              "entity": {
+                "kind": "output_ts",
+                "label": "OUT SRT listener :26002",
+                "vdcmId": "3b7c2f10-5a61-4d0e-9a3c-0c4e1d2b7f03",
+                "entityId": "a1f2c3d4-0003-4a5b-8c9d-0e1f2a3b4c5d",
+                "protocol": "SRT",
+                "vdcmName": "CX vDCM-xCoder-03",
+                "endpoint": {
+                  "mode": "listener",
+                  "port": 6700,
+                  "text": ":6700",
+                  "detail": "SRT listener: waits for callers on UDP port 6700, on all addresses of the device."
+                }
+              },
+              "health": "OK",
+              "origin": {
+                "kind": "processed",
+                "lane": "lane:proc:a1f2c3d4-0002-4a5b-8c9d-0e1f2a3b4c5d"
+              },
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ]
+        }
+      ],
+      "index": 2,
+      "redundancy": "none"
+    }
+  ],
+  "unresolved": []
+}

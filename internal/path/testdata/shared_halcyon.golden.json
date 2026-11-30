@@ -1,0 +1,502 @@
+{
+  "serviceId": "svc-dec",
+  "version": 7,
+  "computedAt": "2026-11-05T21:03:00Z",
+  "stages": [
+    {
+      "index": 1,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "v-m",
+            "name": "MEG Gridcast",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "src",
+                "vdcmId": "v-m",
+                "vdcmName": "MEG Gridcast",
+                "kind": "source",
+                "label": "IN HTTP :25000",
+                "protocol": "HTTP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "services": [
+                "svc-dec",
+                "svc-gw"
+              ]
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:descrambling:d-dec0",
+              "type": "descrambling",
+              "label": "Descrambling",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:descrambled",
+              "services": [
+                "svc-dec"
+              ]
+            },
+            {
+              "id": "d-proc0",
+              "type": "decode",
+              "label": "Decode",
+              "health": "OK",
+              "detail": {
+                "family": "decode",
+                "name": "Halcyon Channel",
+                "processingType": "Decode",
+                "profiles": 0
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:proc:d-proc0",
+              "services": [
+                "svc-dec"
+              ]
+            },
+            {
+              "id": "d-proc1",
+              "type": "decode",
+              "label": "Decode",
+              "health": "OK",
+              "detail": {
+                "family": "decode",
+                "name": "Halcyon Channel#1",
+                "processingType": "Decode",
+                "profiles": 0
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:proc:d-proc1",
+              "services": [
+                "svc-dec"
+              ]
+            },
+            {
+              "id": "blk:passthrough:lt",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough",
+              "services": [
+                "svc-gw"
+              ]
+            },
+            {
+              "id": "blk:protocol_conversion:lt",
+              "type": "protocol_conversion",
+              "label": "Protocol conversion HTTP → UDP",
+              "health": "OK",
+              "detail": {
+                "from": [
+                  "HTTP"
+                ],
+                "to": [
+                  "UDP"
+                ]
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough",
+              "services": [
+                "svc-gw"
+              ]
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "d-dec0",
+                "vdcmId": "v-m",
+                "vdcmName": "MEG Gridcast",
+                "kind": "decode_output",
+                "label": "OUT SDI SDI3",
+                "protocol": "SDI"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "decoded",
+                "lane": "lane:proc:d-proc0"
+              },
+              "services": [
+                "svc-dec"
+              ]
+            },
+            {
+              "entity": {
+                "entityId": "d-dec1",
+                "vdcmId": "v-m",
+                "vdcmName": "MEG Gridcast",
+                "kind": "decode_output",
+                "label": "OUT HDMI HDMI-1",
+                "protocol": "HDMI"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "decoded",
+                "lane": "lane:proc:d-proc1"
+              },
+              "services": [
+                "svc-dec"
+              ]
+            },
+            {
+              "entity": {
+                "entityId": "d-ts-asi",
+                "vdcmId": "v-m",
+                "vdcmName": "MEG Gridcast",
+                "kind": "output_ts",
+                "label": "OUT ASI ASI_P4",
+                "protocol": "ASI"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "descrambled",
+                "lane": "lane:descrambled"
+              },
+              "services": [
+                "svc-dec"
+              ]
+            },
+            {
+              "entity": {
+                "entityId": "d-ts-udp",
+                "vdcmId": "v-m",
+                "vdcmName": "MEG Gridcast",
+                "kind": "output_ts",
+                "label": "OUT 224.223.222.1:2000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "descrambled",
+                "lane": "lane:descrambled"
+              },
+              "services": [
+                "svc-dec"
+              ]
+            },
+            {
+              "entity": {
+                "entityId": "lt",
+                "vdcmId": "v-m",
+                "vdcmName": "MEG Gridcast",
+                "kind": "output_ltts",
+                "label": "OUT 224.223.222.2:2000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough",
+                "converted": true
+              },
+              "services": [
+                "svc-gw"
+              ]
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output · protocol conversion",
+              "inputs": [
+                "src"
+              ],
+              "blocks": [
+                "blk:passthrough:lt",
+                "blk:protocol_conversion:lt"
+              ],
+              "outputs": [
+                "lt"
+              ],
+              "packagers": [],
+              "services": [
+                "svc-gw"
+              ]
+            },
+            {
+              "id": "lane:descrambled",
+              "kind": "descrambled",
+              "label": "Descrambled",
+              "summary": "2 outputs",
+              "inputs": [
+                "src"
+              ],
+              "blocks": [
+                "blk:descrambling:d-dec0"
+              ],
+              "outputs": [
+                "d-ts-asi",
+                "d-ts-udp"
+              ],
+              "packagers": [],
+              "services": [
+                "svc-dec"
+              ]
+            },
+            {
+              "id": "lane:proc:d-proc0",
+              "kind": "decoded",
+              "label": "Decode · Halcyon Channel",
+              "summary": "1 output",
+              "inputs": [
+                "src"
+              ],
+              "blocks": [
+                "d-proc0"
+              ],
+              "outputs": [
+                "d-dec0"
+              ],
+              "packagers": [],
+              "services": [
+                "svc-dec"
+              ]
+            },
+            {
+              "id": "lane:proc:d-proc1",
+              "kind": "decoded",
+              "label": "Decode · Halcyon Channel#1",
+              "summary": "1 output",
+              "inputs": [
+                "src"
+              ],
+              "blocks": [
+                "d-proc1"
+              ],
+              "outputs": [
+                "d-dec1"
+              ],
+              "packagers": [],
+              "services": [
+                "svc-dec"
+              ]
+            }
+          ],
+          "services": [
+            "svc-dec",
+            "svc-gw"
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "d:blk:descrambling:d-dec0\u003ed-ts-asi",
+      "fromEntity": "blk:descrambling:d-dec0",
+      "toEntity": "d-ts-asi",
+      "protocol": "ASI",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "descrambled",
+      "lane": "lane:descrambled",
+      "services": [
+        "svc-dec"
+      ]
+    },
+    {
+      "id": "d:blk:descrambling:d-dec0\u003ed-ts-udp",
+      "fromEntity": "blk:descrambling:d-dec0",
+      "toEntity": "d-ts-udp",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "descrambled",
+      "lane": "lane:descrambled",
+      "services": [
+        "svc-dec"
+      ]
+    },
+    {
+      "id": "d:blk:passthrough:lt\u003eblk:protocol_conversion:lt",
+      "fromEntity": "blk:passthrough:lt",
+      "toEntity": "blk:protocol_conversion:lt",
+      "protocol": "",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough",
+      "services": [
+        "svc-gw"
+      ]
+    },
+    {
+      "id": "d:blk:protocol_conversion:lt\u003elt",
+      "fromEntity": "blk:protocol_conversion:lt",
+      "toEntity": "lt",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough",
+      "services": [
+        "svc-gw"
+      ]
+    },
+    {
+      "id": "d:d-proc0\u003ed-dec0",
+      "fromEntity": "d-proc0",
+      "toEntity": "d-dec0",
+      "protocol": "SDI",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "decoded",
+      "lane": "lane:proc:d-proc0",
+      "services": [
+        "svc-dec"
+      ]
+    },
+    {
+      "id": "d:d-proc1\u003ed-dec1",
+      "fromEntity": "d-proc1",
+      "toEntity": "d-dec1",
+      "protocol": "HDMI",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "decoded",
+      "lane": "lane:proc:d-proc1",
+      "services": [
+        "svc-dec"
+      ]
+    },
+    {
+      "id": "d:src\u003eblk:descrambling:d-dec0",
+      "fromEntity": "src",
+      "toEntity": "blk:descrambling:d-dec0",
+      "protocol": "HTTP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "descrambled",
+      "lane": "lane:descrambled",
+      "services": [
+        "svc-dec"
+      ]
+    },
+    {
+      "id": "d:src\u003eblk:passthrough:lt",
+      "fromEntity": "src",
+      "toEntity": "blk:passthrough:lt",
+      "protocol": "HTTP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough",
+      "services": [
+        "svc-gw"
+      ]
+    },
+    {
+      "id": "d:src\u003ed-proc0",
+      "fromEntity": "src",
+      "toEntity": "d-proc0",
+      "protocol": "HTTP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "decoded",
+      "lane": "lane:proc:d-proc0",
+      "services": [
+        "svc-dec"
+      ]
+    },
+    {
+      "id": "d:src\u003ed-proc1",
+      "fromEntity": "src",
+      "toEntity": "d-proc1",
+      "protocol": "HTTP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "decoded",
+      "lane": "lane:proc:d-proc1",
+      "services": [
+        "svc-dec"
+      ]
+    }
+  ],
+  "unresolved": [],
+  "label": "Halcyon Channel",
+  "services": [
+    {
+      "id": "svc-dec",
+      "name": "Halcyon Channel",
+      "functions": [
+        "decode",
+        "protocol_conversion"
+      ],
+      "health": "OK"
+    },
+    {
+      "id": "svc-gw",
+      "name": "Halcyon Channel",
+      "functions": [
+        "passthrough",
+        "protocol_conversion"
+      ],
+      "health": "OK"
+    }
+  ],
+  "branches": 4,
+  "omitted": 0,
+  "skipped": []
+}

@@ -1,0 +1,49 @@
+# links (5)
+link dev-01:output_ts:SRT :26010 -> dev-02:source:SRT caller 10.200.0.2:55012 srt auto 0.96 single
+link dev-01:output_ts:SRT :26013 -> dev-02:source:SRT caller 10.200.0.2:55010 srt auto 0.96 single
+link dev-01:output_ts:UDP 233.30.1.3:50000 -> dev-02:source:233.30.1.3:50000 (Data1) udp auto 0.99 single sender=output
+link dev-01:output_ts:UDP 233.30.1.4:50000 -> dev-02:source:233.30.1.4:50000 (Data1) udp auto 0.99 single sender=output
+link dev-01:output_ts:UDP 233.31.1.8:50000 -> dev-02:source:233.31.1.8:50000 (Data1) udp auto 0.99 single sender=output
+# services (5)
+service "prog-01" devices=dev-01 stages=1 twins=0 receivers=1 segments=1
+  output_ts dev-01:output_ts:UDP 233.30.1.4:50000
+  receiver dev-02:source:233.30.1.4:50000 (Data1)
+  source dev-01:source:source :25003
+service "prog-02" devices=dev-01,dev-02 stages=2 twins=0 receivers=0 segments=2
+  output_ts dev-01:output_ts:SRT :26006
+  output_ts dev-01:output_ts:UDP 233.31.1.8:50000
+  output_ts dev-02:output_ts:SRT :26006
+  source dev-01:source:source :25006
+  source dev-02:source:233.31.1.8:50000 (Data1)
+service "prog-03" devices=dev-01,dev-02 stages=2 twins=0 receivers=0 segments=3
+  leg dev-02:source:233.30.1.4:50000 (Data1)
+  output_ts dev-01:output_ts:UDP 233.30.1.3:50000
+  output_ts dev-02:output_ltts:UDP 234.99.1.2:50000
+  output_ts dev-02:output_ts:UDP 234.99.1.1:50000
+  source dev-01:source:source :25031
+  source dev-02:source:233.30.1.3:50000 (Data1)
+service "prog-04" devices=dev-01,dev-02 stages=2 twins=0 receivers=0 segments=2
+  leg dev-02:source:233.30.1.4:50000 (Data1)
+  leg dev-02:source:233.31.1.8:50000 (Data1)
+  leg dev-02:source:SRT caller 10.200.0.2:55012
+  output_ts dev-01:output_ts:SRT :26013
+  output_ts dev-01:output_ts:UDP 233.31.1.10:50000
+  output_ts dev-02:output_ts:SRT :26007
+  source dev-01:source:source :25050
+  source dev-02:source:SRT caller 10.200.0.2:55010
+service "prog-06" devices=dev-01 stages=1 twins=0 receivers=1 segments=1
+  output_ts dev-01:output_ts:SRT :26010
+  output_ts dev-01:output_ts:UDP 233.31.1.12:50000
+  receiver dev-02:source:SRT caller 10.200.0.2:55012
+  source dev-01:source:source :25052
+# inputs (resolved=3 resolved_weak=0 receive_only=0 ambiguous=0 unresolved_upstream=2 loopback=0 origin=5)
+origin               dev-01:source:source :25003
+origin               dev-01:source:source :25006
+origin               dev-01:source:source :25031
+origin               dev-01:source:source :25050
+origin               dev-01:source:source :25052
+resolved             dev-02:source:233.30.1.3:50000 (Data1)
+resolved             dev-02:source:233.31.1.8:50000 (Data1)
+resolved             dev-02:source:SRT caller 10.200.0.2:55010
+unresolved_upstream  dev-02:source:233.30.1.4:50000 (Data1)
+unresolved_upstream  dev-02:source:SRT caller 10.200.0.2:55012

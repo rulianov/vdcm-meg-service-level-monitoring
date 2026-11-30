@@ -1,0 +1,32 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# EXAMPLE: a k3s cluster with a private Amazon ECR registry, on the cluster's default StorageClass, with the monitor's own
+# TLS, the nightly backup and the AppArmor workaround. Every value below is a placeholder: edit VDCM_MON_TLS_HOSTS and the
+# image (account number, region, tag) for your own cluster.
+# Deploy with:  kubectl apply -k deploy/kubernetes/overlays/k3s-ecr
+# Everything lands in this namespace, including the optional components (the base's own `namespace:` does not reach them).
+namespace: vdcm-monitor
+
+resources:
+  - ../../base
+
+images:
+  - name: vdcm-monitor
+    newName: 123456789012.dkr.ecr.us-east-1.amazonaws.com/vdcm-monitor
+    newTag: "1.0.0"
+
+configMapGenerator:
+  - name: vdcm-monitor-config
+    behavior: merge
+    literals:
+      - VM_RETENTION=90d
+      - VDCM_MON_TLS_HOSTS=192.0.2.102,127.0.0.1,localhost
+
+components:
+  - ../../components/tls-auto
+  # A nightly pg_dump into its own claim. Here the claim is on the same NFS server as the database, so it does not survive
+  # losing that server: copy the dumps off it (README.md, section 9).
+  - ../../components/backup
+  # The node's AppArmor profile breaks PostgreSQL's own signalling (components/apparmor-unconfined/kustomization.yaml).
+  - ../../components/apparmor-unconfined

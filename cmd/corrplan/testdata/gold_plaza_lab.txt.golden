@@ -1,0 +1,93 @@
+corrplan: dry run of redundancy_model=groups against the stored services (read only: nothing is written, no device is contacted)
+
+SUMMARY
+  services                          before 3   after 5
+  kept, members unchanged           1
+  kept, members changed (id kept)   2   members gained 6, lost 20
+  created                           2   (18 members), without a clear reason 0
+  retired                           0   forwarded 0, WITHOUT a forward 0
+  backup relations                  before 1   after 4   (3 added, 0 removed)
+  redundancy groups                 total 4: input_ts 2, out_alternate 1, svc_alternate 1
+  group states from the live flags  total 4: unknown 4
+  paths (groups graph v3)           same 1, changed 2, new 2, not built 0
+RESULT: OK, nothing stops the switch (every retire has a forward, every create has a reason, every path builds)
+
+SERVICES WITH A CHANGE, A GROUP OR A RELATION (4)
+
++ "prog-01" (new)  CREATE  members 7
+    devices: dev-01, dev-02
+    why created (clear reason): split off prog-04 #<id>: 7 of its members (2 delivery) are now a service of their own; the legacy model joined them through backup edges
+    path: new (0 groups, 0 legs)
+
++ "prog-02" (new)  CREATE  members 11
+    devices: dev-01, dev-02
+    why created (clear reason): split off prog-04 #<id>: 11 of its members (6 delivery) are now a service of their own; the legacy model joined them through backup edges
+    path: new (0 groups, 0 legs)
+
+~ "prog-03" #<id>  KEEP  members 11 -> 11
+    devices: dev-01, dev-02
+    members lost (1):
+      dev-02:source:233.30.1.4:50000 (Data1) (source)
+    members gained (1):
+      dev-02:source:233.30.1.4:50000 (Data1) (leg)
+    backup services before: none
+    backup services after:  prog-01 (ts_backup, backup) [added]
+    path: changed (1 groups, 2 legs)
+      + stage 2 dev-02 group <uuid>:input_ts level=input_ts selection=select mode="Floating"
+      + stage 2 dev-02 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=true upstream=in_service
+      + stage 2 dev-02 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=external
+    group input_ts (select, Floating, edges) owner dev-02:source:233.30.1.3:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-02:source:233.30.1.3:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-02:source:233.30.1.4:50000 (Data1)  [standby; in the service]
+
+~ "prog-04" #<id>  KEEP  members 31 -> 17
+    devices: dev-01, dev-02
+    services split off it: prog-01, prog-02
+    members lost (19):
+      dev-01:input_service:prog-01 (input)
+      dev-01:input_service:prog-02 (input)
+      dev-01:output_service:prog-01 (output)
+      dev-01:output_service:prog-02 (output)
+      dev-01:output_service:prog-02 (output)
+      dev-01:output_ts:SRT :26006 (output_ts)
+      dev-01:output_ts:UDP 233.30.1.4:50000 (output_ts)
+      dev-01:output_ts:UDP 233.31.1.8:50000 (output_ts)
+      dev-01:processing_service:prog-01 (processing)
+      dev-01:processing_service:prog-02 (processing)
+      dev-01:source:source :25003 (source)
+      dev-01:source:source :25006 (source)
+      ... 7 more
+    members gained (5):
+      dev-02:input_service:prog-01 (leg)
+      dev-02:input_service:prog-02 (leg)
+      dev-02:source:233.30.1.4:50000 (Data1) (leg)
+      dev-02:source:233.31.1.8:50000 (Data1) (leg)
+      dev-02:source:SRT caller 10.200.0.2:55012 (leg)
+    backup services before: prog-06 (ts_backup, backup)
+    backup services after:  prog-01 (svc_backup, backup) [added]; prog-02 (out_alternate, backup) [added]; prog-06 (ts_backup, backup)
+    path: changed (3 groups, 6 legs)
+      - stage 1 dev-01 input "IN TSFILE :25003" role=main active=true
+      - stage 1 dev-01 input "IN TSFILE :25006" role=main active=true
+      - stage 2 dev-02 input "IN 233.31.1.8:50000" role=main active=true
+      + stage 2 dev-02 input "IN 233.31.1.8:50000" role=backup active=false
+      + stage 2 dev-02 group <uuid>:input_ts level=input_ts selection=select mode="Floating"
+      + stage 2 dev-02 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=true upstream=in_service
+      + stage 2 dev-02 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=external
+      + stage 2 dev-02 group <uuid>:svc_alternate level=svc_alternate selection=select mode=""
+      + stage 2 dev-02 group <uuid>:svc_alternate leg 0 role=main entity=<uuid> via=<uuid> active=true upstream=in_service
+      + stage 2 dev-02 group <uuid>:svc_alternate leg 1 role=backup entity=<uuid> via=<uuid> active=false upstream=external
+      + stage 2 dev-02 group <uuid>:out_alternate level=out_alternate selection=select mode=""
+      + stage 2 dev-02 group <uuid>:out_alternate leg 0 role=main entity=<uuid> via= active=true upstream=none
+      ... 1 more lines
+    group input_ts (select, Floating, edges) owner dev-02:source:SRT caller 10.200.0.2:55010  state unknown [rest]
+      leg 0 main      #0 dev-02:source:SRT caller 10.200.0.2:55010  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-02:source:SRT caller 10.200.0.2:55012  [standby; in the service]
+    group svc_alternate (select, mode not stated, edges) owner dev-02:processing_service:prog-04  state unknown [rest]
+      leg 0 main      #0 dev-02:input_service:prog-04  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-02:input_service:prog-01  [standby; in the service]
+    group out_alternate (select, mode not stated, edges) owner dev-02:output_service:prog-04  state unknown [rest]
+      leg 0 main      #0 dev-02:processing_service:prog-04  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-02:input_service:prog-02  [standby; in the service]
+
+SERVICES WITHOUT ANY OF THESE: membership and path stay as they are (1)
+  = "prog-06" #<id>  members 9  path: same

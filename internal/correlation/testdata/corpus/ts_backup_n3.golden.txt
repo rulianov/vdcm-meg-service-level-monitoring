@@ -1,0 +1,31 @@
+# links (4)
+link dev-02:output_ts:UDP 233.41.1.1:50000 -> dev-01:source:233.41.1.1:50000 (Data1) udp auto 0.99 single sender=output
+link dev-02:output_ts:UDP 233.41.1.2:50000 -> dev-01:source:233.41.1.2:50000 (Data1) udp auto 0.99 single sender=output
+link dev-03:output_ts:UDP 233.41.1.3:50000 -> dev-01:source:233.41.1.3:50000 (Data1) udp auto 0.99 single sender=output
+link dev-03:output_ts:UDP 233.41.1.4:50000 -> dev-01:source:233.41.1.4:50000 (Data1) udp auto 0.99 single sender=output
+# services (2)
+service "prog-01" devices=dev-01,dev-02,dev-03 stages=2 twins=0 receivers=0 segments=4
+  output_ts dev-01:output_ts:UDP 234.41.9.1:50000
+  output_ts dev-02:output_ts:UDP 233.41.1.1:50000
+  output_ts dev-02:output_ts:UDP 233.41.1.2:50000
+  output_ts dev-03:output_ts:UDP 233.41.1.3:50000
+  source dev-01:source:233.41.1.1:50000 (Data1)
+  source dev-01:source:233.41.1.2:50000 (Data1)
+  source dev-01:source:233.41.1.3:50000 (Data1)
+  source dev-01:source:233.41.1.4:50000 (Data1)
+  source dev-02:source:source :25001
+  source dev-02:source:source :25002
+  source dev-03:source:source :25003
+service "prog-02" devices=dev-03 stages=1 twins=0 receivers=1 segments=1
+  output_ts dev-03:output_ts:UDP 233.41.1.4:50000
+  receiver dev-01:source:233.41.1.4:50000 (Data1)
+  source dev-03:source:source :25004
+# inputs (resolved=3 resolved_weak=0 receive_only=0 ambiguous=0 unresolved_upstream=1 loopback=0 origin=4)
+origin               dev-02:source:source :25001
+origin               dev-02:source:source :25002
+origin               dev-03:source:source :25003
+origin               dev-03:source:source :25004
+resolved             dev-01:source:233.41.1.1:50000 (Data1)
+resolved             dev-01:source:233.41.1.2:50000 (Data1)
+resolved             dev-01:source:233.41.1.3:50000 (Data1)
+unresolved_upstream  dev-01:source:233.41.1.4:50000 (Data1)

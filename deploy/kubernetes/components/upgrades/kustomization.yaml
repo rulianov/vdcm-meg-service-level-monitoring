@@ -1,0 +1,32 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+# Device software upgrade (docs/DESIGN_VDCM_UPGRADE.md): a volume for the uploaded packages. The container's root
+# filesystem is read-only, so without this component VDCM_MON_UPGRADE_DIR stays empty and uploads are off (the rest of the
+# Upgrade page works). Limits: VDCM_MON_UPGRADE_MAX_BYTES (largest package) and VDCM_MON_UPGRADE_MIN_FREE_BYTES (free space
+# that must stay on the volume after an upload); see docs/OPERATIONS.md, "Upgrade packages".
+resources:
+  - pvc.yaml
+
+configMapGenerator:
+  - name: vdcm-monitor-config
+    behavior: merge
+    literals:
+      - VDCM_MON_UPGRADE_DIR=/var/lib/vdcm-monitor/upgrades
+      - VDCM_MON_UPGRADE_MAX_BYTES=4294967296
+      - VDCM_MON_UPGRADE_MIN_FREE_BYTES=2147483648
+
+patches:
+  - target: {kind: Deployment, name: vdcm-monitor}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/volumes/-
+        value:
+          name: upgrades
+          persistentVolumeClaim:
+            claimName: vdcm-monitor-upgrades
+      - op: add
+        path: /spec/template/spec/containers/0/volumeMounts/-
+        value:
+          name: upgrades
+          mountPath: /var/lib/vdcm-monitor/upgrades

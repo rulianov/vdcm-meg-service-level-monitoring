@@ -1,0 +1,66 @@
+{
+  "blocks": [
+    {
+      "text": {
+        "emoji": true,
+        "text": "🟡 Warning · Backup lost",
+        "type": "plain_text"
+      },
+      "type": "header"
+    },
+    {
+      "fields": [
+        {
+          "text": "*Where*\nvdcm-lab-1 › SRT caller :55012",
+          "type": "mrkdwn"
+        },
+        {
+          "text": "*Services*\nThe Gold Plaza",
+          "type": "mrkdwn"
+        },
+        {
+          "text": "*Since*\n11:53 UTC · 7 min ago",
+          "type": "mrkdwn"
+        }
+      ],
+      "text": {
+        "text": "🟡 *\u003chttps://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000003|Backup lost\u003e*",
+        "type": "mrkdwn"
+      },
+      "type": "section"
+    },
+    {
+      "elements": [
+        {
+          "text": "_Transcode Nova Tournament on Source alarm Service Loss (critical) · programme \"Nova Tournament\"_",
+          "type": "mrkdwn"
+        }
+      ],
+      "type": "context"
+    },
+    {
+      "elements": [
+        {
+          "text": "Rule: Critical to NOC · sent 12:00 UTC",
+          "type": "mrkdwn"
+        }
+      ],
+      "type": "context"
+    },
+    {
+      "elements": [
+        {
+          "style": "primary",
+          "text": {
+            "text": "Open alarm",
+            "type": "plain_text"
+          },
+          "type": "button",
+          "url": "https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000003"
+        }
+      ],
+      "type": "actions"
+    }
+  ],
+  "text": "WARNING · Backup lost · SRT caller :55012"
+}

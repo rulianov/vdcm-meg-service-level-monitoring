@@ -1,0 +1,135 @@
+# The monitor: web UI, API, collector, engine and notifier in one process, as in the lab. ONE replica, on purpose:
+# only one engine and one collector may run (the leader lease and the sharding of devices that the architecture document
+# describes for scale-out are not built), and the rate-limit and lockout counters are per process. Recreate, not rolling:
+# the old pod must be gone before the new one runs the database migration.
+apiVersion: v1
+kind: Service
+metadata:
+  name: vdcm-monitor
+  labels:
+    app.kubernetes.io/name: vdcm-monitor
+spec:
+  selector:
+    app.kubernetes.io/name: vdcm-monitor
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vdcm-monitor
+  labels:
+    app.kubernetes.io/name: vdcm-monitor
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: vdcm-monitor
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: vdcm-monitor
+    spec:
+      # The monitor does not talk to the Kubernetes API: it gets no service account token.
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30   # the monitor waits up to VDCM_MON_SHUTDOWN_GRACE (15 s) for work in flight
+      initContainers:
+        # Wait for PostgreSQL instead of crash-looping while it starts (the monitor migrates the schema at start-up).
+        - name: wait-for-postgres
+          image: postgres:17-alpine
+          command: ["sh", "-c", "until pg_isready -h postgres -p 5432 -U monitor -d monitor; do sleep 2; done"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {memory: 64Mi}
+      containers:
+        - name: monitor
+          image: vdcm-monitor
+          args: ["--roles=api,collector,engine,notifier"]
+          envFrom:
+            - configMapRef:
+                name: vdcm-monitor-config
+          env:
+            - name: VDCM_MON_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: vdcm-monitor-secrets
+                  key: database-url
+            - name: VDCM_MON_MASTER_KEY_FILE
+              value: /etc/vdcm-monitor/secrets/master.key
+            - name: VDCM_MON_BOOTSTRAP_ADMIN_PASSWORD_FILE
+              value: /etc/vdcm-monitor/secrets/admin_password
+          ports:
+            - name: http
+              containerPort: 8080
+          volumeMounts:
+            # Not /run/secrets: on this image /var/run is a link to /run, so the service account token mount
+            # (/var/run/secrets/kubernetes.io/...) would have to create its directory inside this read-only volume and the
+            # container fails to start ("read-only file system").
+            - name: secrets
+              mountPath: /etc/vdcm-monitor/secrets
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+          # /healthz is liveness (the process answers); /readyz also needs the database. Plain HTTP in every TLS mode.
+          startupProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 5
+          # Starting values from the lab with five devices (monitor about 115 MiB, 7% of a core). Raise them with the
+          # number of devices; see README.md, "Sizing".
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+      volumes:
+        - name: secrets
+          secret:
+            secretName: vdcm-monitor-secrets
+            # Only the two files the monitor reads; the database URL and password stay out of the file system.
+            items:
+              - key: master.key
+                path: master.key
+              - key: admin_password
+                path: admin_password
+            defaultMode: 0440   # owner root, group 10001 (fsGroup): readable by the monitor only
+        - name: tmp
+          emptyDir:
+            sizeLimit: 256Mi

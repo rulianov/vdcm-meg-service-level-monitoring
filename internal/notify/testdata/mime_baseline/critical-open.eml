@@ -1,0 +1,120 @@
+From: "Monitor" <monitor@example.com>
+To: <noc@example.com>, <duty@example.com>
+Subject: =?utf-8?q?CRITICAL_=C2=B7_Output_bitrate_zero?=
+Date: Fri, 06 Nov 2026 12:00:00 +0000
+Message-ID: <11111111-2222-4333-8444-000000000009@vdcm-monitor>
+MIME-Version: 1.0
+Auto-Submitted: auto-generated
+X-Auto-Response-Suppress: All
+Content-Type: multipart/alternative; boundary="vdcm-11111111222243338444000000000009"
+
+--vdcm-11111111222243338444000000000009
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+[CRITICAL] Alarm opened: Output bitrate zero
+
+- Output bitrate zero (critical)
+  Where: vdcm-lab-1 =E2=80=BA Output TS 3
+  Services: News HD
+  Since 2026-11-06 11:53 UTC (7 min ago)
+
+Open in Service Health Monitor: https://monitor.example.com/alarms?alarm=3D=
+00000000-0000-4000-8000-000000000007
+
+Rule: Critical to NOC
+
+--vdcm-11111111222243338444000000000009
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html>
+<html lang=3D"en" xmlns=3D"http://www.w3.org/1999/xhtml"><head>
+<meta charset=3D"utf-8">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=3D1">
+<meta name=3D"color-scheme" content=3D"light dark">
+<meta name=3D"supported-color-schemes" content=3D"light dark">
+<title>CRITICAL =C2=B7 Output bitrate zero</title>
+<style>@media (prefers-color-scheme: dark){.bg-page{background:#121417 !imp=
+ortant}.card{background:#1e2227 !important}.txt{color:#e8eaed !important}.m=
+ute{color:#9aa4ae !important}.rule{border-color:#343a41 !important}}</style=
+>
+</head>
+<body bgcolor=3D"#f4f5f7" class=3D"bg-page" style=3D"margin:0;padding:0;bac=
+kground:#f4f5f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Rob=
+oto,Helvetica,Arial,sans-serif;color:#1a1d21;-webkit-text-size-adjust:100%"=
+>
+<div style=3D"display:none;max-height:0;max-width:0;overflow:hidden;opacity=
+:0;font-size:1px;line-height:1px;color:#f4f5f7;mso-hide:all">Critical =C2=
+=B7 vdcm-lab-1 =E2=80=BA Output TS 3 =C2=B7 7 min ago&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&=
+zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwn=
+j;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&=
+zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwn=
+j;&nbsp;</div>
+<table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" bgcolor=3D"#f4f5f7" class=3D"bg-page" style=3D"backgrou=
+nd:#f4f5f7"><tr><td align=3D"center" style=3D"padding:12px 8px">
+<table role=3D"presentation" width=3D"600" cellpadding=3D"0" cellspacing=3D=
+"0" border=3D"0" bgcolor=3D"#ffffff" class=3D"card" style=3D"width:100%;max=
+-width:600px;background:#ffffff;border-radius:8px">
+<tr><td bgcolor=3D"#c62828" style=3D"background:#c62828;color:#ffffff;paddi=
+ng:16px 20px;border-radius:8px 8px 0 0">
+<table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0"><tr><td style=3D"font-family:-apple-system,BlinkMacSyst=
+emFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-hei=
+ght:20px;font-weight:bold;letter-spacing:1px;color:#ffffff">ALARM OPENED</t=
+d><td align=3D"right" style=3D"font-family:-apple-system,BlinkMacSystemFont=
+,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"><span style=3D"display:inlin=
+e-block;background:#ffffff;color:#c62828;font-size:12px;line-height:18px;fo=
+nt-weight:bold;letter-spacing:1px;padding:1px 10px;border-radius:10px">CRIT=
+ICAL</span></td></tr></table>
+<h2 style=3D"margin:8px 0 0;font-family:-apple-system,BlinkMacSystemFont,'S=
+egoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:22px;line-height:28px;=
+font-weight:bold;color:#ffffff;word-break:break-word">Output bitrate zero</=
+h2>
+</td></tr>
+<tr><td style=3D"padding:8px 20px 4px;font-family:-apple-system,BlinkMacSys=
+temFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1a1d21" class=
+=3D"txt">
+<table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" style=3D"margin:8px 0">
+<tr><td width=3D"76" valign=3D"top" class=3D"mute" style=3D"width:76px;padd=
+ing:6px 12px 6px 0;font-size:13px;line-height:22px;color:#5f6b76">Where</td=
+><td valign=3D"top" class=3D"txt" style=3D"padding:6px 0;font-size:16px;lin=
+e-height:22px;color:#1a1d21;word-break:break-word">vdcm-lab-1 =E2=80=BA Out=
+put TS 3</td></tr>
+<tr><td width=3D"76" valign=3D"top" class=3D"mute" style=3D"width:76px;padd=
+ing:6px 12px 6px 0;font-size:13px;line-height:22px;color:#5f6b76">Services<=
+/td><td valign=3D"top" class=3D"txt" style=3D"padding:6px 0;font-size:16px;=
+line-height:22px;color:#1a1d21;word-break:break-word">News HD</td></tr>
+<tr><td width=3D"76" valign=3D"top" class=3D"mute" style=3D"width:76px;padd=
+ing:6px 12px 6px 0;font-size:13px;line-height:22px;color:#5f6b76">Since</td=
+><td valign=3D"top" class=3D"txt" style=3D"padding:6px 0;font-size:16px;lin=
+e-height:22px;color:#1a1d21;word-break:break-word">11:53 UTC =C2=B7 7 min a=
+go</td></tr>
+</table>
+</td></tr>
+<tr><td style=3D"padding:12px 20px 20px"><table role=3D"presentation" width=
+=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0"><tr><td align=3D=
+"center" bgcolor=3D"#1f6feb" height=3D"48" style=3D"background:#1f6feb;bord=
+er-radius:6px;height:48px"><a href=3D"https://monitor.example.com/alarms?al=
+arm=3D00000000-0000-4000-8000-000000000007" style=3D"display:block;font-fam=
+ily:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans=
+-serif;font-size:16px;line-height:48px;height:48px;mso-line-height-rule:exa=
+ctly;font-weight:bold;color:#ffffff;text-decoration:none;text-align:center"=
+>Open alarm</a></td></tr></table></td></tr>
+<tr><td class=3D"rule" style=3D"padding:12px 20px 16px;border-top:1px solid=
+ #e3e6ea;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Hel=
+vetica,Arial,sans-serif;font-size:12px;line-height:18px;color:#5f6b76">
+<span class=3D"mute" style=3D"color:#5f6b76">Rule: Critical to NOC =C2=B7 s=
+ent 12:00 UTC</span><br>
+<span class=3D"mute" style=3D"color:#5f6b76">Service Health Monitor</span>
+</td></tr>
+</table>
+</td></tr></table>
+</body></html>
+
+--vdcm-11111111222243338444000000000009--

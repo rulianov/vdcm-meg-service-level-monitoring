@@ -1,0 +1,13 @@
+# links (0)
+
+# services (1)
+service "prog-02" devices=dev-01,dev-02 stages=1 twins=1 receivers=0 segments=2
+  output_ts dev-01:output_ts:HTTP :0
+  output_ts dev-01:output_ts:SRT :26000
+  output_ts dev-02:output_ts:HTTP :0
+  output_ts dev-02:output_ts:SRT :26000
+  source dev-01:source:SRT listener :10000
+  source dev-02:source:SRT listener :10000
+# inputs (resolved=0 resolved_weak=0 receive_only=0 ambiguous=0 unresolved_upstream=0 loopback=0 origin=2)
+origin               dev-01:source:SRT listener :10000
+origin               dev-02:source:SRT listener :10000

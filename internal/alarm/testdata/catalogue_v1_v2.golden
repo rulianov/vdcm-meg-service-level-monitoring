@@ -1,0 +1,327 @@
+# Catalogue v1 and v2, every (app, id) pair of reference/captures (docs/REDUNDANCY_DELTAS.md 4.1).
+# Each alarm is classified as the device raises it (its most severe lab severity). '*' marks a difference.
+# nb a/b: devices with the alarm enabled and northbound, of the devices that list it.
+# 322 pairs, 79 differ; service-affecting: v1 54, v2 92 (45 newly).
+# columns: mark app id name lab-severity nb | v1 category severity svc | v2 category severity svc source
+  Node      17  No ECMG Connection Available                                   Major       nb 5/5 | v1 ca         minor    no  | v2 ca         minor    no   v1 id
+* Node      18  Received Channel Error Message                                 Major       nb 5/5 | v1 other      major    no  | v2 ca         major    no   table
+* Node      21  Active ECMG Removed                                            Major       nb 5/5 | v1 other      major    no  | v2 ca         major    no   table
+* Node      22  Active EMMG Removed                                            Major       nb 5/5 | v1 other      major    no  | v2 ca         major    no   table
+* Node      23  Active PSIG Removed                                            Major       nb 5/5 | v1 other      major    no  | v2 ca         major    no   table
+* Node      24  Active EIS Removed                                             Major       nb 5/5 | v1 other      major    no  | v2 ca         major    no   table
+  Node      25  Channel closed by CA System                                    Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+  Node      26  Connection with CA System lost                                 Minor       nb 5/5 | v1 ca         minor    no  | v2 ca         minor    no   v1 id
+* Node      30  No EMM resources available                                     Major       nb 5/5 | v1 other      major    no  | v2 ca         major    no   table
+  Node      39  App Not Operational                                            Major       nb 5/5 | v1 equipment  major    SVC | v2 equipment  major    SVC  v1 id
+  Node      40  Device Operational Failure                                     Major       nb 5/5 | v1 equipment  major    SVC | v2 equipment  major    SVC  v1 id
+* Node      65  Heartbeat Protocol Error                                       Major       nb 5/5 | v1 other      major    no  | v2 redundancy major    no   table
+  Node      84  Not Receiving Heartbeat Messages From Peer                     Major       nb 5/5 | v1 redundancy warning  no  | v2 redundancy warning  no   v1 id
+* Node     114  Port Already In Use - Bind Failed                              Major       nb 5/5 | v1 other      major    no  | v2 equipment  major    SVC  table
+* Node     529  No CWG Connection Available                                    Major       nb 5/5 | v1 other      major    no  | v2 ca         major    no   table
+* Node     530  Active CWG Removed                                             Major       nb 5/5 | v1 other      major    no  | v2 ca         major    no   table
+* Node     551  Device Backup Unmuted Alarm                                    Minor       nb 5/5 | v1 other      minor    no  | v2 redundancy minor    no   table
+  Node     805  ESAM Internal Processing Error                                 Information nb 5/5 | v1 other      info     no  | v2 other      info     no   device
+  Node     806  ESAM HTTPD Problem                                             Major       nb 0/5 | v1 other      major    no  | v2 other      major    no   table
+  Node     846  Licensing Error                                                Major       nb 5/5 | v1 licence    warning  no  | v2 licence    warning  no   v1 id
+  Node     847  Licensing Warning                                              Warning     nb 4/5 | v1 licence    warning  no  | v2 licence    warning  no   v1 id
+* Node     896  No SQuint Connection Available                                 Major       nb 5/5 | v1 other      major    no  | v2 ca         major    no   table
+* Node     898  Scrambling Not Started                                         Major       nb 5/5 | v1 other      major    no  | v2 ca         major    SVC  table
+* Node     916  EMM stream bandwidth exceeded                                  Major       nb 5/5 | v1 other      major    no  | v2 ca         major    no   table
+  Node     925  No Connection with CA System                                   Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+  Node     926  Stream(s) on Backup ECMG                                       Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+  Node     935  Remote Slate Download Failed                                   Information nb 5/5 | v1 other      info     no  | v2 other      info     no   device
+* Node     941  Service Loss Syncing Host Communication Failure                Major       nb 5/5 | v1 other      major    no  | v2 redundancy major    no   table
+* Node     969  IP Alias Error                                                 Major       nb 5/5 | v1 other      major    no  | v2 equipment  major    SVC  table
+  Node     971  Redundancy Lost Warning                                        Warning     nb 5/5 | v1 redundancy warning  no  | v2 redundancy warning  no   v1 id
+  Node     972  Redundancy Lost Error                                          Major       nb 5/5 | v1 redundancy warning  no  | v2 redundancy warning  no   v1 id
+  Node     993  Bond Degraded                                                  Minor       nb 5/5 | v1 redundancy warning  no  | v2 redundancy warning  no   v1 id
+* Node     994  No EMMG Connection Available                                   Major       nb 5/5 | v1 ca         minor    no  | v2 ca         major    no   table
+* Node    1008  Synchronized Source Switching Host Communication Failure       Major       nb 5/5 | v1 other      major    no  | v2 redundancy major    no   table
+  Node   32769  Test Message                                                   Information nb 5/5 | v1 other      info     no  | v2 other      info     no   device
+  Node   32775  Power Up                                                       Information nb 5/5 | v1 other      info     no  | v2 other      info     no   device
+  Node   32776  Device is in Service Mode                                      Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+  Node   32777  Time Offset                                                    Major       nb 5/5 | v1 equipment  major    no  | v2 equipment  major    no   v1 id
+  Node   32780  Test Alarm                                                     Information nb 5/5 | v1 other      info     no  | v2 other      info     no   device
+  Node   32782  Time Source Unavailable                                        Information nb 5/5 | v1 other      info     no  | v2 other      info     no   device
+* Node   32788  DekTec Low Fan Speed                                           Major       nb 5/5 | v1 other      major    no  | v2 equipment  major    no   table
+* Node   32789  DekTec High Temperature                                        Major       nb 5/5 | v1 other      major    no  | v2 equipment  major    no   table
+* VMFP       1  SDI Sync Loss                                                  Major       nb 5/5 | v1 other      major    no  | v2 loss       major    SVC  table
+  VMFP       4  Link Loss                                                      Major       nb 5/5 | v1 equipment  major    SVC | v2 equipment  major    SVC  v1 id
+  VMFP      28  Service Loss                                                   Major       nb 5/5 | v1 loss       critical SVC | v2 loss       critical SVC  v1 id
+  VMFP      36  PMT section exceeds 1K                                         Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP      37  Invalid Video Format                                           Major       nb 5/5 | v1 av         major    SVC | v2 av         major    SVC  v1 id
+  VMFP      74  Service in Backup (Service Loss)                               Warning     nb 0/5 | v1 redundancy warning  no  | v2 redundancy warning  no   v1 id
+  VMFP      77  Service in Backup (TS Loss)                                    Warning     nb 0/5 | v1 redundancy warning  no  | v2 redundancy warning  no   v1 id
+  VMFP      86  Service Name Truncated in VCT                                  Minor       nb 0/5 | v1 other      minor    no  | v2 other      minor    no   device
+  VMFP      90  No PCR Present                                                 Major       nb 5/5 | v1 timing     major    SVC | v2 timing     major    SVC  table
+* VMFP      92  Audio Mismatch                                                 Major       nb 5/5 | v1 other      major    no  | v2 av         major    SVC  table
+  VMFP      93  Audio Bitrate Altered                                          Information nb 5/5 | v1 other      info     no  | v2 other      info     no   device
+  VMFP      94  Audio Level Clipped                                            Major       nb 5/5 | v1 av         major    SVC | v2 av         major    SVC  v1 id
+* VMFP      95  Format Mismatch                                                Major       nb 5/5 | v1 other      major    no  | v2 av         major    SVC  table
+  VMFP      97  SDI Input Bandwidth Exceeded                                   Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     110  Embedded Audio Input Loss                                      Major       nb 5/5 | v1 av         major    SVC | v2 av         major    SVC  v1 id
+* VMFP     116  Service Backup Switched                                        Information nb 0/5 | v1 other      info     no  | v2 redundancy info     no   table
+  VMFP     117  Service Redundancy Loss                                        Minor       nb 0/5 | v1 redundancy warning  no  | v2 redundancy warning  no   v1 id
+  VMFP     131  TS Out Loss                                                    Major       nb 1/1 | v1 loss       critical SVC | v2 loss       critical SVC  v1 id
+  VMFP     138  Video Overlay Problem                                          Information nb 5/5 | v1 other      info     no  | v2 other      info     no   device
+  VMFP     546  Out of input service resources                                 Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   device
+  VMFP     557  Out Of Audio Processing Resources                              Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     558  Video Input Loss                                               Major       nb 5/5 | v1 av         major    SVC | v2 av         major    SVC  v1 id
+  VMFP     559  Invalid Resolution                                             Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     560  Audio Buffer Overflow                                          Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     561  Audio Input Loss                                               Major       nb 5/5 | v1 av         major    SVC | v2 av         major    SVC  v1 id
+  VMFP     562  Unable to Encode Dual Mono                                     Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     563  Audio Processing Reduced                                       Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+* VMFP     564  Audio Encoding Failure                                         Major       nb 5/5 | v1 other      major    no  | v2 av         major    SVC  table
+  VMFP     565  Dolby Meta Data Not Present                                    Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+  VMFP     775  MFP Encoder Used in Multiple Rate Control Groups               Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     779  Audio PTS Too Far Off                                          Major       nb 5/5 | v1 timing     major    SVC | v2 timing     major    SVC  v1 id
+  VMFP     787  Invalid Frame Rate Conversion                                  Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     788  Video Upscaling                                                Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+  VMFP     791  Threshold Reached for the Missing Packets before Error Correc~ Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     792  Threshold Reached for the Missing Packets after Error Correct~ Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     794  Threshold Reached for the Out-of-Range Packets Statistic       Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+* VMFP     795  Hitless Merge Redundancy Lost                                  Major       nb 5/5 | v1 other      major    no  | v2 redundancy major    no   table
+  VMFP     799  RDS Pass-through Failed Due To Sample Rate Conversion          Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+  VMFP     800  PTS Discontinuity                                              Warning     nb 5/5 | v1 etr290_p2  minor    no  | v2 etr290_p2  minor    no   v1 id
+  VMFP     801  ESAM Communication Problem                                     Information nb 5/5 | v1 other      info     no  | v2 other      info     no   device
+  VMFP     802  EBP out of sync                                                Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   device
+  VMFP     804  Service ESAM Processing Problem                                Information nb 5/5 | v1 other      info     no  | v2 other      info     no   device
+  VMFP     807  MFP Logo Insertion Failed                                      Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     809  MFP Logo Removal Failed                                        Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     810  MFP Subtitle Burn In Overload                                  Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     811  MFP Subtitle Failed                                            Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+* VMFP     816  SDI Input Loss                                                 Major       nb 5/5 | v1 other      major    no  | v2 loss       major    SVC  table
+  VMFP     817  Embedded Audio Type Mismatch                                   Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     818  Embedded Audio Mismatch in Number of Samples                   Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     825  VBI Output Loss                                                Major       nb 0/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     826  Invalid Frame Rate For VBI PID                                 Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     827  VBI Input Loss                                                 Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     828  RDD6 Stream Checksum Failed                                    Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     829  Audio Processing End-to-End Delay Too Low                      Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     830  MFP Encoder has Inconsistent codecs (MPEG/AVC) in Statmux Gro~ Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     831  MFP Encoder max services exceeded in Statmux Group             Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     832  Duplicate URC Service Name Conflict                            Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     834  URC Service Has No Communication With Statmux Controller       Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   device
+  VMFP     839  Dolby Digital (Plus) Datarate/acmod Limitation                 Warning     nb 4/5 | v1 other      warning  no  | v2 other      warning  no   device
+  VMFP     840  Dolby E Error                                                  Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     841  Dolby E Configured As PCM                                      Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+* VMFP     843  Processing Error                                               Major       nb 5/5 | v1 other      major    no  | v2 av         major    SVC  table
+  VMFP     848  Invalid Closed Caption Source                                  Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     849  Language Missing For Caption Source                            Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     850  Closed Caption Cannot Be Inserted                              Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     852  SDI Input Card Version Mismatch                                Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     854  Audio Nielsen Watermark absent                                 Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   device
+  VMFP     855  UK Audio Description data absent                               Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   device
+  VMFP     856  Incompatible source signals for UHD                            Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+* VMFP     857  MFP Processing Overload                                        Major       nb 5/5 | v1 other      major    no  | v2 av         major    SVC  table
+  VMFP     884  HEVC Decoder Latency Issue                                     Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     885  ABR Syncing - No Communication with Peer                       Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+* VMFP     887  SDI over IP Stream Redundancy Switch                           Information nb 5/5 | v1 other      info     no  | v2 redundancy info     no   table
+* VMFP     888  SDI Stream Loss                                                Major       nb 5/5 | v1 other      major    no  | v2 loss       major    SVC  table
+  VMFP     892  MFP Subtitle From Txt Decoding Problem                         Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     894  SDI Stream With Unsupported Audio Sample Rate (should be 48Kh~ Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     909  ASRC Quality Level Out Of Range                                Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     911  Audio DTMF cue to CC injection time-out                        Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   device
+  VMFP     914  Essence Out Of Sync                                            Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     919  Audio Nielsen Watermark Insertion - SID Check Digit Error      Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   device
+  VMFP     920  Audio Nielsen Watermark Insertion - CSID Check Digit Error     Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   device
+  VMFP     921  Audio Nielsen Watermark Insertion - General Failure            Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   device
+  VMFP     922  Audio Nielsen Watermark Insertion - Runtime Error              Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   device
+  VMFP     923  Not configured audio DTMF cue number detected                  Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   device
+  VMFP     924  Video Input Freeze                                             Major       nb 5/5 | v1 av         major    SVC | v2 av         major    SVC  v1 id
+  VMFP     927  Unsupported Dynamic Range Conversion                           Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     928  Subtitle processing inconsistent configuration                 Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     936  MFP Slate Insertion Failed                                     Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     939  Invalid cropping configuration                                 Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     940  SCTE-35 Source PID Mismatch                                    Major       nb 1/1 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     942  MFP LBand Insertion Failed                                     Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     964  URC controller version mismatch                                Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     965  URC controller latency tolerance mismatch                      Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     966  Invalid SDI Input HDR information                              Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     967  BaseBand Audio Duplication Overflow                            Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     968  SMPTE-2038 input error                                         Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     973  Incoming ARIB B39 Missing or Invalid                           Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+  VMFP     974  ARIB B39 audio channel config limitation                       Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+  VMFP     975  MFP Cached Remote Logo Used                                    Information nb 5/5 | v1 other      info     no  | v2 other      info     no   device
+  VMFP     976  Audio metadata discard                                         Information nb 5/5 | v1 other      info     no  | v2 other      info     no   device
+  VMFP     977  VBI Source PID Mismatch                                        Major       nb 1/1 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     978  SCTE-104 Out-of-band - AS not connected                        Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     979  SCTE-104 Out-of-band - Detected inconsistent AS                Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     980  VBI Line Conflict                                              Major       nb 1/1 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     985  Audio Not Upmixed                                              Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+  VMFP     986  URC Statmux rate control type mismatch                         Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     987  Analog VBI on unsupported stream standard                      Major       nb 1/1 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     988  URC Statmux non-video bitrate too high                         Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP     989  Video Quality Metric (VQM) Too Low                             Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+* VMFP     996  Video Output Loss                                              Major       nb 1/1 | v1 other      major    no  | v2 av         major    SVC  table
+* VMFP     997  Audio Output Loss                                              Major       nb 1/1 | v1 other      major    no  | v2 av         major    SVC  table
+* VMFP     998  Video Format Not Supported                                     Major       nb 1/1 | v1 other      major    no  | v2 av         major    SVC  table
+  VMFP     999  SDI Output Not Genlocked                                       Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP    1000  Invalid ARIB B37 Packets                                       Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+* VMFP    1004  Essence Input Loss                                             Major       nb 5/5 | v1 other      major    no  | v2 loss       major    SVC  table
+  VMFP    1005  Audio/Video Framerate Mismatch                                 Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP    1009  Audio Mixing Out Of Sync                                       Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+  VMFP    1010  Multiple SMPTE-2038 PIDs Found in PMT                          Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+  VMFP    1011  Invalid Closed Caption Source for JPEGXS                       Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP    1012  PTS STC Underflow                                              Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+  VMFP    1013  Audio SMPTE302 Compressed Format Not Supported                 Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+  VMFP    1014  Audio SMPTE302 Filter Pair Not Present                         Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+  VMFP    1016  SDI Input Level B Not Supported                                Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP    1020  FrameFormer Processing Problem                                 Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+* VMFP    1023  VideoGuard Output Control blocked SDI output(s)                Major       nb 5/5 | v1 other      major    no  | v2 equipment  major    SVC  table
+* VMFP    1024  VideoGuard Output Control blocked HDMI output(s)               Major       nb 5/5 | v1 other      major    no  | v2 equipment  major    SVC  table
+  VMFP    1029  ST2110 Output Not Using Rivermax                               Major       nb 1/1 | v1 other      major    no  | v2 other      major    no   table
+  VMFP    1030  ST2110 Input Not Using Rivermax                                Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  VMFP   32776  Device is in Service Mode                                      Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+  XGRESS     2  Sync Byte Error                                                Major       nb 5/5 | v1 etr290_p1  major    SVC | v2 etr290_p1  major    SVC  v1 id
+  XGRESS     3  CC Error                                                       Major       nb 4/5 | v1 etr290_p1  major    SVC | v2 etr290_p1  major    SVC  v1 id
+  XGRESS     4  Link Loss                                                      Major       nb 5/5 | v1 equipment  major    SVC | v2 equipment  major    SVC  v1 id
+* XGRESS     6  Bandwidth Exceeded                                             Major       nb 5/5 | v1 other      major    no  | v2 equipment  major    SVC  table
+  XGRESS     7  UDP Stream Loss                                                Major       nb 5/5 | v1 loss       critical SVC | v2 loss       critical SVC  v1 id
+  XGRESS     9  PID Error                                                      Major       nb 3/5 | v1 etr290_p1  major    SVC | v2 etr290_p1  major    SVC  v1 id
+* XGRESS    19  Scrambling Not Started                                         Major       nb 5/5 | v1 other      major    no  | v2 ca         major    SVC  table
+  XGRESS    20  No Components to Scramble: CP Extension                        Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   device
+  XGRESS    27  Requested PID could not be allocated                           Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+  XGRESS    28  Service Loss                                                   Major       nb 5/5 | v1 loss       critical SVC | v2 loss       critical SVC  v1 id
+  XGRESS    29  No ECM's available: CP Extension                               Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   device
+  XGRESS    32  Unreferenced Pid Error                                         Major       nb 1/5 | v1 etr290_p3  warning  no  | v2 etr290_p3  warning  no   v1 id
+  XGRESS    34  PAT Error                                                      Major       nb 2/5 | v1 etr290_p1  major    SVC | v2 etr290_p1  major    SVC  v1 id
+  XGRESS    35  PMT Error                                                      Major       nb 2/5 | v1 etr290_p1  major    SVC | v2 etr290_p1  major    SVC  v1 id
+  XGRESS    36  PMT section exceeds 1K                                         Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+* XGRESS    38  Port Bandwith Exceeded                                         Major       nb 5/5 | v1 other      major    no  | v2 equipment  major    SVC  table
+  XGRESS    41  Missing FEC stream(s)                                          Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+* XGRESS    48  Payload Bitrate Too Low                                        Major       nb 5/5 | v1 other      major    no  | v2 loss       major    SVC  table
+  XGRESS    55  TS Loss                                                        Major       nb 0/5 | v1 loss       critical SVC | v2 loss       critical SVC  v1 id
+  XGRESS    57  Insertion Channel Active                                       Warning     nb 0/5 | v1 other      warning  no  | v2 other      warning  no   table
+  XGRESS    73  Service loss at output                                         Major       nb 5/5 | v1 loss       critical SVC | v2 loss       critical SVC  v1 id
+  XGRESS    74  Service in Backup (Service Loss)                               Warning     nb 0/5 | v1 redundancy warning  no  | v2 redundancy warning  no   v1 id
+  XGRESS    75  User Selected PCR PID Error                                    Major       nb 5/5 | v1 etr290_p2  minor    no  | v2 etr290_p2  minor    no   v1 id
+  XGRESS    76  FEC L/D Error                                                  Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS    77  Service in Backup (TS Loss)                                    Warning     nb 0/5 | v1 redundancy warning  no  | v2 redundancy warning  no   v1 id
+* XGRESS    78  Stuffing Rate Too Low                                          Major       nb 5/5 | v1 other      major    no  | v2 loss       major    SVC  table
+  XGRESS    86  Service Name Truncated in VCT                                  Minor       nb 0/5 | v1 other      minor    no  | v2 other      minor    no   device
+  XGRESS    89  Bitrate Too Variable For CBR Dejittering                       Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+* XGRESS   115  Selected Alternate Service Not Present                         Major       nb 5/5 | v1 other      major    no  | v2 loss       major    SVC  table
+* XGRESS   116  Service Backup Switched                                        Information nb 0/5 | v1 other      info     no  | v2 redundancy info     no   table
+  XGRESS   117  Service Redundancy Loss                                        Minor       nb 0/5 | v1 redundancy warning  no  | v2 redundancy warning  no   v1 id
+  XGRESS   122  No Ad Server Available                                         Warning     nb 0/5 | v1 other      warning  no  | v2 other      warning  no   device
+  XGRESS   131  TS Out Loss                                                    Major       nb 5/5 | v1 loss       critical SVC | v2 loss       critical SVC  v1 id
+* XGRESS   134  TS Backup Switched                                             Information nb 0/5 | v1 other      info     no  | v2 redundancy info     no   table
+  XGRESS   135  TS Redundancy Loss                                             Minor       nb 0/5 | v1 redundancy warning  no  | v2 redundancy warning  no   v1 id
+* XGRESS   136  TS In Backup                                                   Warning     nb 0/5 | v1 other      warning  no  | v2 redundancy warning  no   table
+  XGRESS   137  Splice problem                                                 Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   256  Splice_request Denied                                          Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   513  Dejitter Buffer Reset                                          Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+* XGRESS   524  Service Not Descrambled                                        Major       nb 5/5 | v1 other      major    no  | v2 ca         major    SVC  table
+  XGRESS   534  VSE Communication Failure                                      Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   535  VSE S-tick Out of Sync                                         Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   536  Statmux Algorithm Failure on VSE                               Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   537  Statmux Algorithm Failure on Pool                              Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+* XGRESS   544  Descrambler Bandwidth Exceeded                                 Major       nb 5/5 | v1 other      major    no  | v2 equipment  major    SVC  table
+* XGRESS   545  Packets Dropped by CAM                                         Major       nb 5/5 | v1 other      major    no  | v2 ca         major    SVC  table
+  XGRESS   546  Out of input service resources                                 Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   device
+  XGRESS   547  Splice Aborted On Video Loss                                   Warning     nb 0/5 | v1 other      warning  no  | v2 other      warning  no   table
+  XGRESS   550  Source IP address of TS changed                                Information nb 5/5 | v1 other      info     no  | v2 other      info     no   device
+  XGRESS   770  VSE Communication Failure on Main                              Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   771  VSE S-tick Out of Sync on Main                                 Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   772  VSE Communication Failure on Backup                            Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   773  VSE S-tick Out of Sync on Backup                               Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   774  VSE Configuration Error                                        Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   777  VSE Configuration Error on Main                                Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   778  VSE Configuration Error on Backup                              Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   781  VSE Parameters Accepted but not Respected by Encoder. See enc~ Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+  XGRESS   782  VSE Parameters Accepted but not Respected by Main Encoder. Se~ Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+  XGRESS   783  VSE Parameters Accepted but not Respected by Backup encoder. ~ Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+  XGRESS   785  Realignment Service Blocked                                    Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   786  Realignment Delay Discontinuity                                Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   791  Threshold Reached for the Missing Packets before Error Correc~ Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   device
+  XGRESS   792  Threshold Reached for the Missing Packets after Error Correct~ Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   device
+  XGRESS   793  Threshold Reached for the Fixed Packets Statistic              Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   device
+  XGRESS   794  Threshold Reached for the Out-of-Range Packets Statistic       Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   device
+* XGRESS   795  Hitless Merge Redundancy Lost                                  Major       nb 5/5 | v1 other      major    no  | v2 redundancy major    no   table
+  XGRESS   801  ESAM Communication Problem                                     Information nb 5/5 | v1 other      info     no  | v2 other      info     no   device
+  XGRESS   804  Service ESAM Processing Problem                                Information nb 5/5 | v1 other      info     no  | v2 other      info     no   device
+  XGRESS   808  Max outgoing SI subtables exceeded                             Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   822  Service Not Scrambled                                          Major       nb 5/5 | v1 ca         minor    no  | v2 ca         minor    no   v1 id
+  XGRESS   838  Video Codec Not Supported On Splicer                           Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   table
+  XGRESS   842  FEC Resource Not Available                                     Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   844  Streaming Error                                                Major       nb 5/5 | v1 loss       critical SVC | v2 loss       critical SVC  v1 id
+  XGRESS   851  TS Not Used                                                    Minor       nb 0/5 | v1 other      minor    no  | v2 other      minor    no   device
+  XGRESS   853  RTP Buffer Too Small For Fixed Delay                           Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   device
+  XGRESS   858  Packager Input PCR Not Received In Time                        Major       nb 5/5 | v1 timing     major    SVC | v2 timing     major    SVC  v1 id
+  XGRESS   859  Packager Input PTS Not Received In Time                        Major       nb 5/5 | v1 timing     major    SVC | v2 timing     major    SVC  v1 id
+  XGRESS   860  Packager Input EBP Not Received                                Major       nb 5/5 | v1 packager   major    SVC | v2 packager   major    SVC  packager
+  XGRESS   863  Packager Video Sync                                            Major       nb 5/5 | v1 packager   major    SVC | v2 packager   major    SVC  packager
+  XGRESS   864  Packager Input Stream Config Mismatch                          Major       nb 5/5 | v1 packager   major    SVC | v2 packager   major    SVC  v1 id
+  XGRESS   865  Packager Origin Server Not Connected                           Major       nb 5/5 | v1 packager   major    SVC | v2 packager   major    SVC  packager
+  XGRESS   866  Packager Communication Error To Origin Server                  Major       nb 5/5 | v1 packager   major    SVC | v2 packager   major    SVC  v1 id
+  XGRESS   868  Packager Output Partitioning Failure                           Major       nb 5/5 | v1 packager   major    SVC | v2 packager   major    SVC  packager
+  XGRESS   869  Packager Internal Error                                        Major       nb 5/5 | v1 packager   major    SVC | v2 packager   major    SVC  packager
+  XGRESS   870  Packager Input Stream Alignment Error                          Major       nb 5/5 | v1 packager   major    SVC | v2 packager   major    SVC  packager
+  XGRESS   871  Packager Input Data Loss                                       Major       nb 5/5 | v1 packager   major    SVC | v2 packager   major    SVC  v1 id
+  XGRESS   879  Packager No Source Configured For Input Stream                 Major       nb 5/5 | v1 packager   major    SVC | v2 packager   major    SVC  packager
+  XGRESS   886  Destination IP Not Reachable Through ICMP                      Warning     nb 0/5 | v1 other      warning  no  | v2 other      warning  no   device
+  XGRESS   889  Packager HA sync problem                                       Major       nb 5/5 | v1 packager   major    SVC | v2 packager   major    SVC  v1 id
+* XGRESS   890  Packager HA Unsynchronized Sources                             Major       nb 5/5 | v1 packager   major    SVC | v2 redundancy major    no   table
+  XGRESS   891  Packager Time Syncing Problem                                  Major       nb 5/5 | v1 packager   major    SVC | v2 packager   major    SVC  packager
+* XGRESS   893  FQDN not resolved                                              Major       nb 5/5 | v1 other      major    no  | v2 equipment  major    SVC  table
+  XGRESS   895  No Variant Index for SPAR Encryption                           Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+* XGRESS   897  RTMP Invalid Content                                           Major       nb 5/5 | v1 other      major    no  | v2 av         major    SVC  table
+  XGRESS   899  Input Loss                                                     Major       nb 5/5 | v1 loss       critical SVC | v2 loss       critical SVC  v1 id
+  XGRESS   900  Watermarking SEI not overwritten                               Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   901  Watermarking SEI not detected                                  Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   table
+  XGRESS   902  Watermarking processing error                                  Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   903  Watermarking end-to-end delay violated                         Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   904  Watermarking group processing error                            Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   905  Watermarking forensic data not uploaded                        Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   906  Packager Key server communication error                        Major       nb 5/5 | v1 packager   major    SVC | v2 packager   major    SVC  packager
+  XGRESS   907  Packager Key not available to start encryption                 Major       nb 5/5 | v1 packager   major    SVC | v2 packager   major    SVC  packager
+  XGRESS   908  Packager Encryptor error                                       Major       nb 5/5 | v1 packager   major    SVC | v2 packager   major    SVC  packager
+  XGRESS   910  Overlapping use of Transport Stream for ad insertion           Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+* XGRESS   912  Packager HA different Keyserver configurations                 Major       nb 5/5 | v1 packager   major    SVC | v2 redundancy major    no   table
+* XGRESS   913  Input Bandwidth Exceeded                                       Major       nb 5/5 | v1 other      major    no  | v2 equipment  major    SVC  table
+  XGRESS   915  Packager Manifest error                                        Major       nb 5/5 | v1 packager   major    SVC | v2 packager   major    SVC  packager
+  XGRESS   917  ASI Buffer Reset                                               Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+* XGRESS   918  Vlan interface does not exist                                  Major       nb 5/5 | v1 other      major    no  | v2 equipment  major    SVC  table
+  XGRESS   929  Transport Error                                                Warning     nb 0/5 | v1 etr290_p2  minor    no  | v2 etr290_p2  minor    no   v1 id
+  XGRESS   933  PTS Error                                                      Warning     nb 0/5 | v1 etr290_p2  minor    no  | v2 etr290_p2  minor    no   v1 id
+  XGRESS   934  CAT Error                                                      Warning     nb 0/5 | v1 etr290_p2  minor    no  | v2 etr290_p2  minor    no   v1 id
+* XGRESS   937  RTMP Server Not Connected                                      Major       nb 5/5 | v1 other      major    no  | v2 loss       major    SVC  table
+  XGRESS   938  Throughput mode problem                                        Major       nb 5/5 | v1 equipment  major    SVC | v2 equipment  major    SVC  v1 id
+  XGRESS   943  RIST Maximum number of clients connected                       Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   944  SRT Maximum number of clients connected                        Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   945  SRT connection loss                                            Major       nb 2/5 | v1 loss       critical SVC | v2 loss       critical SVC  v1 id
+  XGRESS   946  RIST Connection loss                                           Major       nb 4/5 | v1 loss       critical SVC | v2 loss       critical SVC  v1 id
+* XGRESS   960  URC Statmux Data PID Measurements communication loss with URC~ Major       nb 5/5 | v1 loss       critical SVC | v2 other      major    no   table
+  XGRESS   961  Incoming Data PID bit rate too high to drain for URC pool      Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+* XGRESS   962  Packager output HLS TS PMT size exceeds 1 MPEG packet          Information nb 0/5 | v1 packager   major    SVC | v2 packager   info     no   packager
+  XGRESS   963  Scrambling Percentage Too Low                                  Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+* XGRESS   969  IP Alias Error                                                 Major       nb 5/5 | v1 other      major    no  | v2 equipment  major    SVC  table
+* XGRESS   970  Packager Key Server did not provide IV                         Warning     nb 5/5 | v1 packager   major    SVC | v2 packager   warning  no   packager
+  XGRESS   981  Threshold Reached for the SRT Lost Packets                     Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device
+  XGRESS   982  Threshold Reached for the SRT Dropped Packets                  Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+  XGRESS   983  SRT Sender Buffer Overflow                                     Information nb 5/5 | v1 other      info     no  | v2 other      info     no   device
+* XGRESS   984  SRT Receiver Buffer Overflow                                   Major       nb 5/5 | v1 other      major    no  | v2 loss       major    SVC  table
+* XGRESS   990  Channel Not Authorized                                         Major       nb 5/5 | v1 other      major    no  | v2 ca         major    SVC  table
+* XGRESS   991  CA System Mismatch                                             Major       nb 5/5 | v1 other      major    no  | v2 ca         major    SVC  table
+* XGRESS   992  Zixi Connection Loss                                           Major       nb 4/5 | v1 other      major    no  | v2 loss       major    SVC  table
+  XGRESS   993  Bond Degraded                                                  Minor       nb 4/5 | v1 redundancy warning  no  | v2 redundancy warning  no   v1 id
+* XGRESS   994  ECT Timeout                                                    Major       nb 5/5 | v1 ca         minor    no  | v2 other      major    no   table
+* XGRESS   995  Packager HLS TS Mediaplaylists Sequence Nbrs are different     Minor       nb 5/5 | v1 packager   major    SVC | v2 packager   minor    no   packager
+  XGRESS  1001  OSPF Error                                                     Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   device
+  XGRESS  1002  OSPF Password Expired                                          Minor       nb 5/5 | v1 other      minor    no  | v2 other      minor    no   device
+* XGRESS  1007  QAM Channel Error                                              Major       nb 5/5 | v1 other      major    no  | v2 loss       major    SVC  table
+* XGRESS  1015  Packager CMAF Sequence Nbrs are different                      Minor       nb 5/5 | v1 packager   major    SVC | v2 packager   minor    no   packager
+* XGRESS  1017  Satellite Hybrid RIST Receiver Connection Loss                 Major       nb 5/5 | v1 other      major    no  | v2 loss       major    SVC  table
+  XGRESS  1018  RIST Metadata Marker Error                                     Major       nb 5/5 | v1 other      major    no  | v2 other      major    no   table
+* XGRESS  1019  Satellite Input Loss                                           Major       nb 5/5 | v1 other      major    no  | v2 loss       major    SVC  table
+* XGRESS  1021  VideoGuard Output Control blocked ASI output(s)                Major       nb 5/5 | v1 other      major    no  | v2 equipment  major    SVC  table
+* XGRESS  1022  VideoGuard Output Control blocked IP-based TS output(s)        Major       nb 5/5 | v1 other      major    no  | v2 equipment  major    SVC  table
+* XGRESS  1023  VideoGuard Output Control blocked SDI output(s)                Major       nb 4/4 | v1 other      major    no  | v2 equipment  major    SVC  table
+* XGRESS  1024  VideoGuard Output Control blocked HDMI output(s)               Major       nb 4/4 | v1 other      major    no  | v2 equipment  major    SVC  table
+* XGRESS  1025  SRT Receiver Connection Loss                                   Major       nb 5/5 | v1 other      major    no  | v2 loss       major    SVC  table
+* XGRESS  1026  SRT Hitless Merge Error                                        Major       nb 5/5 | v1 other      major    no  | v2 redundancy major    no   table
+* XGRESS  1027  RIST Receiver Connection Loss                                  Major       nb 5/5 | v1 other      major    no  | v2 loss       major    SVC  table
+* XGRESS  1028  RIST Hitless Merge Error                                       Major       nb 5/5 | v1 other      major    no  | v2 redundancy major    no   table
+  XGRESS 32776  Device is in Service Mode                                      Warning     nb 5/5 | v1 other      warning  no  | v2 other      warning  no   device

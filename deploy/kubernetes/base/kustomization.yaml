@@ -1,0 +1,30 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# The base: the monitor, PostgreSQL and VictoriaMetrics in one namespace, on the cluster's default StorageClass.
+# Do not edit it: make an overlay (see ../overlays/default) and change images, settings and sizes there.
+namespace: vdcm-monitor
+
+resources:
+  - namespace.yaml
+  - postgres.yaml
+  - victoriametrics.yaml
+  - monitor.yaml
+  - networkpolicy.yaml
+
+# Settings of the monitor and of VictoriaMetrics. The name gets a hash suffix, so a change to a value rolls the pods.
+configMapGenerator:
+  - name: vdcm-monitor-config
+    envs:
+      - config.env
+
+# `vdcm-monitor` is replaced by your registry's name and tag in the overlay.
+images:
+  - name: vdcm-monitor
+    newName: vdcm-monitor
+    newTag: latest
+
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: vdcm-monitor
+    includeSelectors: false

@@ -1,0 +1,658 @@
+# links (39)
+link dev-04:output_ts:SRT :26000 -> dev-02:source:SRT caller 10.200.0.8:34001 srt auto 0.96 single
+link dev-04:output_ts:SRT :26001 -> dev-02:source:SRT caller 10.200.0.8:34002 srt auto 0.96 single
+link dev-09:output_ts:UDP 234.1.1.1:50000 -> dev-07:source:234.1.1.1:50000 (Data1) udp auto 0.99 single sender=output
+link dev-09:output_ts:UDP 234.1.1.1:50000 -> dev-08:source:234.1.1.1:50000 (Data1) udp auto 0.99 single sender=output
+link dev-09:output_ts:UDP 234.1.2.1:50000 -> dev-07:source:234.1.2.1:50000 (Data1) udp auto 0.99 single sender=output
+link dev-09:output_ts:UDP 234.1.2.1:50000 -> dev-08:source:234.1.2.1:50000 (Data1) udp auto 0.99 single sender=output
+link dev-09:output_ts:UDP 234.1.3.1:50000 -> dev-07:source:234.1.3.1:50000 (Data1) udp auto 0.99 single sender=output
+link dev-09:output_ts:UDP 234.1.3.1:50000 -> dev-08:source:234.1.3.1:50000 (Data1) udp auto 0.99 single sender=output
+link dev-09:output_ts:UDP 234.1.4.1:50000 -> dev-07:source:234.1.4.1:50000 (Data1) udp auto 0.99 single sender=output
+link dev-09:output_ts:UDP 234.1.4.1:50000 -> dev-08:source:234.1.4.1:50000 (Data1) udp auto 0.99 single sender=output
+link dev-10:output_ts:UDP 234.1.1.1:50000 -> dev-07:source:234.1.1.1:50000 (Data2) udp auto 0.99 single sender=output
+link dev-10:output_ts:UDP 234.1.1.1:50000 -> dev-08:source:234.1.1.1:50000 (Data2) udp auto 0.99 single sender=output
+link dev-10:output_ts:UDP 234.1.2.1:50000 -> dev-07:source:234.1.2.1:50000 (Data2) udp auto 0.99 single sender=output
+link dev-10:output_ts:UDP 234.1.2.1:50000 -> dev-08:source:234.1.2.1:50000 (Data2) udp auto 0.99 single sender=output
+link dev-10:output_ts:UDP 234.1.3.1:50000 -> dev-07:source:234.1.3.1:50000 (Data2) udp auto 0.99 single sender=output
+link dev-10:output_ts:UDP 234.1.3.1:50000 -> dev-08:source:234.1.3.1:50000 (Data2) udp auto 0.99 single sender=output
+link dev-10:output_ts:UDP 234.1.4.1:50000 -> dev-07:source:234.1.4.1:50000 (Data2) udp auto 0.99 single sender=output
+link dev-10:output_ts:UDP 234.1.4.1:50000 -> dev-08:source:234.1.4.1:50000 (Data2) udp auto 0.99 single sender=output
+link dev-11:output_ts:SRT :26000 -> dev-05:source:SRT caller 10.200.0.27:55007 srt auto 0.96 single
+link dev-11:output_ts:SRT :26000 -> dev-06:source:SRT caller 10.200.0.27:55007 srt auto 0.93 single
+link dev-11:output_ts:SRT :26001 -> dev-05:source:SRT caller 10.200.0.27:55005 srt auto 0.96 single
+link dev-11:output_ts:SRT :26001 -> dev-06:source:SRT caller 10.200.0.27:55005 srt auto 0.93 single
+link dev-11:output_ts:SRT :26003 -> dev-05:source:SRT caller 10.200.0.27:55003 srt auto 0.96 single
+link dev-11:output_ts:SRT :26003 -> dev-06:source:SRT caller 10.200.0.27:55003 srt auto 0.93 single
+link dev-11:output_ts:SRT :26010 -> dev-13:source:SRT caller 10.200.0.27:55012 srt auto 0.96 single
+link dev-11:output_ts:SRT :26013 -> dev-13:source:SRT caller 10.200.0.27:55010 srt auto 0.96 single
+link dev-11:output_ts:UDP 233.30.1.1:50000 -> dev-13:source:233.30.1.1:50000 (Data1) udp auto 0.99 single sender=output
+link dev-11:output_ts:UDP 233.30.1.3:50000 -> dev-13:source:233.30.1.3:50000 (Data1) udp auto 0.99 single sender=output
+link dev-11:output_ts:UDP 233.30.1.4:50000 -> dev-13:source:233.30.1.4:50000 (Data1) udp auto 0.99 single sender=output
+link dev-11:output_ts:UDP 233.30.1.5:50000 -> dev-13:source:233.30.1.5:50000 (Data1) udp auto 0.99 single sender=output
+link dev-11:output_ts:UDP 233.31.1.11:50000 -> dev-13:source:233.31.1.11:50000 (Data1) udp auto 0.99 single sender=output
+link dev-11:output_ts:UDP 233.31.1.1:50000 -> dev-13:source:233.31.1.1:50000 (Data1) udp auto 0.99 single sender=output
+link dev-11:output_ts:UDP 233.31.1.8:50000 -> dev-13:source:233.31.1.8:50000 (Data1) udp auto 0.99 single sender=output
+link dev-12:output_ts:UDP 233.30.1.1:50000 -> dev-01:source:233.30.1.1:50000 (Data1) udp auto 0.99 single sender=output
+link dev-12:output_ts:UDP 233.30.1.2:50000 -> dev-01:source:233.30.1.2:50000 (Data1) udp auto 0.99 single sender=output
+link dev-12:output_ts:UDP 233.30.1.3:50000 -> dev-01:source:233.30.1.3:50000 (Data1) udp auto 0.99 single sender=output
+link dev-12:output_ts:UDP 233.30.1.4:50000 -> dev-01:source:233.30.1.4:50000 (Data1) udp auto 0.99 single sender=output
+link dev-12:output_ts:UDP 233.31.1.11:50000 -> dev-02:source:233.31.1.11:50000 (Data1) udp auto 0.99 single sender=output
+link dev-12:output_ts:UDP 233.36.1.1:50000 -> dev-02:source:233.36.1.1:50000 (Data1) udp auto 0.99 single sender=output
+# services (108)
+service "prog-02" devices=dev-01,dev-12 stages=2 twins=0 receivers=0 segments=2
+  output_ts dev-12:output_ts:UDP 233.30.1.2:50000
+  source dev-01:source:233.30.1.2:50000 (Data1)
+  source dev-12:source:source :25018
+service "prog-02" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.30.1.2:50000
+  source dev-11:source:source :25015
+service "prog-04" devices=dev-11 stages=1 twins=0 receivers=1 segments=1
+  output_ts dev-11:output_ts:UDP 233.30.1.1:50000
+  receiver dev-13:source:233.30.1.1:50000 (Data1)
+  source dev-11:source:source :25010
+service "prog-04" devices=dev-12 stages=1 twins=0 receivers=1 segments=1
+  output_ts dev-12:output_ts:UDP 233.30.1.1:50000
+  receiver dev-01:source:233.30.1.1:50000 (Data1)
+  source dev-12:source:source :25014
+service "prog-05" devices=dev-11 stages=1 twins=0 receivers=1 segments=1
+  output_ts dev-11:output_ts:UDP 233.30.1.4:50000
+  receiver dev-13:source:233.30.1.4:50000 (Data1)
+  source dev-11:source:source :25003
+service "prog-05" devices=dev-12 stages=1 twins=0 receivers=1 segments=1
+  output_ts dev-12:output_ts:UDP 233.30.1.4:50000
+  receiver dev-01:source:233.30.1.4:50000 (Data1)
+  source dev-12:source:source :25016
+service "prog-06" devices=dev-11,dev-13 stages=2 twins=0 receivers=0 segments=3
+  leg dev-13:source:233.30.1.4:50000 (Data1)
+  output_ts dev-11:output_ts:UDP 233.30.1.3:50000
+  output_ts dev-13:output_ltts:UDP 234.99.1.2:50000
+  output_ts dev-13:output_ts:UDP 234.99.1.1:50000
+  source dev-11:source:source :25031
+  source dev-13:source:233.30.1.3:50000 (Data1)
+service "prog-06" devices=dev-12 stages=1 twins=0 receivers=1 segments=1
+  output_ts dev-12:output_ts:UDP 233.30.1.3:50000
+  receiver dev-01:source:233.30.1.3:50000 (Data1)
+  source dev-12:source:source :25017
+service "prog-07" devices=dev-02,dev-12 stages=2 twins=0 receivers=0 segments=2
+  output_ts dev-02:output_ts:RIST :26000
+  output_ts dev-02:output_ts:SRT :26001
+  output_ts dev-02:output_ts:UDP 235.1.1.1:50000
+  output_ts dev-12:output_ts:UDP 233.31.1.11:50000
+  source dev-02:source:233.31.1.11:50000 (Data1)
+  source dev-12:source:source :25009
+service "prog-07" devices=dev-11,dev-13 stages=2 twins=0 receivers=0 segments=2
+  output_ts dev-11:output_ts:SRT :26002
+  output_ts dev-11:output_ts:UDP 233.31.1.11:50000
+  output_ts dev-13:output_ts:SRT :26004
+  source dev-11:source:source :25049
+  source dev-13:source:233.31.1.11:50000 (Data1)
+service "prog-08" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:SRT :26004
+  output_ts dev-11:output_ts:UDP 233.36.1.1:50000
+  source dev-11:source:source :25007
+service "prog-08" devices=dev-12 stages=1 twins=0 receivers=1 segments=1
+  output_ts dev-12:output_ts:SRT :26003
+  output_ts dev-12:output_ts:UDP 233.36.1.1:50000
+  receiver dev-02:source:233.36.1.1:50000 (Data1)
+  source dev-12:source:source :25019
+service "prog-102" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.32.1.12:50000
+  source dev-11:source:source :25054
+service "prog-104" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.32.1.9:50000
+  source dev-11:source:source :25045
+service "prog-106" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.32.1.11:50000
+  source dev-11:source:source :25018
+service "prog-11" devices=dev-02,dev-04 stages=2 twins=0 receivers=0 segments=2
+  output_ts dev-02:output_ltts:UDP 10.200.0.34:34001
+  output_ts dev-04:output_ts:SRT :26000
+  source dev-02:source:SRT caller 10.200.0.8:34001
+  source dev-04:source:source :25002
+service "prog-11" devices=dev-03 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-03:output_ltts:UDP 224.223.222.2:2000
+  source dev-03:source:source :25000
+service "prog-11" devices=dev-03 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-03:output_ts:ASI ASI_P4
+  output_ts dev-03:output_ts:UDP 224.223.222.1:2000
+  source dev-03:source:source :25000
+service "prog-112" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.32.1.15:50000
+  source dev-11:source:source :25047
+service "prog-114" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.32.1.10:50000
+  source dev-11:source:source :25022
+service "prog-115" devices=dev-11,dev-13 stages=2 twins=0 receivers=0 segments=2
+  output_ts dev-11:output_ts:UDP 233.30.1.5:50000
+  output_ts dev-13:output_ts:SRT :26000
+  source dev-11:source:source :25020
+  source dev-13:source:233.30.1.5:50000 (Data1)
+service "prog-115" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.30.1.5:50000
+  source dev-12:source:source :25015
+service "prog-118" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.34.1.9:50000
+  source dev-11:source:source :25021
+service "prog-118" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.34.1.9:50000
+  source dev-12:source:source :25024
+service "prog-12" devices=dev-02 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-02:output_ltts:SRT :26010
+  source dev-02:source:source :25007
+service "prog-12" devices=dev-02,dev-04 stages=2 twins=0 receivers=0 segments=2
+  output_ts dev-02:output_ltts:UDP 10.200.0.34:34002
+  output_ts dev-04:output_ts:SRT :26001
+  source dev-02:source:SRT caller 10.200.0.8:34002
+  source dev-04:source:source :25000
+service "prog-12" devices=dev-07,dev-08,dev-09,dev-10 stages=2 twins=5 receivers=0 segments=6
+  leg dev-07:source:234.1.2.1:50000 (Data2)
+  leg dev-08:source:234.1.2.1:50000 (Data2)
+  output_ts dev-07:output_ltts:SRT :26001
+  output_ts dev-07:output_ts:HTTP :0
+  output_ts dev-08:output_ltts:SRT :26001
+  output_ts dev-08:output_ts:HTTP :0
+  output_ts dev-09:output_ts:UDP 234.1.2.1:50000
+  output_ts dev-10:output_ts:UDP 234.1.2.1:50000
+  source dev-07:source:234.1.2.1:50000 (Data1)
+  source dev-08:source:234.1.2.1:50000 (Data1)
+  source dev-09:source:source :25001
+  source dev-10:source:source :25000
+service "prog-124" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.32.1.2:50000
+  source dev-11:source:source :25023
+service "prog-128" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.33.1.1:50000
+  source dev-11:source:source :25041
+service "prog-129" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.32.1.14:50000
+  source dev-11:source:source :25025
+service "prog-132" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.35.1.2:50000
+  source dev-11:source:source :25027
+service "prog-135" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.34.1.12:50000
+  source dev-11:source:source :25028
+service "prog-135" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.34.1.12:50000
+  source dev-12:source:source :25026
+service "prog-136" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.37.1.1:50000
+  source dev-11:source:source :25030
+service "prog-141" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.32.1.13:50000
+  source dev-11:source:source :25034
+service "prog-143" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.32.1.7:50000
+  source dev-11:source:source :25035
+service "prog-147" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.32.1.6:50000
+  source dev-11:source:source :25036
+service "prog-149" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.32.1.3:50000
+  source dev-11:source:source :25038
+service "prog-150" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:SRT :26007
+  output_ts dev-11:output_ts:UDP 233.31.1.6:50000
+  source dev-11:source:source :25039
+service "prog-150" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.31.1.6:50000
+  source dev-12:source:source :25006
+service "prog-153" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.34.1.2:50000
+  source dev-11:source:source :25044
+service "prog-153" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.34.1.2:50000
+  source dev-12:source:source :25022
+service "prog-154" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.34.1.7:50000
+  source dev-11:source:source :25040
+service "prog-154" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.34.1.7:50000
+  source dev-12:source:source :25030
+service "prog-156" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.38.1.1:50000
+  source dev-11:source:source :25042
+service "prog-16" devices=dev-07,dev-08,dev-09,dev-10 stages=2 twins=5 receivers=0 segments=6
+  leg dev-07:source:234.1.4.1:50000 (Data2)
+  leg dev-08:source:234.1.4.1:50000 (Data2)
+  output_ts dev-07:output_ltts:SRT :26003
+  output_ts dev-07:output_ts:HTTP :0
+  output_ts dev-08:output_ltts:SRT :26003
+  output_ts dev-08:output_ts:HTTP :0
+  output_ts dev-09:output_ts:UDP 234.1.4.1:50000
+  output_ts dev-10:output_ts:UDP 234.1.4.1:50000
+  source dev-07:source:234.1.4.1:50000 (Data1)
+  source dev-08:source:234.1.4.1:50000 (Data1)
+  source dev-09:source:SRT caller 10.200.0.39:30204
+  source dev-10:source:SRT caller 10.200.0.39:30204
+service "prog-162" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.34.1.3:50000
+  source dev-11:source:source :25046
+service "prog-162" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.34.1.3:50000
+  source dev-12:source:source :25029
+service "prog-168" devices=dev-11,dev-13 stages=2 twins=0 receivers=0 segments=2
+  leg dev-13:source:233.30.1.4:50000 (Data1)
+  leg dev-13:source:233.31.1.8:50000 (Data1)
+  leg dev-13:source:SRT caller 10.200.0.27:55012
+  output_ts dev-11:output_ts:SRT :26013
+  output_ts dev-11:output_ts:UDP 233.31.1.10:50000
+  output_ts dev-13:output_ts:SRT :26007
+  source dev-11:source:source :25050
+  source dev-13:source:SRT caller 10.200.0.27:55010
+service "prog-168" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.31.1.10:50000
+  source dev-12:source:source :25005
+service "prog-17" devices=dev-03 stages=1 twins=0 receivers=0 segments=1
+  leg dev-03:source:SRT caller 10.200.0.35:10004
+  output_ts dev-03:output_ts:UDP 224.223.222.3:2000
+  source dev-03:source:SRT caller 10.200.0.36:10004
+service "prog-170" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:SRT :26014
+  output_ts dev-11:output_ts:UDP 233.31.1.13:50000
+  source dev-11:source:source :25051
+service "prog-170" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.31.1.13:50000
+  source dev-12:source:source :25012
+service "prog-172" devices=dev-11 stages=1 twins=0 receivers=1 segments=1
+  output_ts dev-11:output_ts:SRT :26010
+  output_ts dev-11:output_ts:UDP 233.31.1.12:50000
+  receiver dev-13:source:SRT caller 10.200.0.27:55012
+  source dev-11:source:source :25052
+service "prog-172" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.31.1.12:50000
+  source dev-12:source:source :25011
+service "prog-175" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.34.1.4:50000
+  source dev-11:source:source :25053
+service "prog-175" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.34.1.4:50000
+  source dev-12:source:source :25025
+service "prog-177" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:SRT :26011
+  output_ts dev-11:output_ts:UDP 233.31.1.4:50000
+  source dev-11:source:source :25061
+service "prog-177" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.31.1.4:50000
+  source dev-12:source:source :25001
+service "prog-180" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 225.1.1.10:50010
+  source dev-11:source:source :25056
+service "prog-182" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 225.1.1.20:50020
+  source dev-11:source:source :25057
+service "prog-183" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 225.1.1.30:50030
+  source dev-11:source:source :25058
+service "prog-19" devices=dev-11 stages=1 twins=0 receivers=2 segments=1
+  output_ts dev-11:output_ts:SRT :26000
+  output_ts dev-11:output_ts:UDP 233.31.1.7:50000
+  receiver dev-05:source:SRT caller 10.200.0.27:55007
+  receiver dev-06:source:SRT caller 10.200.0.27:55007
+  source dev-11:source:source :25029
+service "prog-19" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.31.1.7:50000
+  source dev-12:source:source :25003
+service "prog-195" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.30.1.6:50000
+  source dev-11:source:source :25002
+service "prog-195" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.30.1.6:50000
+  source dev-12:source:source :25021
+service "prog-196" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.30.1.7:50000
+  source dev-11:source:source :25012
+service "prog-196" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.30.1.7:50000
+  source dev-12:source:source :25020
+service "prog-20" devices=dev-11 stages=1 twins=0 receivers=2 segments=1
+  output_ts dev-11:output_ts:SRT :26001
+  output_ts dev-11:output_ts:UDP 233.31.1.5:50000
+  receiver dev-05:source:SRT caller 10.200.0.27:55005
+  receiver dev-06:source:SRT caller 10.200.0.27:55005
+  source dev-11:source:source :25048
+service "prog-20" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.31.1.5:50000
+  source dev-12:source:source :25007
+service "prog-201" devices=dev-13 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-13:output_ts:SRT :26002
+  output_ts dev-13:output_ts:SRT :26003
+  output_ts dev-13:output_ts:UDP 10.200.0.41:49410
+  output_ts dev-13:output_ts:UDP 234.234.234.234:5034
+  packager dev-13:packager:prog-201
+  source dev-13:source:source :25008
+service "prog-21" devices=dev-11 stages=1 twins=0 receivers=2 segments=1
+  output_ts dev-11:output_ts:SRT :26003
+  output_ts dev-11:output_ts:UDP 233.31.1.3:50000
+  receiver dev-05:source:SRT caller 10.200.0.27:55003
+  receiver dev-06:source:SRT caller 10.200.0.27:55003
+  source dev-11:source:source :25055
+service "prog-21" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:SRT :26002
+  output_ts dev-12:output_ts:UDP 233.31.1.3:50000
+  source dev-12:source:source :25002
+service "prog-215" devices=dev-13 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-13:output_ts:SRT :26001
+  output_ts dev-13:output_ts:SRT :26005
+  output_ts dev-13:output_ts:UDP 10.200.0.42:49410
+  packager dev-13:packager:prog-237
+  source dev-13:source:source :25000
+service "prog-22" devices=dev-07,dev-08,dev-09,dev-10 stages=2 twins=5 receivers=0 segments=6
+  leg dev-07:source:234.1.1.1:50000 (Data2)
+  leg dev-08:source:234.1.1.1:50000 (Data2)
+  output_ts dev-07:output_ltts:SRT :26000
+  output_ts dev-07:output_ts:HTTP :0
+  output_ts dev-08:output_ltts:SRT :26000
+  output_ts dev-08:output_ts:HTTP :0
+  output_ts dev-09:output_ts:UDP 234.1.1.1:50000
+  output_ts dev-10:output_ts:UDP 234.1.1.1:50000
+  source dev-07:source:234.1.1.1:50000 (Data1)
+  source dev-08:source:234.1.1.1:50000 (Data1)
+  source dev-09:source:source :25000
+  source dev-10:source:source :25001
+service "prog-220" devices=dev-13 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-13:output_ts:UDP 10.200.0.43:49410
+  output_ts dev-13:output_ts:UDP 10.200.0.44:49410
+  packager dev-13:packager:prog-220
+  source dev-13:source:source :25009
+service "prog-23" devices=dev-07,dev-08,dev-09,dev-10 stages=2 twins=5 receivers=0 segments=6
+  leg dev-08:source:234.1.3.1:50000 (Data2)
+  output_ts dev-07:output_ltts:SRT :26002
+  output_ts dev-07:output_ts:HTTP :0
+  output_ts dev-08:output_ltts:SRT :26002
+  output_ts dev-08:output_ts:HTTP :0
+  output_ts dev-09:output_ts:UDP 234.1.3.1:50000
+  output_ts dev-10:output_ts:UDP 234.1.3.1:50000
+  source dev-07:source:234.1.3.1:50000 (Data1)
+  source dev-07:source:234.1.3.1:50000 (Data2)
+  source dev-08:source:234.1.3.1:50000 (Data1)
+  source dev-09:source:SRT caller 10.200.0.38:5004
+  source dev-10:source:SRT caller 10.200.0.38:5005
+service "prog-23" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.36.1.2:50000
+  source dev-11:source:source :25011
+service "prog-23" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.36.1.2:50000
+  source dev-12:source:source :25013
+service "prog-38" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.32.1.5:50000
+  source dev-11:source:source :25032
+service "prog-39" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 232.232.1.1:50000
+  source dev-11:source:233.31.1.1:50000 (Data1)
+service "prog-39" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:SRT :26000
+  output_ts dev-12:output_ts:UDP 233.31.1.1:50000
+  source dev-12:source:source :25008
+service "prog-40" devices=dev-11,dev-13 stages=2 twins=0 receivers=0 segments=2
+  output_ts dev-11:output_ts:SRT :26005
+  output_ts dev-11:output_ts:UDP 233.31.1.1:50000
+  output_ts dev-11:output_ts:ZIXI :26008
+  output_ts dev-13:output_ts:HTTP :0
+  output_ts dev-13:output_ts:output_ts 10.200.0.45:49410
+  output_ts dev-13:output_ts:output_ts 10.200.0.46:49410
+  output_ts dev-13:output_ts:output_ts 10.200.0.47:49410
+  output_ts dev-13:output_ts:output_ts 232.1.1.1:50001
+  output_ts dev-13:output_ts:output_ts 232.1.1.1:50002
+  output_ts dev-13:output_ts:output_ts 232.1.1.1:50003
+  packager dev-13:packager:prog-40
+  source dev-11:source:source :25019
+  source dev-13:source:233.31.1.1:50000 (Data1)
+service "prog-41" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.33.1.2:50000
+  source dev-11:source:source :25016
+service "prog-46" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.34.1.13:50000
+  source dev-11:source:source :25000
+service "prog-46" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.34.1.13:50000
+  source dev-12:source:source :25032
+service "prog-68" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:SRT :26012
+  output_ts dev-11:output_ts:UDP 233.31.1.2:50000
+  source dev-11:source:source :25001
+service "prog-68" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:SRT :26001
+  output_ts dev-12:output_ts:UDP 233.31.1.2:50000
+  source dev-12:source:source :25010
+service "prog-70" devices=dev-11,dev-13 stages=2 twins=0 receivers=0 segments=2
+  output_ts dev-11:output_ts:SRT :26006
+  output_ts dev-11:output_ts:UDP 233.31.1.8:50000
+  output_ts dev-13:output_ts:SRT :26006
+  source dev-11:source:source :25006
+  source dev-13:source:233.31.1.8:50000 (Data1)
+service "prog-70" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.31.1.8:50000
+  source dev-12:source:source :25000
+service "prog-72" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.32.1.4:50000
+  source dev-11:source:source :25005
+service "prog-74" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.35.1.1:50000
+  source dev-11:source:source :25008
+service "prog-81" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.32.1.8:50000
+  source dev-11:source:source :25013
+service "prog-83" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:SRT :26009
+  output_ts dev-11:output_ts:UDP 233.31.1.9:50000
+  source dev-11:source:source :25014
+service "prog-83" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.31.1.9:50000
+  source dev-12:source:source :25004
+service "prog-88" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.34.1.10:50000
+  source dev-11:source:source :25033
+service "prog-88" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.34.1.10:50000
+  source dev-12:source:source :25031
+service "prog-89" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.34.1.1:50000
+  source dev-11:source:source :25017
+service "prog-89" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.34.1.1:50000
+  source dev-12:source:source :25033
+service "prog-90" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.34.1.8:50000
+  source dev-11:source:source :25037
+service "prog-90" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.34.1.8:50000
+  source dev-12:source:source :25034
+service "prog-93" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.34.1.5:50000
+  source dev-11:source:source :25024
+service "prog-93" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.34.1.5:50000
+  source dev-12:source:source :25023
+service "prog-94" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.34.1.11:50000
+  source dev-11:source:source :25062
+service "prog-94" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.34.1.11:50000
+  source dev-12:source:source :25028
+service "prog-96" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.34.1.6:50000
+  source dev-11:source:source :25043
+service "prog-96" devices=dev-12 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-12:output_ts:UDP 233.34.1.6:50000
+  source dev-12:source:source :25027
+service "prog-99" devices=dev-11 stages=1 twins=0 receivers=0 segments=1
+  output_ts dev-11:output_ts:UDP 233.32.1.1:50000
+  source dev-11:source:source :25026
+# inputs (resolved=26 resolved_weak=0 receive_only=11 ambiguous=0 unresolved_upstream=2 loopback=3 origin=131)
+loopback             dev-11:source:233.31.1.1:50000 (Data1)
+loopback             dev-11:source:233.32.1.5:50000 (Data1)
+loopback             dev-11:source:233.33.1.2:50000 (Data1)
+origin               dev-02:source:source :25002
+origin               dev-02:source:source :25003
+origin               dev-02:source:source :25004
+origin               dev-02:source:source :25007
+origin               dev-03:source:ASI ASI_P1
+origin               dev-03:source:ASI ASI_P2
+origin               dev-03:source:SRT caller 10.200.0.35:10004
+origin               dev-03:source:SRT caller 10.200.0.36:10004
+origin               dev-03:source:source :25000
+origin               dev-04:source:source :25000
+origin               dev-04:source:source :25002
+origin               dev-09:source:225.1.2.1:49152 (Data1)
+origin               dev-09:source:SRT caller 10.200.0.38:5004
+origin               dev-09:source:SRT caller 10.200.0.39:30204
+origin               dev-09:source:source :25000
+origin               dev-09:source:source :25001
+origin               dev-10:source:225.1.2.1:49152 (Data1)
+origin               dev-10:source:SRT caller 10.200.0.38:5005
+origin               dev-10:source:SRT caller 10.200.0.39:30204
+origin               dev-10:source:source :25000
+origin               dev-10:source:source :25001
+origin               dev-11:source:source :25000
+origin               dev-11:source:source :25001
+origin               dev-11:source:source :25002
+origin               dev-11:source:source :25003
+origin               dev-11:source:source :25004
+origin               dev-11:source:source :25005
+origin               dev-11:source:source :25006
+origin               dev-11:source:source :25007
+origin               dev-11:source:source :25008
+origin               dev-11:source:source :25009
+origin               dev-11:source:source :25010
+origin               dev-11:source:source :25011
+origin               dev-11:source:source :25012
+origin               dev-11:source:source :25013
+origin               dev-11:source:source :25014
+origin               dev-11:source:source :25015
+origin               dev-11:source:source :25016
+origin               dev-11:source:source :25017
+origin               dev-11:source:source :25018
+origin               dev-11:source:source :25019
+origin               dev-11:source:source :25020
+origin               dev-11:source:source :25021
+origin               dev-11:source:source :25022
+origin               dev-11:source:source :25023
+origin               dev-11:source:source :25024
+origin               dev-11:source:source :25025
+origin               dev-11:source:source :25026
+origin               dev-11:source:source :25027
+origin               dev-11:source:source :25028
+origin               dev-11:source:source :25029
+origin               dev-11:source:source :25030
+origin               dev-11:source:source :25031
+origin               dev-11:source:source :25032
+origin               dev-11:source:source :25033
+origin               dev-11:source:source :25034
+origin               dev-11:source:source :25035
+origin               dev-11:source:source :25036
+origin               dev-11:source:source :25037
+origin               dev-11:source:source :25038
+origin               dev-11:source:source :25039
+origin               dev-11:source:source :25040
+origin               dev-11:source:source :25041
+origin               dev-11:source:source :25042
+origin               dev-11:source:source :25043
+origin               dev-11:source:source :25044
+origin               dev-11:source:source :25045
+origin               dev-11:source:source :25046
+origin               dev-11:source:source :25047
+origin               dev-11:source:source :25048
+origin               dev-11:source:source :25049
+origin               dev-11:source:source :25050
+origin               dev-11:source:source :25051
+origin               dev-11:source:source :25052
+origin               dev-11:source:source :25053
+origin               dev-11:source:source :25054
+origin               dev-11:source:source :25055
+origin               dev-11:source:source :25056
+origin               dev-11:source:source :25057
+origin               dev-11:source:source :25058
+origin               dev-11:source:source :25059
+origin               dev-11:source:source :25060
+origin               dev-11:source:source :25061
+origin               dev-11:source:source :25062
+origin               dev-11:source:source :25063
+origin               dev-12:source:source :25000
+origin               dev-12:source:source :25001
+origin               dev-12:source:source :25002
+origin               dev-12:source:source :25003
+origin               dev-12:source:source :25004
+origin               dev-12:source:source :25005
+origin               dev-12:source:source :25006
+origin               dev-12:source:source :25007
+origin               dev-12:source:source :25008
+origin               dev-12:source:source :25009
+origin               dev-12:source:source :25010
+origin               dev-12:source:source :25011
+origin               dev-12:source:source :25012
+origin               dev-12:source:source :25013
+origin               dev-12:source:source :25014
+origin               dev-12:source:source :25015
+origin               dev-12:source:source :25016
+origin               dev-12:source:source :25017
+origin               dev-12:source:source :25018
+origin               dev-12:source:source :25019
+origin               dev-12:source:source :25020
+origin               dev-12:source:source :25021
+origin               dev-12:source:source :25022
+origin               dev-12:source:source :25023
+origin               dev-12:source:source :25024
+origin               dev-12:source:source :25025
+origin               dev-12:source:source :25026
+origin               dev-12:source:source :25027
+origin               dev-12:source:source :25028
+origin               dev-12:source:source :25029
+origin               dev-12:source:source :25030
+origin               dev-12:source:source :25031
+origin               dev-12:source:source :25032
+origin               dev-12:source:source :25033
+origin               dev-12:source:source :25034
+origin               dev-13:source:source :25000
+origin               dev-13:source:source :25001
+origin               dev-13:source:source :25002
+origin               dev-13:source:source :25003
+origin               dev-13:source:source :25004
+origin               dev-13:source:source :25005
+origin               dev-13:source:source :25006
+origin               dev-13:source:source :25007
+origin               dev-13:source:source :25008
+origin               dev-13:source:source :25009
+origin               dev-13:source:source :25010
+receive_only         dev-01:source:233.30.1.1:50000 (Data1)
+receive_only         dev-01:source:233.30.1.3:50000 (Data1)
+receive_only         dev-01:source:233.30.1.4:50000 (Data1)
+receive_only         dev-02:source:233.36.1.1:50000 (Data1)
+receive_only         dev-05:source:SRT caller 10.200.0.27:55003
+receive_only         dev-05:source:SRT caller 10.200.0.27:55005
+receive_only         dev-05:source:SRT caller 10.200.0.27:55007
+receive_only         dev-06:source:SRT caller 10.200.0.27:55003
+receive_only         dev-06:source:SRT caller 10.200.0.27:55005
+receive_only         dev-06:source:SRT caller 10.200.0.27:55007
+receive_only         dev-13:source:233.30.1.1:50000 (Data1)
+resolved             dev-01:source:233.30.1.2:50000 (Data1)
+resolved             dev-02:source:233.31.1.11:50000 (Data1)
+resolved             dev-02:source:SRT caller 10.200.0.8:34001
+resolved             dev-02:source:SRT caller 10.200.0.8:34002
+resolved             dev-07:source:234.1.1.1:50000 (Data1)
+resolved             dev-07:source:234.1.1.1:50000 (Data2)
+resolved             dev-07:source:234.1.2.1:50000 (Data1)
+resolved             dev-07:source:234.1.2.1:50000 (Data2)
+resolved             dev-07:source:234.1.3.1:50000 (Data1)
+resolved             dev-07:source:234.1.3.1:50000 (Data2)
+resolved             dev-07:source:234.1.4.1:50000 (Data1)
+resolved             dev-07:source:234.1.4.1:50000 (Data2)
+resolved             dev-08:source:234.1.1.1:50000 (Data1)
+resolved             dev-08:source:234.1.1.1:50000 (Data2)
+resolved             dev-08:source:234.1.2.1:50000 (Data1)
+resolved             dev-08:source:234.1.2.1:50000 (Data2)
+resolved             dev-08:source:234.1.3.1:50000 (Data1)
+resolved             dev-08:source:234.1.3.1:50000 (Data2)
+resolved             dev-08:source:234.1.4.1:50000 (Data1)
+resolved             dev-08:source:234.1.4.1:50000 (Data2)
+resolved             dev-13:source:233.30.1.3:50000 (Data1)
+resolved             dev-13:source:233.30.1.5:50000 (Data1)
+resolved             dev-13:source:233.31.1.11:50000 (Data1)
+resolved             dev-13:source:233.31.1.1:50000 (Data1)
+resolved             dev-13:source:233.31.1.8:50000 (Data1)
+resolved             dev-13:source:SRT caller 10.200.0.27:55010
+unresolved_upstream  dev-13:source:233.30.1.4:50000 (Data1)
+unresolved_upstream  dev-13:source:SRT caller 10.200.0.27:55012
+# warnings
+dev-13: packager unions 2 programmes: prog-229, prog-230 (packager prog-220)
+dev-13: packager unions 3 programmes: prog-232, prog-233, prog-234 (packager prog-40)

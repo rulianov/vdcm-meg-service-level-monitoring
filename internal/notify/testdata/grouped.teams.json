@@ -1,0 +1,128 @@
+{
+  "attachments": [
+    {
+      "content": {
+        "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+        "actions": [
+          {
+            "style": "positive",
+            "title": "Open all alarms",
+            "type": "Action.OpenUrl",
+            "url": "https://monitor.example.com/alarms"
+          }
+        ],
+        "body": [
+          {
+            "bleed": true,
+            "items": [
+              {
+                "size": "Medium",
+                "text": "🔴 Critical · 14 × Output bitrate zero",
+                "type": "TextBlock",
+                "weight": "Bolder",
+                "wrap": true
+              },
+              {
+                "isSubtle": true,
+                "size": "Small",
+                "spacing": "None",
+                "text": "Rule: Critical to NOC · sent 12:00 UTC",
+                "type": "TextBlock",
+                "wrap": true
+              }
+            ],
+            "style": "attention",
+            "type": "Container"
+          },
+          {
+            "isSubtle": true,
+            "text": "🔴 14 Critical",
+            "type": "TextBlock",
+            "wrap": true
+          },
+          {
+            "items": [
+              {
+                "spacing": "Small",
+                "text": "🔴 vdcm-lab-1 › Output TS 3 · Service 00, Shared, Third and 1 more",
+                "type": "TextBlock",
+                "wrap": true
+              },
+              {
+                "spacing": "Small",
+                "text": "🔴 vdcm-lab-1 › Output TS 3 · Service 01, Shared, Third and 1 more",
+                "type": "TextBlock",
+                "wrap": true
+              },
+              {
+                "spacing": "Small",
+                "text": "🔴 vdcm-lab-1 › Output TS 3 · Service 02, Shared, Third and 1 more",
+                "type": "TextBlock",
+                "wrap": true
+              },
+              {
+                "spacing": "Small",
+                "text": "🔴 vdcm-lab-1 › Output TS 3 · Service 03, Shared, Third and 1 more",
+                "type": "TextBlock",
+                "wrap": true
+              },
+              {
+                "spacing": "Small",
+                "text": "🔴 vdcm-lab-1 › Output TS 3 · Service 04, Shared, Third and 1 more",
+                "type": "TextBlock",
+                "wrap": true
+              },
+              {
+                "spacing": "Small",
+                "text": "🔴 vdcm-lab-1 › Output TS 3 · Service 05, Shared, Third and 1 more",
+                "type": "TextBlock",
+                "wrap": true
+              },
+              {
+                "spacing": "Small",
+                "text": "🔴 vdcm-lab-1 › Output TS 3 · Service 06, Shared, Third and 1 more",
+                "type": "TextBlock",
+                "wrap": true
+              },
+              {
+                "spacing": "Small",
+                "text": "🔴 vdcm-lab-1 › Output TS 3 · Service 07, Shared, Third and 1 more",
+                "type": "TextBlock",
+                "wrap": true
+              },
+              {
+                "spacing": "Small",
+                "text": "🔴 vdcm-lab-1 › Output TS 3 · Service 08, Shared, Third and 1 more",
+                "type": "TextBlock",
+                "wrap": true
+              },
+              {
+                "spacing": "Small",
+                "text": "🔴 vdcm-lab-1 › Output TS 3 · Service 09, Shared, Third and 1 more",
+                "type": "TextBlock",
+                "wrap": true
+              }
+            ],
+            "separator": true,
+            "type": "Container"
+          },
+          {
+            "isSubtle": true,
+            "text": "➕ 4 more not listed",
+            "type": "TextBlock",
+            "wrap": true
+          }
+        ],
+        "fallbackText": "CRITICAL · 14 alarms opened",
+        "msteams": {
+          "width": "Full"
+        },
+        "type": "AdaptiveCard",
+        "version": "1.4"
+      },
+      "contentType": "application/vnd.microsoft.card.adaptive",
+      "contentUrl": null
+    }
+  ],
+  "type": "message"
+}

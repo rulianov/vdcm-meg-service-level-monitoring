@@ -1,0 +1,23 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+# A nightly pg_dump of the monitor database into its own volume, keeping the newest 7 dumps. The volume is where an NFS
+# share is a good fit: a backup should not live on the same disk as the database. Set storageClassName in pvc.yaml to
+# put it elsewhere than the default StorageClass. It does NOT back up the master key (README.md, "Backup and restore").
+resources:
+  - pvc.yaml
+  - cronjob.yaml
+
+# PostgreSQL accepts connections from the monitor only (base/networkpolicy.yaml); let the backup pod in too.
+patches:
+  - target: {kind: NetworkPolicy, name: postgres-from-monitor}
+    patch: |-
+      - op: add
+        path: /spec/ingress/-
+        value:
+          from:
+            - podSelector:
+                matchLabels:
+                  app.kubernetes.io/component: backup
+          ports:
+            - port: 5432

@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Test double for docker and docker compose. Keeps its state in $FAKE_STATE (images, whether postgres runs, a call log).
+# Knobs: FAKE_DB_BYTES, FAKE_PGDUMP_FAIL, FAKE_LIST_FAIL, FAKE_RESTORE_FAIL, FAKE_BUILD_FAIL.
+S="${FAKE_STATE:?FAKE_STATE not set}"
+echo "docker $*" >> "$S/calls.log"
+env_tag() { grep '^VDCM_MON_TAG=' .env 2>/dev/null | tail -1 | cut -d= -f2; }
+case "${1:-}" in
+  build)
+    tag=""; while [ $# -gt 0 ]; do [ "$1" = -t ] && tag="$2"; shift; done
+    [ -z "${FAKE_BUILD_FAIL:-}" ] || { echo "build failed" >&2; exit 1; }
+    [ -f Dockerfile.prebuilt ] && [ -f vdcm-monitor ] || { echo "no build context" >&2; exit 1; }
+    echo "${tag#vdcm-monitor:}" >> "$S/images"; echo sha256:fake ;;
+  images)
+    if printf '%s' "$*" | grep -q CreatedSince; then sed 's/^/  /; s/$/  3 days ago/' "$S/images" 2>/dev/null; else cat "$S/images" 2>/dev/null; fi; exit 0 ;;
+  image)
+    [ "${2:-}" = inspect ] || exit 1
+    grep -qx "${3#vdcm-monitor:}" "$S/images" 2>/dev/null ;;
+  rmi)
+    t="${2#vdcm-monitor:}"; grep -vx "$t" "$S/images" > "$S/images.new" || true; mv "$S/images.new" "$S/images"; echo "rmi $t" >> "$S/removed" ;;
+  volume) [ -f "$S/volume" ] ;;
+  info) mkdir -p "$S/dockerroot"; echo "$S/dockerroot" ;;
+  compose)
+    shift
+    case "${1:-}" in
+      ps)
+        if printf '%s' "$*" | grep -q -- '-q postgres'; then [ ! -f "$S/pg_running" ] || echo abc123; else echo "NAME STATUS"; fi ;;
+      up)
+        # Compose with `pull_policy: never` and no build section: a tag without an image is an error, never a build.
+        t="$(env_tag)"
+        if ! grep -qx "$t" "$S/images" 2>/dev/null; then echo "Error: No such image: vdcm-monitor:$t" >&2; exit 1; fi
+        touch "$S/pg_running" "$S/volume"; echo "monitor_tag=$t" >> "$S/up.log" ;;
+      stop) echo "stopped $*" >> "$S/events" ;;
+      restart|logs) : ;;
+      exec)
+        shift; envs=()
+        while [ $# -gt 0 ]; do
+          case "$1" in -T) shift ;; -e) envs+=("$2"); shift 2 ;; *) break ;; esac
+        done
+        shift   # the service name
+        for e in "${envs[@]+"${envs[@]}"}"; do export "$e"; done
+        [ "${1:-}" = sh ] && [ "${2:-}" = -c ] || { echo "fake docker: unexpected exec $*" >&2; exit 99; }
+        script="$3"
+        # The real exec -T forwards stdin to the command and reads it to the end; scripts that do not use it drain it,
+        # which is what swallows the rest of a script fed to `bash -s` when stdin is not redirected.
+        case "$script" in *"pg_restore --list"*|*"pg_restore -U"*) ;; *) cat >/dev/null ;; esac
+        case "$script" in
+          *pg_database_size*) echo "${FAKE_DB_BYTES:-1048576}" ;;
+          *pg_dump*)
+            echo "pg_dump" >> "$S/events"
+            if [ -n "${FAKE_PGDUMP_FAIL:-}" ]; then echo "PGDMP-partial"; echo "pg_dump: error: connection lost" >&2; exit 1; fi
+            printf 'PGDMP\nfake-dump-%s-%s\n' "$$" "$RANDOM$RANDOM" ;;
+          *"pg_restore --list"*)
+            [ -z "${FAKE_LIST_FAIL:-}" ] || { cat >/dev/null; echo "pg_restore: error: unsupported version" >&2; exit 1; }
+            first="$(head -c 5)"
+            [ "$first" = PGDMP ] || { echo "pg_restore: error: did not find magic string" >&2; exit 1; }
+            printf '; Archive created\n215; 1259 16394 TABLE public alarm monitor\n216; 1259 16400 TABLE public goose_db_version monitor\n' ;;
+          *"pg_restore -U"*)
+            cat > "$S/restore.in"
+            echo "pg_restore ${SCRATCH:-monitor}" >> "$S/events"
+            [ -z "${FAKE_RESTORE_FAIL:-}" ] || { echo "pg_restore: error: could not execute query" >&2; exit 1; }
+            [ -z "${SCRATCH:-}" ] || echo restored > "$S/scratch.$SCRATCH"
+            [ -n "${SCRATCH:-}" ] || cp "$S/restore.in" "$S/restored.bin" ;;
+          *dropdb*)
+            if [ -n "${SCRATCH:-}" ]; then echo "dropdb $SCRATCH" >> "$S/events"; rm -f "$S/scratch.$SCRATCH"; else echo "dropdb monitor" >> "$S/events"; fi ;;
+          *createdb*) echo "createdb ${SCRATCH:-monitor}" >> "$S/events"; [ -z "${SCRATCH:-}" ] || : > "$S/scratch.$SCRATCH" ;;
+          *information_schema*) echo 12 ;;
+          *goose_db_version*) echo 30 ;;
+          *) echo "fake docker: unknown exec script: $script" >&2; exit 99 ;;
+        esac ;;
+      *) echo "fake docker: unknown compose command $*" >&2; exit 99 ;;
+    esac ;;
+  *) echo "fake docker: unknown command $*" >&2; exit 99 ;;
+esac

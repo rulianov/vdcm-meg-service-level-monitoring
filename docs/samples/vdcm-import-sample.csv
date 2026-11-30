@@ -1,0 +1,7 @@
+Name,Management host,REST port,Enabled,Product,Tags,TLS mode,TLS fingerprint,Metrics service port,Metrics host port,HA group,HA role,Username,Password (write only),Privileged username,Privileged password (write only)
+Dallas mux A,192.0.2.10,,TRUE,vdcm,Dallas; mux,pinned,,,,Dallas mux pair,main,monitor-ro,,,
+Dallas mux B,192.0.2.11,,TRUE,vdcm,Dallas; mux,pinned,,,,Dallas mux pair,backup,monitor-ro,,,
+Dallas packager 01,192.0.2.20,,TRUE,vdcm,Dallas; packager,pinned,5E:0C:41:9B:7A:22:D3:18:6F:E4:90:3B:C1:57:A8:0D:62:F9:14:BE:83:2C:D5:47:9A:E6:01:7F:B8:3D:C4:59,,,,,monitor-ro,,,
+Austin MEG 01,198.51.100.5,,TRUE,meg,Austin; meg,pinned,,,,,,monitor-ro,,,
+Austin transcoder 01,198.51.100.21,9443,TRUE,vdcm,Austin; transcoder,pinned,,9124,,,,monitor-ro,,monitor-admin,
+Lab spare,198.51.100.30,,FALSE,vdcm,Lab,,,,,,,monitor-ro,,,

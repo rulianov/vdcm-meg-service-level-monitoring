@@ -1,0 +1,14 @@
+# Device software packages for the Upgrade page (2-3 GB each, docs/DESIGN_VDCM_UPGRADE.md section 6). One replica writes it,
+# so ReadWriteOnce is enough; the NFS StorageClass works (overlays/nfs: add the storageClassName patch shown there).
+# 10 GiB holds two packages and the 2 GiB that must stay free (VDCM_MON_UPGRADE_MIN_FREE_BYTES). Not the database volume.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: vdcm-monitor-upgrades
+  labels:
+    app.kubernetes.io/name: vdcm-monitor
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 10Gi

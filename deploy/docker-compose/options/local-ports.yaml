@@ -1,0 +1,9 @@
+# Optional: PostgreSQL and VictoriaMetrics on the host's loopback, for a database client or a tunnel. They are never
+# published beyond 127.0.0.1: VictoriaMetrics has no login. Switch it on in .env:  COMPOSE_FILE=compose.yaml:options/local-ports.yaml
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-15432}:5432"
+  victoriametrics:
+    ports:
+      - "127.0.0.1:${VM_PORT:-18428}:8428"

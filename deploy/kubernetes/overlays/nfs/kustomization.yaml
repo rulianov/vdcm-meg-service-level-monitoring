@@ -1,0 +1,51 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# PostgreSQL on NFS, through the NFS CSI driver (https://github.com/kubernetes-csi/csi-driver-nfs). Read README.md, "NFS",
+# before using it: the export options matter for a database. Copy this directory and edit server, share and image first.
+# Everything lands in this namespace, including the optional components (the base's own `namespace:` does not reach them).
+namespace: vdcm-monitor
+
+resources:
+  - ../../base
+  - storageclass-nfs.yaml
+
+images:
+  - name: vdcm-monitor
+    newName: registry.example.com/vdcm-monitor
+    newTag: "1.0.0"
+
+configMapGenerator:
+  - name: vdcm-monitor-config
+    behavior: merge
+    literals:
+      - VDCM_MON_PUBLIC_BASE_URL=https://monitor.example.com
+
+components:
+  # - ../../components/tls-auto
+  # - ../../components/upgrades     # a volume for device software packages (the Upgrade page): docs/DESIGN_VDCM_UPGRADE.md
+  # - ../../components/backup
+  # - ../../components/apparmor-unconfined   # only if PostgreSQL cannot signal its own processes: README.md, 11.1
+
+patches:
+  # PostgreSQL's volume comes from the NFS StorageClass.
+  - target: {kind: StatefulSet, name: postgres}
+    patch: |-
+      - op: add
+        path: /spec/volumeClaimTemplates/0/spec/storageClassName
+        value: vdcm-nfs
+  # The metrics volume stays on the default StorageClass: VictoriaMetrics asks for local or block storage (README.md,
+  # "NFS"). To put it on NFS as well, uncomment this and read the warning there.
+  # - target: {kind: StatefulSet, name: victoriametrics}
+  #   patch: |-
+  #     - op: add
+  #       path: /spec/volumeClaimTemplates/0/spec/storageClassName
+  #       value: vdcm-nfs
+  # The claims of the optional components use the cluster's default StorageClass unless told otherwise. To put the upgrade
+  # packages (components/upgrades) or the dumps (components/backup) on this share, uncomment the one you use. Name the claim
+  # vdcm-monitor-upgrades or vdcm-monitor-backup; the class is this overlay's, vdcm-nfs.
+  # - target: {kind: PersistentVolumeClaim, name: vdcm-monitor-upgrades}
+  #   patch: |-
+  #     - op: add
+  #       path: /spec/storageClassName
+  #       value: vdcm-nfs

@@ -1,0 +1,31 @@
+{
+  "alarms": [
+    {
+      "ageSeconds": 420,
+      "category": "loss",
+      "detail": "",
+      "entity": "Output TS 3",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "link": "https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000001",
+      "name": "SRT input link lost",
+      "services": [
+        "News HD"
+      ],
+      "severity": "major",
+      "since": "2026-11-06T11:53:00Z",
+      "vdcm": "vdcm-lab-1",
+      "where": "vdcm-lab-1 › Output TS 3"
+    }
+  ],
+  "deliveryId": "d-opened",
+  "event": "open",
+  "headline": "Major · SRT input link lost",
+  "link": "https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000001",
+  "rule": "Critical to NOC",
+  "sentAt": "2026-11-06T12:00:00Z",
+  "severity": "major",
+  "subject": "MAJOR · SRT input link lost",
+  "title": "[MAJOR] Alarm opened: SRT input link lost",
+  "total": 1,
+  "version": 1
+}

@@ -1,0 +1,347 @@
+{
+  "stages": [
+    {
+      "index": 1,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "v-x",
+            "name": "xCoder 01",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "x-src",
+                "vdcmId": "v-x",
+                "vdcmName": "xCoder 01",
+                "kind": "source",
+                "label": "IN 233.31.1.10:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:x-in",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "x-ts",
+                "vdcmId": "v-x",
+                "vdcmName": "xCoder 01",
+                "kind": "output_ts",
+                "label": "OUT 232.2.1.0:49410",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough"
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output",
+              "inputs": [
+                "x-src"
+              ],
+              "blocks": [
+                "blk:passthrough:x-in"
+              ],
+              "outputs": [
+                "x-ts"
+              ],
+              "packagers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "redundancy": "pair",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "v-1",
+            "name": "MUX 01",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "m1-src",
+                "vdcmId": "v-1",
+                "vdcmName": "MUX 01",
+                "kind": "source",
+                "label": "IN 232.2.1.0:49410",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:m1-in",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "m1-ts",
+                "vdcmId": "v-1",
+                "vdcmName": "MUX 01",
+                "kind": "output_ts",
+                "label": "OUT 232.1.1.99:49410",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough"
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output",
+              "inputs": [
+                "m1-src"
+              ],
+              "blocks": [
+                "blk:passthrough:m1-in"
+              ],
+              "outputs": [
+                "m1-ts"
+              ],
+              "packagers": []
+            }
+          ]
+        },
+        {
+          "vdcm": {
+            "id": "v-2",
+            "name": "MUX 02",
+            "reachable": true
+          },
+          "leg": "backup",
+          "active": false,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "m2-src",
+                "vdcmId": "v-2",
+                "vdcmName": "MUX 02",
+                "kind": "source",
+                "label": "IN 232.2.1.0:49410",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": false,
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:m2-in",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "m2-ts",
+                "vdcmId": "v-2",
+                "vdcmName": "MUX 02",
+                "kind": "output_ts",
+                "label": "OUT 232.1.1.99:49410",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": false,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough"
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output",
+              "inputs": [
+                "m2-src"
+              ],
+              "blocks": [
+                "blk:passthrough:m2-in"
+              ],
+              "outputs": [
+                "m2-ts"
+              ],
+              "packagers": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "d:blk:passthrough:m1-in\u003em1-ts",
+      "fromEntity": "blk:passthrough:m1-in",
+      "toEntity": "m1-ts",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:passthrough:m2-in\u003em2-ts",
+      "fromEntity": "blk:passthrough:m2-in",
+      "toEntity": "m2-ts",
+      "protocol": "UDP",
+      "label": "",
+      "active": false,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:passthrough:x-in\u003ex-ts",
+      "fromEntity": "blk:passthrough:x-in",
+      "toEntity": "x-ts",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:m1-src\u003eblk:passthrough:m1-in",
+      "fromEntity": "m1-src",
+      "toEntity": "blk:passthrough:m1-in",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:m2-src\u003eblk:passthrough:m2-in",
+      "fromEntity": "m2-src",
+      "toEntity": "blk:passthrough:m2-in",
+      "protocol": "UDP",
+      "label": "",
+      "active": false,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:x-src\u003eblk:passthrough:x-in",
+      "fromEntity": "x-src",
+      "toEntity": "blk:passthrough:x-in",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "x:x-ts\u003em1-src",
+      "fromEntity": "x-ts",
+      "toEntity": "m1-src",
+      "protocol": "UDP",
+      "label": "232.2.1.0:49410",
+      "active": true,
+      "health": "OK",
+      "linkId": "l-1",
+      "ambiguous": false
+    },
+    {
+      "id": "x:x-ts\u003em2-src",
+      "fromEntity": "x-ts",
+      "toEntity": "m2-src",
+      "protocol": "UDP",
+      "label": "232.2.1.0:49410",
+      "active": false,
+      "health": "OK",
+      "linkId": "l-2",
+      "ambiguous": false
+    }
+  ],
+  "unresolved": []
+}

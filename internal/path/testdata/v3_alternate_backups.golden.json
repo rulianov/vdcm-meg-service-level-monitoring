@@ -1,0 +1,313 @@
+{
+  "stages": [
+    {
+      "index": 1,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "v-x",
+            "name": "xCoder 01",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "m-src",
+                "vdcmId": "v-x",
+                "vdcmName": "xCoder 01",
+                "kind": "source",
+                "label": "IN 233.31.1.11:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "groups": [
+                "x-proc:svc_alternate"
+              ]
+            },
+            {
+              "entity": {
+                "entityId": "a1-src",
+                "vdcmId": "v-x",
+                "vdcmName": "xCoder 01",
+                "kind": "source",
+                "label": "IN 233.31.3.11:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "alternate",
+              "active": false,
+              "rootCause": false,
+              "alarmCount": 0,
+              "groups": [
+                "x-proc:svc_alternate"
+              ]
+            },
+            {
+              "entity": {
+                "entityId": "a1b-src",
+                "vdcmId": "v-x",
+                "vdcmName": "xCoder 01",
+                "kind": "source",
+                "label": "IN 233.31.4.11:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "backup",
+              "active": false,
+              "rootCause": false,
+              "alarmCount": 0,
+              "groups": [
+                "x-proc:svc_alternate"
+              ]
+            },
+            {
+              "entity": {
+                "entityId": "b1-src",
+                "vdcmId": "v-x",
+                "vdcmName": "xCoder 01",
+                "kind": "source",
+                "label": "IN 233.31.2.11:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "backup",
+              "active": false,
+              "rootCause": false,
+              "alarmCount": 0,
+              "groups": [
+                "x-proc:svc_alternate"
+              ]
+            }
+          ],
+          "blocks": [
+            {
+              "id": "x-proc",
+              "type": "transcode",
+              "label": "Transcode",
+              "health": "OK",
+              "detail": {
+                "family": "transcode",
+                "ladder": [
+                  "1920x1080p25 @ 6000 kbps"
+                ],
+                "name": "News",
+                "processingType": "Transcode",
+                "profiles": 1
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:proc:x-proc"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "x-ts",
+                "vdcmId": "v-x",
+                "vdcmName": "xCoder 01",
+                "kind": "output_ts",
+                "label": "OUT SRT listener :26007",
+                "protocol": "SRT"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "processed",
+                "lane": "lane:proc:x-proc",
+                "profile": {
+                  "id": "x-prof",
+                  "name": "VideoProfile#1",
+                  "label": "1080p25 @ 6 Mb/s",
+                  "width": 1920,
+                  "height": 1080,
+                  "frameRate": "25",
+                  "kbps": 6000,
+                  "codec": "H264"
+                }
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:proc:x-proc",
+              "kind": "processed",
+              "label": "Transcode · News",
+              "summary": "1 output · 1 rung",
+              "inputs": [
+                "m-src",
+                "a1-src",
+                "a1b-src",
+                "b1-src"
+              ],
+              "blocks": [
+                "x-proc"
+              ],
+              "outputs": [
+                "x-ts"
+              ],
+              "packagers": [],
+              "groups": [
+                "x-proc:svc_alternate"
+              ]
+            }
+          ],
+          "groups": [
+            {
+              "id": "x-proc:svc_alternate",
+              "level": "svc_alternate",
+              "selection": "select",
+              "policy": {
+                "mode": "Revertive",
+                "delayMainToBackupS": 0,
+                "delayBackupToMainS": 10
+              },
+              "owner": "x-proc",
+              "lane": "lane:proc:x-proc",
+              "legs": [
+                {
+                  "entity": "m-src",
+                  "via": "m-in",
+                  "role": "main",
+                  "index": 0,
+                  "active": true,
+                  "upstream": "none"
+                },
+                {
+                  "entity": "b1-src",
+                  "via": "b1-in",
+                  "role": "backup",
+                  "index": 1,
+                  "parent": 0,
+                  "active": false,
+                  "upstream": "external",
+                  "candidates": [
+                    {
+                      "linkId": "l-b1",
+                      "entityId": "b1-snd",
+                      "vdcmId": "v-o",
+                      "vdcmName": "v-o",
+                      "label": "OUT 233.31.2.11:50000",
+                      "confidence": 0.95
+                    }
+                  ]
+                },
+                {
+                  "entity": "a1-src",
+                  "via": "a1-in",
+                  "role": "alternate",
+                  "index": 1,
+                  "active": false,
+                  "upstream": "external",
+                  "candidates": [
+                    {
+                      "linkId": "l-a1",
+                      "entityId": "a1-snd",
+                      "vdcmId": "v-o",
+                      "vdcmName": "v-o",
+                      "label": "OUT 233.31.3.11:50000",
+                      "confidence": 0.95
+                    }
+                  ]
+                },
+                {
+                  "entity": "a1b-src",
+                  "via": "a1b-in",
+                  "role": "backup",
+                  "index": 1,
+                  "parent": 2,
+                  "active": false,
+                  "upstream": "external",
+                  "candidates": [
+                    {
+                      "linkId": "l-a1b",
+                      "entityId": "a1b-snd",
+                      "vdcmId": "v-o",
+                      "vdcmName": "v-o",
+                      "label": "OUT 233.31.4.11:50000",
+                      "confidence": 0.95
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "d:a1-src\u003ex-proc",
+      "fromEntity": "a1-src",
+      "toEntity": "x-proc",
+      "protocol": "UDP",
+      "label": "",
+      "active": false,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "processed",
+      "lane": "lane:proc:x-proc"
+    },
+    {
+      "id": "d:a1b-src\u003ex-proc",
+      "fromEntity": "a1b-src",
+      "toEntity": "x-proc",
+      "protocol": "UDP",
+      "label": "",
+      "active": false,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "processed",
+      "lane": "lane:proc:x-proc"
+    },
+    {
+      "id": "d:b1-src\u003ex-proc",
+      "fromEntity": "b1-src",
+      "toEntity": "x-proc",
+      "protocol": "UDP",
+      "label": "",
+      "active": false,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "processed",
+      "lane": "lane:proc:x-proc"
+    },
+    {
+      "id": "d:m-src\u003ex-proc",
+      "fromEntity": "m-src",
+      "toEntity": "x-proc",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "processed",
+      "lane": "lane:proc:x-proc"
+    },
+    {
+      "id": "d:x-proc\u003ex-ts",
+      "fromEntity": "x-proc",
+      "toEntity": "x-ts",
+      "protocol": "SRT",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "processed",
+      "lane": "lane:proc:x-proc"
+    }
+  ],
+  "unresolved": [],
+  "schema": 3
+}

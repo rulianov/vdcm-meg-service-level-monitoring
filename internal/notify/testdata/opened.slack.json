@@ -1,0 +1,57 @@
+{
+  "blocks": [
+    {
+      "text": {
+        "emoji": true,
+        "text": "🟠 Major · SRT input link lost",
+        "type": "plain_text"
+      },
+      "type": "header"
+    },
+    {
+      "fields": [
+        {
+          "text": "*Where*\nvdcm-lab-1 › Output TS 3",
+          "type": "mrkdwn"
+        },
+        {
+          "text": "*Services*\nNews HD",
+          "type": "mrkdwn"
+        },
+        {
+          "text": "*Since*\n11:53 UTC · 7 min ago",
+          "type": "mrkdwn"
+        }
+      ],
+      "text": {
+        "text": "🟠 *\u003chttps://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000001|SRT input link lost\u003e*",
+        "type": "mrkdwn"
+      },
+      "type": "section"
+    },
+    {
+      "elements": [
+        {
+          "text": "Rule: Critical to NOC · sent 12:00 UTC",
+          "type": "mrkdwn"
+        }
+      ],
+      "type": "context"
+    },
+    {
+      "elements": [
+        {
+          "style": "primary",
+          "text": {
+            "text": "Open alarm",
+            "type": "plain_text"
+          },
+          "type": "button",
+          "url": "https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000001"
+        }
+      ],
+      "type": "actions"
+    }
+  ],
+  "text": "MAJOR · SRT input link lost"
+}

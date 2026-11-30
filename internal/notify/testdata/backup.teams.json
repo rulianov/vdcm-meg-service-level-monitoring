@@ -1,0 +1,86 @@
+{
+  "attachments": [
+    {
+      "content": {
+        "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+        "actions": [
+          {
+            "style": "positive",
+            "title": "Open alarm",
+            "type": "Action.OpenUrl",
+            "url": "https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000003"
+          }
+        ],
+        "body": [
+          {
+            "bleed": true,
+            "items": [
+              {
+                "size": "Medium",
+                "text": "🟡 Warning · Backup lost",
+                "type": "TextBlock",
+                "weight": "Bolder",
+                "wrap": true
+              },
+              {
+                "isSubtle": true,
+                "size": "Small",
+                "spacing": "None",
+                "text": "Rule: Critical to NOC · sent 12:00 UTC",
+                "type": "TextBlock",
+                "wrap": true
+              }
+            ],
+            "style": "accent",
+            "type": "Container"
+          },
+          {
+            "items": [
+              {
+                "text": "🟡 Backup lost",
+                "type": "TextBlock",
+                "weight": "Bolder",
+                "wrap": true
+              },
+              {
+                "facts": [
+                  {
+                    "title": "Where",
+                    "value": "vdcm-lab-1 › SRT caller :55012"
+                  },
+                  {
+                    "title": "Services",
+                    "value": "The Gold Plaza"
+                  },
+                  {
+                    "title": "Since",
+                    "value": "11:53 UTC · 7 min ago"
+                  }
+                ],
+                "type": "FactSet"
+              },
+              {
+                "isSubtle": true,
+                "size": "Small",
+                "text": "_Transcode Nova Tournament on Source alarm Service Loss (critical) · programme \"Nova Tournament\"_",
+                "type": "TextBlock",
+                "wrap": true
+              }
+            ],
+            "separator": true,
+            "type": "Container"
+          }
+        ],
+        "fallbackText": "WARNING · Backup lost · SRT caller :55012",
+        "msteams": {
+          "width": "Full"
+        },
+        "type": "AdaptiveCard",
+        "version": "1.4"
+      },
+      "contentType": "application/vnd.microsoft.card.adaptive",
+      "contentUrl": null
+    }
+  ],
+  "type": "message"
+}

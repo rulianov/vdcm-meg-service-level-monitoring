@@ -1,0 +1,316 @@
+{
+  "stages": [
+    {
+      "index": 1,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "v-n",
+            "name": "xCoder 01",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "n-src",
+                "vdcmId": "v-n",
+                "vdcmName": "xCoder 01",
+                "kind": "source",
+                "label": "IN TSFILE :25000",
+                "protocol": "TSFILE"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:n-hls",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            },
+            {
+              "id": "blk:protocol_conversion:n-hls",
+              "type": "protocol_conversion",
+              "label": "Protocol conversion TSFILE → SRT",
+              "health": "OK",
+              "detail": {
+                "from": [
+                  "TSFILE"
+                ],
+                "to": [
+                  "SRT"
+                ]
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            },
+            {
+              "id": "n-proc",
+              "type": "abr",
+              "label": "ABR transcode ×2",
+              "health": "OK",
+              "detail": {
+                "family": "abr",
+                "name": "novax",
+                "processingType": "ABR",
+                "profiles": 2
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:proc:n-proc"
+            },
+            {
+              "id": "n-pkg",
+              "type": "packager",
+              "label": "Packager HLS",
+              "health": "OK",
+              "detail": {
+                "formats": [
+                  "HLS"
+                ],
+                "name": "ru"
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:proc:n-proc"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "n-ts-pass",
+                "vdcmId": "v-n",
+                "vdcmName": "xCoder 01",
+                "kind": "output_ts",
+                "label": "OUT SRT listener :26005",
+                "protocol": "SRT"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough",
+                "converted": true
+              }
+            },
+            {
+              "entity": {
+                "entityId": "n-ts-srt",
+                "vdcmId": "v-n",
+                "vdcmName": "xCoder 01",
+                "kind": "output_ts",
+                "label": "OUT SRT listener :26001",
+                "protocol": "SRT"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "processed",
+                "lane": "lane:proc:n-proc",
+                "profile": {
+                  "id": "n-p1",
+                  "name": "VideoProfile#1",
+                  "label": "1080p29.97 @ 6 Mb/s",
+                  "width": 1920,
+                  "height": 1080,
+                  "frameRate": "29.97",
+                  "kbps": 6000,
+                  "codec": "H264"
+                }
+              }
+            },
+            {
+              "entity": {
+                "entityId": "n-ts-udp",
+                "vdcmId": "v-n",
+                "vdcmName": "xCoder 01",
+                "kind": "output_ts",
+                "label": "OUT 235.1.1.1:49410",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "processed",
+                "lane": "lane:proc:n-proc",
+                "profile": {
+                  "id": "n-p1",
+                  "name": "VideoProfile#1",
+                  "label": "1080p29.97 @ 6 Mb/s",
+                  "width": 1920,
+                  "height": 1080,
+                  "frameRate": "29.97",
+                  "kbps": 6000,
+                  "codec": "H264"
+                },
+                "packagers": [
+                  "n-pkg"
+                ]
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output · protocol conversion",
+              "inputs": [
+                "n-src"
+              ],
+              "blocks": [
+                "blk:passthrough:n-hls",
+                "blk:protocol_conversion:n-hls"
+              ],
+              "outputs": [
+                "n-ts-pass"
+              ],
+              "packagers": []
+            },
+            {
+              "id": "lane:proc:n-proc",
+              "kind": "processed",
+              "label": "ABR transcode ×2 · novax",
+              "summary": "2 outputs · 2 rungs · 1 unrouted rung",
+              "inputs": [
+                "n-src"
+              ],
+              "blocks": [
+                "n-proc"
+              ],
+              "outputs": [
+                "n-ts-srt",
+                "n-ts-udp"
+              ],
+              "packagers": [
+                "n-pkg"
+              ],
+              "unrouted": [
+                {
+                  "id": "n-p2",
+                  "name": "VideoProfile#2",
+                  "label": "720p29.97 @ 3 Mb/s",
+                  "width": 1280,
+                  "height": 720,
+                  "frameRate": "29.97",
+                  "kbps": 3000,
+                  "codec": "H264"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "d:blk:passthrough:n-hls\u003eblk:protocol_conversion:n-hls",
+      "fromEntity": "blk:passthrough:n-hls",
+      "toEntity": "blk:protocol_conversion:n-hls",
+      "protocol": "",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:protocol_conversion:n-hls\u003en-ts-pass",
+      "fromEntity": "blk:protocol_conversion:n-hls",
+      "toEntity": "n-ts-pass",
+      "protocol": "SRT",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:n-proc\u003en-pkg",
+      "fromEntity": "n-proc",
+      "toEntity": "n-pkg",
+      "protocol": "",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "processed",
+      "lane": "lane:proc:n-proc"
+    },
+    {
+      "id": "d:n-proc\u003en-ts-srt",
+      "fromEntity": "n-proc",
+      "toEntity": "n-ts-srt",
+      "protocol": "SRT",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "processed",
+      "lane": "lane:proc:n-proc"
+    },
+    {
+      "id": "d:n-proc\u003en-ts-udp",
+      "fromEntity": "n-proc",
+      "toEntity": "n-ts-udp",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "processed",
+      "lane": "lane:proc:n-proc"
+    },
+    {
+      "id": "d:n-src\u003eblk:passthrough:n-hls",
+      "fromEntity": "n-src",
+      "toEntity": "blk:passthrough:n-hls",
+      "protocol": "TSFILE",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:n-src\u003en-proc",
+      "fromEntity": "n-src",
+      "toEntity": "n-proc",
+      "protocol": "TSFILE",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "processed",
+      "lane": "lane:proc:n-proc"
+    }
+  ],
+  "unresolved": []
+}

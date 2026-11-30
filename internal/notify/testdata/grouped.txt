@@ -1,0 +1,67 @@
+[CRITICAL] Alarm opened: 14 alarms
+
+- Output bitrate zero (critical)
+  Where: vdcm-lab-1 › Output TS 3
+  Services: Service 00, Shared, Third and 1 more
+  Since 2026-11-06 11:53 UTC (7 min ago)
+  https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000100
+
+- Output bitrate zero (critical)
+  Where: vdcm-lab-1 › Output TS 3
+  Services: Service 01, Shared, Third and 1 more
+  Since 2026-11-06 11:53 UTC (7 min ago)
+  https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000101
+
+- Output bitrate zero (critical)
+  Where: vdcm-lab-1 › Output TS 3
+  Services: Service 02, Shared, Third and 1 more
+  Since 2026-11-06 11:53 UTC (7 min ago)
+  https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000102
+
+- Output bitrate zero (critical)
+  Where: vdcm-lab-1 › Output TS 3
+  Services: Service 03, Shared, Third and 1 more
+  Since 2026-11-06 11:53 UTC (7 min ago)
+  https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000103
+
+- Output bitrate zero (critical)
+  Where: vdcm-lab-1 › Output TS 3
+  Services: Service 04, Shared, Third and 1 more
+  Since 2026-11-06 11:53 UTC (7 min ago)
+  https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000104
+
+- Output bitrate zero (critical)
+  Where: vdcm-lab-1 › Output TS 3
+  Services: Service 05, Shared, Third and 1 more
+  Since 2026-11-06 11:53 UTC (7 min ago)
+  https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000105
+
+- Output bitrate zero (critical)
+  Where: vdcm-lab-1 › Output TS 3
+  Services: Service 06, Shared, Third and 1 more
+  Since 2026-11-06 11:53 UTC (7 min ago)
+  https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000106
+
+- Output bitrate zero (critical)
+  Where: vdcm-lab-1 › Output TS 3
+  Services: Service 07, Shared, Third and 1 more
+  Since 2026-11-06 11:53 UTC (7 min ago)
+  https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000107
+
+- Output bitrate zero (critical)
+  Where: vdcm-lab-1 › Output TS 3
+  Services: Service 08, Shared, Third and 1 more
+  Since 2026-11-06 11:53 UTC (7 min ago)
+  https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000108
+
+- Output bitrate zero (critical)
+  Where: vdcm-lab-1 › Output TS 3
+  Services: Service 09, Shared, Third and 1 more
+  Since 2026-11-06 11:53 UTC (7 min ago)
+  https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000109
+
+... and 4 more
+
+Open in Service Health Monitor: https://monitor.example.com/alarms
+
+Rule: Critical to NOC

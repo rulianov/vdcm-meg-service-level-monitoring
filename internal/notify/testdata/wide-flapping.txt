@@ -1,0 +1,18 @@
+FLAPPING - SRT input link lost
+
+WHAT HAPPENED
+This alarm keeps opening and clearing. SRT input link lost on vdcm-lab-1 >
+Output TS 3, affecting 1 service. Last opened 11:53 UTC (7 min ago).
+
+NEXT STEP
+Open the alarm to see what is affected and acknowledge it.
+https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000002
+
+DETAILS
+Where:     vdcm-lab-1 > Output TS 3
+Services:  News HD
+Since:     11:53 UTC (7 min ago)
+
+--
+Rule: Critical to NOC | Ref d-flappi
+Sent 12:00 UTC (times are UTC) | Service Health Monitor

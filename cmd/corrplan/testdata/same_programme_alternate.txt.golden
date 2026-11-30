@@ -1,0 +1,33 @@
+corrplan: dry run of redundancy_model=groups against the stored services (read only: nothing is written, no device is contacted)
+
+SUMMARY
+  services                          before 1   after 1
+  kept, members unchanged           0
+  kept, members changed (id kept)   1   members gained 2, lost 2
+  created                           0   (0 members), without a clear reason 0
+  retired                           0   forwarded 0, WITHOUT a forward 0
+  backup relations                  before 0   after 0   (0 added, 0 removed)
+  redundancy groups                 total 1: svc_alternate 1
+  group states from the live flags  total 1: ok 1
+  paths (groups graph v3)           same 0, changed 1, new 0, not built 0
+RESULT: OK, nothing stops the switch (every retire has a forward, every create has a reason, every path builds)
+
+SERVICES WITH A CHANGE, A GROUP OR A RELATION (1)
+
+~ "prog-01" #<id>  KEEP  members 17 -> 17
+    devices: dev-01, dev-02, dev-03
+    members lost (2):
+      dev-01:input_service:prog-01 (input)
+      dev-01:source:233.40.1.2:50000 (Data1) (source)
+    members gained (2):
+      dev-01:input_service:prog-01 (leg)
+      dev-01:source:233.40.1.2:50000 (Data1) (leg)
+    path: changed (1 groups, 2 legs)
+      + stage 2 dev-01 group <uuid>:svc_alternate level=svc_alternate selection=select mode=""
+      + stage 2 dev-01 group <uuid>:svc_alternate leg 0 role=main entity=<uuid> via=<uuid> active=true upstream=in_service
+      + stage 2 dev-01 group <uuid>:svc_alternate leg 1 role=alternate entity=<uuid> via=<uuid> active=false upstream=in_service
+    group svc_alternate (select, mode not stated, edges) owner dev-01:processing_service:prog-01  state ok [rest]
+      leg 0 main      #0 dev-01:input_service:prog-01  [ACTIVE; in the service]
+      leg 1 alternate #1 dev-01:input_service:prog-01  [standby; in the service]
+
+SERVICES WITHOUT ANY OF THESE: membership and path stay as they are (0)

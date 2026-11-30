@@ -1,0 +1,510 @@
+{
+  "stages": [
+    {
+      "index": 1,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "v-a",
+            "name": "Source A",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "a-src",
+                "vdcmId": "v-a",
+                "vdcmName": "Source A",
+                "kind": "source",
+                "label": "IN SRT :25004",
+                "protocol": "SRT"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:a-in",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            },
+            {
+              "id": "blk:protocol_conversion:a-in",
+              "type": "protocol_conversion",
+              "label": "Protocol conversion SRT → UDP",
+              "health": "OK",
+              "detail": {
+                "from": [
+                  "SRT"
+                ],
+                "to": [
+                  "UDP"
+                ]
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "a-ts",
+                "vdcmId": "v-a",
+                "vdcmName": "Source A",
+                "kind": "output_ts",
+                "label": "OUT 233.31.1.11:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough",
+                "converted": true
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output · protocol conversion",
+              "inputs": [
+                "a-src"
+              ],
+              "blocks": [
+                "blk:passthrough:a-in",
+                "blk:protocol_conversion:a-in"
+              ],
+              "outputs": [
+                "a-ts"
+              ],
+              "packagers": []
+            }
+          ]
+        },
+        {
+          "vdcm": {
+            "id": "v-b",
+            "name": "Source B",
+            "reachable": true
+          },
+          "leg": "backup",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "b-src",
+                "vdcmId": "v-b",
+                "vdcmName": "Source B",
+                "kind": "source",
+                "label": "IN SRT :25004",
+                "protocol": "SRT"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:b-in",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            },
+            {
+              "id": "blk:protocol_conversion:b-in",
+              "type": "protocol_conversion",
+              "label": "Protocol conversion SRT → UDP",
+              "health": "OK",
+              "detail": {
+                "from": [
+                  "SRT"
+                ],
+                "to": [
+                  "UDP"
+                ]
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "b-ts",
+                "vdcmId": "v-b",
+                "vdcmName": "Source B",
+                "kind": "output_ts",
+                "label": "OUT 233.31.2.11:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough",
+                "converted": true
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output · protocol conversion",
+              "inputs": [
+                "b-src"
+              ],
+              "blocks": [
+                "blk:passthrough:b-in",
+                "blk:protocol_conversion:b-in"
+              ],
+              "outputs": [
+                "b-ts"
+              ],
+              "packagers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "v-x",
+            "name": "Gateway",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "OK",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "x-src",
+                "vdcmId": "v-x",
+                "vdcmName": "Gateway",
+                "kind": "source",
+                "label": "IN 233.31.1.11:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "groups": [
+                "x-src:input_ts"
+              ]
+            },
+            {
+              "entity": {
+                "entityId": "xb-src",
+                "vdcmId": "v-x",
+                "vdcmName": "Gateway",
+                "kind": "source",
+                "label": "IN 233.31.2.11:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "backup",
+              "active": false,
+              "rootCause": false,
+              "alarmCount": 0,
+              "groups": [
+                "x-src:input_ts"
+              ]
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:x-in",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            },
+            {
+              "id": "blk:protocol_conversion:x-in",
+              "type": "protocol_conversion",
+              "label": "Protocol conversion UDP → SRT",
+              "health": "OK",
+              "detail": {
+                "from": [
+                  "UDP"
+                ],
+                "to": [
+                  "SRT"
+                ]
+              },
+              "rootCause": false,
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "x-ts",
+                "vdcmId": "v-x",
+                "vdcmName": "Gateway",
+                "kind": "output_ts",
+                "label": "OUT SRT :34003",
+                "protocol": "SRT"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough",
+                "converted": true
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output · protocol conversion",
+              "inputs": [
+                "x-src",
+                "xb-src"
+              ],
+              "blocks": [
+                "blk:passthrough:x-in",
+                "blk:protocol_conversion:x-in"
+              ],
+              "outputs": [
+                "x-ts"
+              ],
+              "packagers": [],
+              "groups": [
+                "x-src:input_ts"
+              ]
+            }
+          ],
+          "groups": [
+            {
+              "id": "x-src:input_ts",
+              "level": "input_ts",
+              "selection": "select",
+              "policy": {
+                "mode": "Revertive",
+                "activation": "Always",
+                "delayMainToBackupS": 0,
+                "delayBackupToMainS": 10
+              },
+              "owner": "x-src",
+              "lane": "lane:passthrough",
+              "legs": [
+                {
+                  "entity": "x-src",
+                  "role": "main",
+                  "index": 0,
+                  "active": true,
+                  "upstream": "in_service"
+                },
+                {
+                  "entity": "xb-src",
+                  "role": "backup",
+                  "index": 1,
+                  "parent": 0,
+                  "active": false,
+                  "upstream": "in_service"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "d:a-src\u003eblk:passthrough:a-in",
+      "fromEntity": "a-src",
+      "toEntity": "blk:passthrough:a-in",
+      "protocol": "SRT",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:b-src\u003eblk:passthrough:b-in",
+      "fromEntity": "b-src",
+      "toEntity": "blk:passthrough:b-in",
+      "protocol": "SRT",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:passthrough:a-in\u003eblk:protocol_conversion:a-in",
+      "fromEntity": "blk:passthrough:a-in",
+      "toEntity": "blk:protocol_conversion:a-in",
+      "protocol": "",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:passthrough:b-in\u003eblk:protocol_conversion:b-in",
+      "fromEntity": "blk:passthrough:b-in",
+      "toEntity": "blk:protocol_conversion:b-in",
+      "protocol": "",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:passthrough:x-in\u003eblk:protocol_conversion:x-in",
+      "fromEntity": "blk:passthrough:x-in",
+      "toEntity": "blk:protocol_conversion:x-in",
+      "protocol": "",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:protocol_conversion:a-in\u003ea-ts",
+      "fromEntity": "blk:protocol_conversion:a-in",
+      "toEntity": "a-ts",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:protocol_conversion:b-in\u003eb-ts",
+      "fromEntity": "blk:protocol_conversion:b-in",
+      "toEntity": "b-ts",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:protocol_conversion:x-in\u003ex-ts",
+      "fromEntity": "blk:protocol_conversion:x-in",
+      "toEntity": "x-ts",
+      "protocol": "SRT",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:x-src\u003eblk:passthrough:x-in",
+      "fromEntity": "x-src",
+      "toEntity": "blk:passthrough:x-in",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:xb-src\u003eblk:passthrough:x-in",
+      "fromEntity": "xb-src",
+      "toEntity": "blk:passthrough:x-in",
+      "protocol": "UDP",
+      "label": "",
+      "active": false,
+      "health": "OK",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "x:a-ts\u003ex-src",
+      "fromEntity": "a-ts",
+      "toEntity": "x-src",
+      "protocol": "UDP",
+      "label": "233.31.1.11:50000",
+      "active": true,
+      "health": "OK",
+      "linkId": "l-1",
+      "ambiguous": false
+    },
+    {
+      "id": "x:b-ts\u003exb-src",
+      "fromEntity": "b-ts",
+      "toEntity": "xb-src",
+      "protocol": "UDP",
+      "label": "233.31.2.11:50000",
+      "active": false,
+      "health": "OK",
+      "linkId": "l-2",
+      "ambiguous": false
+    }
+  ],
+  "unresolved": [],
+  "schema": 3
+}

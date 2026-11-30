@@ -1,0 +1,15 @@
+backup           WARNING · Backup lost · SRT caller :55012
+flapping         FLAPPING · SRT input link lost
+grouped          CRITICAL · 14 alarms opened
+grouped-mixed    CRITICAL · 12 alarms opened
+opened           MAJOR · SRT input link lost
+repeat           STILL OPEN · MAJOR · SRT input link lost
+resolved         RESOLVED · SRT input link lost (6 min)
+test             TEST · Service Health Monitor
+grouped/open     CRITICAL · 14 alarms opened
+grouped/cleared  RESOLVED · 14 alarms
+grouped/repeat   STILL OPEN · CRITICAL · 14 alarms
+grouped/flapping FLAPPING · 14 alarms
+mixed2/cleared   RESOLVED · 2 alarms
+backup-degr      WARNING · Backup degraded · SRT caller :55012
+backup-clear     RESOLVED · Backup degraded · SRT caller :55012 (6 min)

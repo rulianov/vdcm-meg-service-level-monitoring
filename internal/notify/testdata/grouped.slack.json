@@ -1,0 +1,124 @@
+{
+  "blocks": [
+    {
+      "text": {
+        "emoji": true,
+        "text": "🔴 Critical · 14 × Output bitrate zero",
+        "type": "plain_text"
+      },
+      "type": "header"
+    },
+    {
+      "elements": [
+        {
+          "text": "🔴 14 Critical",
+          "type": "mrkdwn"
+        }
+      ],
+      "type": "context"
+    },
+    {
+      "text": {
+        "text": "🔴 *\u003chttps://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000100|vdcm-lab-1 › Output TS 3\u003e*\nService 00, Shared, Third and 1 more",
+        "type": "mrkdwn"
+      },
+      "type": "section"
+    },
+    {
+      "text": {
+        "text": "🔴 *\u003chttps://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000101|vdcm-lab-1 › Output TS 3\u003e*\nService 01, Shared, Third and 1 more",
+        "type": "mrkdwn"
+      },
+      "type": "section"
+    },
+    {
+      "text": {
+        "text": "🔴 *\u003chttps://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000102|vdcm-lab-1 › Output TS 3\u003e*\nService 02, Shared, Third and 1 more",
+        "type": "mrkdwn"
+      },
+      "type": "section"
+    },
+    {
+      "text": {
+        "text": "🔴 *\u003chttps://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000103|vdcm-lab-1 › Output TS 3\u003e*\nService 03, Shared, Third and 1 more",
+        "type": "mrkdwn"
+      },
+      "type": "section"
+    },
+    {
+      "text": {
+        "text": "🔴 *\u003chttps://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000104|vdcm-lab-1 › Output TS 3\u003e*\nService 04, Shared, Third and 1 more",
+        "type": "mrkdwn"
+      },
+      "type": "section"
+    },
+    {
+      "text": {
+        "text": "🔴 *\u003chttps://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000105|vdcm-lab-1 › Output TS 3\u003e*\nService 05, Shared, Third and 1 more",
+        "type": "mrkdwn"
+      },
+      "type": "section"
+    },
+    {
+      "text": {
+        "text": "🔴 *\u003chttps://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000106|vdcm-lab-1 › Output TS 3\u003e*\nService 06, Shared, Third and 1 more",
+        "type": "mrkdwn"
+      },
+      "type": "section"
+    },
+    {
+      "text": {
+        "text": "🔴 *\u003chttps://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000107|vdcm-lab-1 › Output TS 3\u003e*\nService 07, Shared, Third and 1 more",
+        "type": "mrkdwn"
+      },
+      "type": "section"
+    },
+    {
+      "text": {
+        "text": "🔴 *\u003chttps://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000108|vdcm-lab-1 › Output TS 3\u003e*\nService 08, Shared, Third and 1 more",
+        "type": "mrkdwn"
+      },
+      "type": "section"
+    },
+    {
+      "text": {
+        "text": "🔴 *\u003chttps://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000109|vdcm-lab-1 › Output TS 3\u003e*\nService 09, Shared, Third and 1 more",
+        "type": "mrkdwn"
+      },
+      "type": "section"
+    },
+    {
+      "elements": [
+        {
+          "text": "➕ 4 more not listed",
+          "type": "mrkdwn"
+        }
+      ],
+      "type": "context"
+    },
+    {
+      "elements": [
+        {
+          "text": "Rule: Critical to NOC · sent 12:00 UTC",
+          "type": "mrkdwn"
+        }
+      ],
+      "type": "context"
+    },
+    {
+      "elements": [
+        {
+          "style": "danger",
+          "text": {
+            "text": "Open all alarms",
+            "type": "plain_text"
+          },
+          "type": "button",
+          "url": "https://monitor.example.com/alarms"
+        }
+      ],
+      "type": "actions"
+    }
+  ],
+  "text": "CRITICAL · 14 alarms opened"
+}

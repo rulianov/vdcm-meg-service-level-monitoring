@@ -1,0 +1,22 @@
+WARNING - Backup lost
+
+WHAT HAPPENED
+Backup lost on vdcm-lab-1 > SRT caller :55012, affecting 1 service. Open since
+11:53 UTC (7 min ago).
+
+NEXT STEP
+Open the alarm to see what is affected and acknowledge it.
+https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000001
+
+DETAILS
+Where:     vdcm-lab-1 > SRT caller :55012
+Services:  News HD
+Since:     11:53 UTC (7 min ago)
+Detail:    Service The Gold Plaza: Backup lost: IN SRT caller :55012 on xCoder
+           01 (programme "Nova Tournament") is not healthy, a failure of the
+           active leg would take it off air (feed chain: Transcode Nova
+           Tournament on Source alarm Service Loss (critical))
+
+--
+Rule: Backups to NOC | Ref d-opened
+Sent 12:00 UTC (times are UTC) | Service Health Monitor

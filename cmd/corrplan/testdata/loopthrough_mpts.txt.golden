@@ -1,0 +1,71 @@
+corrplan: dry run of redundancy_model=groups against the stored services (read only: nothing is written, no device is contacted)
+
+SUMMARY
+  services                          before 1   after 4
+  kept, members unchanged           0
+  kept, members changed (id kept)   1   members gained 1, lost 24
+  created                           3   (37 members), without a clear reason 0
+  retired                           0   forwarded 0, WITHOUT a forward 0
+  backup relations                  before 0   after 0   (0 added, 0 removed)
+  redundancy groups                 total 3: input_ts 3
+  group states from the live flags  total 3: unknown 3
+  paths (groups graph v3)           same 0, changed 1, new 3, not built 0
+RESULT: OK, nothing stops the switch (every retire has a forward, every create has a reason, every path builds)
+
+SERVICES WITH A CHANGE, A GROUP OR A RELATION (4)
+
++ "prog-01" (new)  CREATE  members 16
+    devices: dev-01, dev-02, dev-04
+    why created (clear reason): loop-through transport stream split per programme, out of prog-02 #<id> (15 of its members, 5 delivery)
+    path: new (1 groups, 2 legs)
+    group input_ts (select, NonRevertive, edges) owner dev-01:source:233.42.1.1:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-01:source:233.42.1.1:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-01:source:233.42.1.2:50000 (Data1)  [standby; in the service]
+
+~ "prog-02" #<id>  KEEP  members 42 -> 19
+    devices: dev-01, dev-02, dev-04
+    services split off it: prog-01, prog-03, prog-05
+    members lost (24):
+      dev-01:input_service:prog-01 (input)
+      dev-01:input_service:prog-03 (input)
+      dev-01:source:233.42.1.2:50000 (Data1) (source)
+      dev-03:input_service:prog-05 (input)
+      dev-03:output_service:prog-05 (output)
+      dev-03:output_ts:UDP 234.42.9.3:50000 (output_ts)
+      dev-03:processing_service:prog-05 (processing)
+      dev-03:source:233.42.9.1:50000 (Data1) (source)
+      dev-04:input_service:prog-01 (input)
+      dev-04:input_service:prog-01 (input)
+      dev-04:input_service:prog-03 (input)
+      dev-04:input_service:prog-03 (input)
+      ... 12 more
+    members gained (1):
+      dev-01:source:233.42.1.2:50000 (Data1) (leg)
+    path: changed (1 groups, 2 legs)
+      - stage 1 dev-04 input "IN TSFILE :25000" role=main active=true
+      - stage 1 dev-04 input "IN TSFILE :25002" role=main active=true
+      - stage 1 dev-04 input "IN TSFILE :25010" role=main active=true
+      - stage 1 dev-04 input "IN TSFILE :25012" role=main active=true
+      - stage 3 dev-03 leg=main active=true
+      - stage 3 dev-03 input "IN 233.42.9.1:50000" role=main active=true
+      + stage 2 dev-01 group <uuid>:input_ts level=input_ts selection=select mode="NonRevertive"
+      + stage 2 dev-01 group <uuid>:input_ts leg 0 role=main entity=<uuid> via= active=true upstream=in_service
+      + stage 2 dev-01 group <uuid>:input_ts leg 1 role=backup entity=<uuid> via= active=false upstream=in_service
+    group input_ts (select, NonRevertive, edges) owner dev-01:source:233.42.1.1:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-01:source:233.42.1.1:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-01:source:233.42.1.2:50000 (Data1)  [standby; in the service]
+
++ "prog-03" (new)  CREATE  members 16
+    devices: dev-01, dev-02, dev-04
+    why created (clear reason): loop-through transport stream split per programme, out of prog-02 #<id> (15 of its members, 5 delivery)
+    path: new (1 groups, 2 legs)
+    group input_ts (select, NonRevertive, edges) owner dev-01:source:233.42.1.1:50000 (Data1)  state unknown [rest]
+      leg 0 main      #0 dev-01:source:233.42.1.1:50000 (Data1)  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-01:source:233.42.1.2:50000 (Data1)  [standby; in the service]
+
++ "prog-05" (new)  CREATE  members 5
+    devices: dev-03
+    why created (clear reason): split off prog-02 #<id>: 5 of its members (2 delivery) are now a service of their own
+    path: new (0 groups, 0 legs)
+
+SERVICES WITHOUT ANY OF THESE: membership and path stay as they are (0)

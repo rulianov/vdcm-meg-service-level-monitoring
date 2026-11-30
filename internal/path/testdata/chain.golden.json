@@ -1,0 +1,423 @@
+{
+  "stages": [
+    {
+      "index": 1,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "v-a",
+            "name": "vDCM-A",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "ALARM",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "a-src",
+                "vdcmId": "v-a",
+                "vdcmName": "vDCM-A",
+                "kind": "source",
+                "label": "IN SRT :25004",
+                "protocol": "SRT"
+              },
+              "health": "ALARM",
+              "role": "main",
+              "active": true,
+              "rootCause": true,
+              "alarmCount": 1
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:a-in",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "WARNING",
+              "detail": {},
+              "rootCause": false,
+              "affectedBy": "a-src",
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            },
+            {
+              "id": "blk:protocol_conversion:a-in",
+              "type": "protocol_conversion",
+              "label": "Protocol conversion SRT → UDP",
+              "health": "WARNING",
+              "detail": {
+                "from": [
+                  "SRT"
+                ],
+                "to": [
+                  "UDP"
+                ]
+              },
+              "rootCause": false,
+              "affectedBy": "a-src",
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "a-ts",
+                "vdcmId": "v-a",
+                "vdcmName": "vDCM-A",
+                "kind": "output_ts",
+                "label": "OUT 233.31.1.11:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough",
+                "converted": true
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output · protocol conversion",
+              "inputs": [
+                "a-src"
+              ],
+              "blocks": [
+                "blk:passthrough:a-in",
+                "blk:protocol_conversion:a-in"
+              ],
+              "outputs": [
+                "a-ts"
+              ],
+              "packagers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "v-b",
+            "name": "vDCM-B",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "ALARM",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "b-src",
+                "vdcmId": "v-b",
+                "vdcmName": "vDCM-B",
+                "kind": "source",
+                "label": "IN 233.31.1.11:50000",
+                "protocol": "UDP"
+              },
+              "health": "ALARM",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "affectedBy": "a-src",
+              "alarmCount": 1
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:b-in",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "WARNING",
+              "detail": {},
+              "rootCause": false,
+              "affectedBy": "a-src",
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "b-ts",
+                "vdcmId": "v-b",
+                "vdcmName": "vDCM-B",
+                "kind": "output_ts",
+                "label": "OUT 233.31.2.11:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough"
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output",
+              "inputs": [
+                "b-src"
+              ],
+              "blocks": [
+                "blk:passthrough:b-in"
+              ],
+              "outputs": [
+                "b-ts"
+              ],
+              "packagers": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "v-c",
+            "name": "vDCM-C",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "ALARM",
+          "inputs": [
+            {
+              "entity": {
+                "entityId": "c-src",
+                "vdcmId": "v-c",
+                "vdcmName": "vDCM-C",
+                "kind": "source",
+                "label": "IN 233.31.2.11:50000",
+                "protocol": "UDP"
+              },
+              "health": "ALARM",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "affectedBy": "a-src",
+              "alarmCount": 1
+            }
+          ],
+          "blocks": [
+            {
+              "id": "blk:passthrough:c-in",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "WARNING",
+              "detail": {},
+              "rootCause": false,
+              "affectedBy": "a-src",
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            },
+            {
+              "id": "blk:protocol_conversion:c-in",
+              "type": "protocol_conversion",
+              "label": "Protocol conversion UDP → SRT",
+              "health": "WARNING",
+              "detail": {
+                "from": [
+                  "UDP"
+                ],
+                "to": [
+                  "SRT"
+                ]
+              },
+              "rootCause": false,
+              "affectedBy": "a-src",
+              "alarmCount": 0,
+              "lane": "lane:passthrough"
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "c-ts",
+                "vdcmId": "v-c",
+                "vdcmName": "vDCM-C",
+                "kind": "output_ts",
+                "label": "OUT SRT :34003",
+                "protocol": "SRT"
+              },
+              "health": "ALARM",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "affectedBy": "a-src",
+              "alarmCount": 2,
+              "origin": {
+                "kind": "passthrough",
+                "lane": "lane:passthrough",
+                "converted": true
+              }
+            }
+          ],
+          "lanes": [
+            {
+              "id": "lane:passthrough",
+              "kind": "passthrough",
+              "label": "Pass-through",
+              "summary": "1 output · protocol conversion",
+              "inputs": [
+                "c-src"
+              ],
+              "blocks": [
+                "blk:passthrough:c-in",
+                "blk:protocol_conversion:c-in"
+              ],
+              "outputs": [
+                "c-ts"
+              ],
+              "packagers": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "d:a-src\u003eblk:passthrough:a-in",
+      "fromEntity": "a-src",
+      "toEntity": "blk:passthrough:a-in",
+      "protocol": "SRT",
+      "label": "",
+      "active": true,
+      "health": "ALARM",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:b-src\u003eblk:passthrough:b-in",
+      "fromEntity": "b-src",
+      "toEntity": "blk:passthrough:b-in",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "ALARM",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:passthrough:a-in\u003eblk:protocol_conversion:a-in",
+      "fromEntity": "blk:passthrough:a-in",
+      "toEntity": "blk:protocol_conversion:a-in",
+      "protocol": "",
+      "label": "",
+      "active": true,
+      "health": "WARNING",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:passthrough:b-in\u003eb-ts",
+      "fromEntity": "blk:passthrough:b-in",
+      "toEntity": "b-ts",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "WARNING",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:passthrough:c-in\u003eblk:protocol_conversion:c-in",
+      "fromEntity": "blk:passthrough:c-in",
+      "toEntity": "blk:protocol_conversion:c-in",
+      "protocol": "",
+      "label": "",
+      "active": true,
+      "health": "WARNING",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:protocol_conversion:a-in\u003ea-ts",
+      "fromEntity": "blk:protocol_conversion:a-in",
+      "toEntity": "a-ts",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "WARNING",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:blk:protocol_conversion:c-in\u003ec-ts",
+      "fromEntity": "blk:protocol_conversion:c-in",
+      "toEntity": "c-ts",
+      "protocol": "SRT",
+      "label": "",
+      "active": true,
+      "health": "ALARM",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "d:c-src\u003eblk:passthrough:c-in",
+      "fromEntity": "c-src",
+      "toEntity": "blk:passthrough:c-in",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "ALARM",
+      "ambiguous": false,
+      "origin": "passthrough",
+      "lane": "lane:passthrough"
+    },
+    {
+      "id": "x:a-ts\u003eb-src",
+      "fromEntity": "a-ts",
+      "toEntity": "b-src",
+      "protocol": "UDP",
+      "label": "233.31.1.11:50000",
+      "active": true,
+      "health": "ALARM",
+      "linkId": "l-ab",
+      "ambiguous": false
+    },
+    {
+      "id": "x:b-ts\u003ec-src",
+      "fromEntity": "b-ts",
+      "toEntity": "c-src",
+      "protocol": "UDP",
+      "label": "233.31.2.11:50000",
+      "active": true,
+      "health": "ALARM",
+      "linkId": "l-bc",
+      "ambiguous": false
+    }
+  ],
+  "unresolved": []
+}

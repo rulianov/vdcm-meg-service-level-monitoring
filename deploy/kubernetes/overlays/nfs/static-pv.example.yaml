@@ -1,0 +1,29 @@
+# The strict alternative to dynamic provisioning: a volume you made on the NFS server yourself, with the owner and mode the
+# database needs, and not world-writable. NOT part of kustomization.yaml: copy it, edit it, apply it, and use it instead of
+# storageclass-nfs.yaml (give the claim template `storageClassName: ""` and `volumeName: vdcm-postgres`, or let the
+# claim's selector find it).
+#
+# On the NFS server, once:
+#   mkdir -p /exports/vdcm-monitor/postgres
+#   chown 70:70 /exports/vdcm-monitor/postgres && chmod 0700 /exports/vdcm-monitor/postgres
+# /etc/exports (the options matter, see README.md, "NFS"):
+#   /exports/vdcm-monitor  10.0.0.0/16(rw,sync,no_subtree_check,root_squash)
+#
+# With this, the export does not need no_root_squash and the directory is private to uid 70.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: vdcm-postgres
+spec:
+  capacity:
+    storage: 10Gi            # informational for NFS
+  accessModes: [ReadWriteOnce]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  mountOptions: [nfsvers=4.1, hard, noatime, timeo=600, retrans=2]
+  claimRef:                  # reserves it for the StatefulSet's first claim, so no other claim can take it
+    namespace: vdcm-monitor
+    name: data-postgres-0
+  nfs:
+    server: nfs.example.com
+    path: /exports/vdcm-monitor/postgres

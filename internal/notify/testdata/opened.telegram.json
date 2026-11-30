@@ -1,0 +1,13 @@
+{
+  "reply_markup": {
+    "inline_keyboard": [
+      [
+        {
+          "text": "Open alarm",
+          "url": "https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000001"
+        }
+      ]
+    ]
+  },
+  "text": "🟠 \u003cb\u003eMajor · SRT input link lost\u003c/b\u003e\n📍 \u003ccode\u003evdcm-lab-1 › Output TS 3\u003c/code\u003e\n📺 News HD\n🕐 11:53 UTC · 7 min ago\nRule: Critical to NOC"
+}

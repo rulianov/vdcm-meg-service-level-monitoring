@@ -1,0 +1,147 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* Tailwind maps to the CSS variables in tokens.css. `inline` keeps utilities
+   pointing at var(--token), so scoped data-theme subtrees resolve correctly. */
+@theme inline {
+  /* Drop Tailwind's default palette: colour comes from tokens only. */
+  --color-*: initial;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-raised: var(--bg-raised);
+  --color-line: var(--border);
+  --color-fg: var(--text-primary);
+  --color-fg-2: var(--text-secondary);
+  --color-fg-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-on-state: var(--on-state);
+  --color-scrim: var(--scrim);
+
+  --color-state-alarm: var(--state-alarm);
+  --color-state-warning: var(--state-warning);
+  --color-state-ok: var(--state-ok);
+  --color-state-unknown: var(--state-unknown);
+  --color-state-maintenance: var(--state-maintenance);
+
+  --color-sev-critical: var(--sev-critical);
+  --color-sev-major: var(--sev-major);
+  --color-sev-minor: var(--sev-minor);
+  --color-sev-warning: var(--sev-warning);
+  --color-sev-info: var(--sev-info);
+
+  --color-etr-p1: var(--etr-p1);
+  --color-etr-p2: var(--etr-p2);
+  --color-etr-p3: var(--etr-p3);
+
+  --color-flow-input: var(--flow-input);
+  --color-flow-block: var(--flow-block);
+  --color-flow-output: var(--flow-output);
+  --color-flow-lock: var(--flow-lock);
+  --color-flow-clear: var(--flow-clear);
+  --color-flow-affected: var(--flow-affected);
+
+  --shadow-raised: var(--elevation-raised);
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --radius-card: 6px;
+  --radius-chip: 4px;
+
+  /* Typography, §3.4 (rem so that wall density scales it 1.5x). */
+  --text-body: 0.8125rem; /* 13 / 18 */
+  --text-body--line-height: 1.125rem;
+  --text-data: 0.75rem; /* 12 / 16 */
+  --text-data--line-height: 1rem;
+  --text-title: 1.125rem; /* 18 / 24 */
+  --text-title--line-height: 1.5rem;
+  --text-label: 0.6875rem; /* 11 / 16 */
+  --text-label--line-height: 1rem;
+  --text-counter: var(--text-counter-size); /* 40 / 44, 64 in wall */
+  --text-counter--line-height: 1.1;
+}
+
+@layer base {
+  html {
+    background: var(--bg-canvas);
+  }
+  body {
+    margin: 0;
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  button,
+  [role='button'] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  /* Numbers, addresses, IDs: JetBrains Mono with tabular figures. */
+  .num {
+    font-family: var(--font-mono);
+    font-size: var(--text-data);
+    line-height: var(--text-data--line-height);
+    font-variant-numeric: tabular-nums;
+  }
+  /* Section label: Inter Medium, uppercase, +4 % tracking. */
+  .section-label {
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  /* A "tone" is the colour of one state or severity. Set --tone, then
+     use .tone-fg for the glyph and .chip-tone for a tinted outline chip. */
+  .tone-alarm { --tone: var(--state-alarm); }
+  .tone-warning { --tone: var(--state-warning); }
+  .tone-ok { --tone: var(--state-ok); }
+  .tone-unknown { --tone: var(--state-unknown); }
+  .tone-maintenance { --tone: var(--state-maintenance); }
+  .tone-critical { --tone: var(--sev-critical); }
+  .tone-major { --tone: var(--sev-major); }
+  .tone-minor { --tone: var(--sev-minor); }
+  .tone-sev-warning { --tone: var(--sev-warning); }
+  .tone-info { --tone: var(--sev-info); }
+  .tone-fg { color: var(--tone); }
+  .chip-tone {
+    color: var(--text-primary);
+    background: color-mix(in srgb, var(--tone) 14%, var(--bg-surface));
+    border: 1px solid color-mix(in srgb, var(--tone) 55%, transparent);
+  }
+}
+
+/* Motion is limited to short fades; nothing loops (§3.4). The one exception is the pulse that runs along a carrying wire of
+   the Path flow view; it is off when the system asks for reduced motion (see below and DeviceFlow). */
+@keyframes flow-dash {
+  to { stroke-dashoffset: -12.1; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-in-right {
+  from { transform: translateX(16px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

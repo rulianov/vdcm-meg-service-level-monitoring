@@ -1,0 +1,15 @@
+// Public surface of the shared time window (docs/UI_DESIGN.md "Global time window").
+export { useTimeWindow, useTimeWindowActions, useWindowMirror } from './useTimeWindow'
+export type { TimeWindowActions, TimeWindowState } from './useTimeWindow'
+export { useSharedMetricsRange } from './useSharedMetricsRange'
+export type { SharedMetricsRange } from './useSharedMetricsRange'
+export { TimeWindowPill, TIME_WINDOW_BUTTON_ID } from './TimeWindowPill'
+export { WindowStrip } from './WindowStrip'
+export { pageTime, timeSupport, windowLimit } from './timeSupport'
+export type { PageTime, TimeSupport } from './timeSupport'
+// Pages that adopt the window (Reports, History, Deliveries, Audit log): its query, the sentence under the title, legacy links.
+export { usePageRange } from './usePageRange'
+export type { PageRange, PageRangeOptions } from './usePageRange'
+export { PageRangeLine } from './PageRangeLine'
+export { useLegacyWindowRewrite } from './useLegacyRewrite'
+export type { LegacyWindow } from './useLegacyRewrite'

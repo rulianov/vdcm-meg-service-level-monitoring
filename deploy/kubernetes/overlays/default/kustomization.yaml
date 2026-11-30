@@ -1,0 +1,48 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Your installation on the cluster's DEFAULT StorageClass. Copy this directory (for example to overlays/prod) and edit the
+# copy; deploy with:  kubectl apply -k deploy/kubernetes/overlays/default
+# Everything lands in this namespace, including the optional components (the base's own `namespace:` does not reach them).
+namespace: vdcm-monitor
+
+resources:
+  - ../../base
+
+# 1. The image you built and pushed (deploy/docker/Dockerfile; see README.md, "Build the image").
+images:
+  - name: vdcm-monitor
+    newName: registry.example.com/vdcm-monitor
+    newTag: "1.0.0"
+
+# 2. Settings. Only the keys you list change; the rest stay as in base/config.env.
+configMapGenerator:
+  - name: vdcm-monitor-config
+    behavior: merge
+    literals:
+      - VDCM_MON_PUBLIC_BASE_URL=https://monitor.example.com
+      - VM_RETENTION=90d
+      # With components/tls-auto: every IP address and name people type to open the UI (README.md, section 4).
+      # - VDCM_MON_TLS_HOSTS=192.0.2.10,monitor.example.com
+      # Only when PostgreSQL and the metrics store are on ONE disk (two folders of a node disk): the Disk space page then shows
+      # that disk once instead of warning that PostgreSQL's disk is not monitored. Leave it out for separate disks.
+      # - VDCM_MON_DISK_SHARED=postgres=victoriametrics
+
+# 3. Optional pieces: uncomment what you want.
+components:
+  # - ../../components/tls-auto     # the monitor serves HTTPS itself with a generated CA (instead of TLS at the Ingress)
+  # - ../../components/upgrades     # a volume for device software packages (the Upgrade page): docs/DESIGN_VDCM_UPGRADE.md
+  # - ../../components/backup       # a nightly pg_dump into its own volume
+  # - ../../components/apparmor-unconfined   # only if PostgreSQL cannot signal its own processes: README.md, 11.1
+
+# 4. Sizes and StorageClass. The base asks for 10 Gi (PostgreSQL) and 20 Gi (metrics) on the default StorageClass.
+# A volume can be grown later when its StorageClass allows expansion, never shrunk.
+# patches:
+#   - target: {kind: StatefulSet, name: postgres}
+#     patch: |-
+#       - op: replace
+#         path: /spec/volumeClaimTemplates/0/spec/resources/requests/storage
+#         value: 50Gi
+#       - op: add
+#         path: /spec/volumeClaimTemplates/0/spec/storageClassName
+#         value: fast-ssd

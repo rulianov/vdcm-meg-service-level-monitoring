@@ -1,0 +1,60 @@
+CRITICAL - 12 alarms
+
+WHAT HAPPENED
+12 alarms opened: 2 Critical, 2 Major, 1 Minor, 2 Warning.
+
+NEXT STEP
+Open the alarm list to see what is affected and acknowledge the alarms.
+https://monitor.example.com/alarms
+
+ALARMS (12)
+
+ 1. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 1
+    Services: News HD
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000200
+
+ 2. [CRITICAL] Input signal lost
+    Where:    vdcm-lab-1 > Output TS 4
+    Services: News HD
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000203
+
+ 3. [MAJOR] SRT input link lost
+    Where:    vdcm-lab-1 > Output TS 2
+    Services: News HD
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000201
+
+ 4. [MAJOR] SRT input link lost
+    Where:    vdcm-lab-1 > Output TS 3
+    Services: News HD
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000202
+
+ 5. [MINOR] Packet loss high
+    Where:    vdcm-lab-1 > Output TS 5
+    Services: News HD
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000204
+
+ 6. [WARNING] Packet loss high
+    Where:    vdcm-lab-1 > Output TS 6
+    Services: News HD
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000205
+
+ 7. [WARNING] Backup degraded
+    Where:    vdcm-lab-1 > SRT caller :55012
+    Services: News HD
+    Since:    11:53 UTC (7 min ago)
+    Detail:   OUT SRT :26010 on Source state WARNING / programme "Nova
+              Tournament"
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000210
+
+... and 5 more
+
+--
+Rule: Everything | Ref d-groupe
+Sent 12:00 UTC (times are UTC) | Service Health Monitor

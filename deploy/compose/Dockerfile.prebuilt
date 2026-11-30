@@ -1,0 +1,11 @@
+# Runtime image for a binary cross-compiled on the build machine
+# (see deploy/deploy-remote.sh). A multi-stage Dockerfile that also builds the
+# web UI is added with task M7-06.
+FROM alpine:3.21
+RUN apk add --no-cache ca-certificates tzdata \
+ && addgroup -S -g 10001 vdcm && adduser -S -u 10001 -G vdcm -H -s /sbin/nologin vdcm \
+ && install -d -o 10001 -g 10001 -m 700 /var/lib/vdcm-monitor/tls
+COPY vdcm-monitor /usr/local/bin/vdcm-monitor
+USER 10001:10001
+EXPOSE 8080
+ENTRYPOINT ["/usr/local/bin/vdcm-monitor"]

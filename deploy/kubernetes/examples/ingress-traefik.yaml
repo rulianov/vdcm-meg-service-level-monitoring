@@ -1,0 +1,40 @@
+# An Ingress for a cluster whose ingress controller is Traefik (k3s ships it, and it is the default IngressClass there).
+# Check the class your cluster really has BEFORE you apply anything:   kubectl get ingressclass
+# An Ingress whose ingressClassName names a class with no controller (for example `nginx` on a k3s cluster) is accepted and
+# then ignored: it gets no ADDRESS and serves nothing. The host name then falls through to whatever else answers on the node
+# (README.md, section 4).
+#
+# Edit the host (it must be the same in `tls.hosts` and in `rules`) and the TLS Secret
+# (`kubectl -n vdcm-monitor create secret tls monitor-tls --cert=... --key=...`, or one made by cert-manager).
+# Without that Secret Traefik answers with its own self-signed "TRAEFIK DEFAULT CERT".
+#
+# TLS ends at Traefik and the monitor stays on plain HTTP inside the cluster (leave components/tls-auto out). Traefik passes
+# WebSocket connections through, which the live view needs. The monitor takes the client address from the TCP connection and
+# does not trust X-Forwarded-For, so behind an Ingress every sign-in shows the Ingress pod's address in the audit log and
+# shares one sign-in rate limit (docs/OPERATIONS.md, section 12). Traefik sends X-Forwarded-Proto: https, so the session
+# cookie is Secure.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: vdcm-monitor
+  namespace: vdcm-monitor
+  annotations:
+    # HTTPS only: do not also answer on the plain entry point.
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts: [monitoring.example.com]
+      secretName: monitoring-https-web-ui-tls
+  rules:
+    - host: monitoring.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: vdcm-monitor
+                port:
+                  name: http

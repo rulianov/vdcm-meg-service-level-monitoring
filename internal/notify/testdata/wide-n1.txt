@@ -1,0 +1,18 @@
+CRITICAL - Output bitrate zero
+
+WHAT HAPPENED
+Output bitrate zero on vdcm-lab-1 > Output TS 1, affecting 2 services. Open
+since 11:53 UTC (7 min ago).
+
+NEXT STEP
+Open the alarm to see what is affected and acknowledge it.
+https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000500
+
+DETAILS
+Where:     vdcm-lab-1 > Output TS 1
+Services:  Service 000, Shared
+Since:     11:53 UTC (7 min ago)
+
+--
+Rule: Everything | Ref d-n1
+Sent 12:00 UTC (times are UTC) | Service Health Monitor

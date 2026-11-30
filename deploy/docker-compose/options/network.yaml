@@ -1,0 +1,11 @@
+# Optional: the address range and MTU of the containers' network. Use it when Docker's own choice (172.17.0.0/16 and up)
+# overlaps a network your devices or users are on, or when the host's network has a smaller MTU (VPN, VXLAN).
+# Switch it on in .env:  COMPOSE_FILE=compose.yaml:options/network.yaml   and set NETWORK_SUBNET (and NETWORK_MTU).
+# An existing network is not changed in place:  docker compose down && ./monitor.sh up   (data stays; never use down -v).
+networks:
+  default:
+    driver_opts:
+      com.docker.network.driver.mtu: "${NETWORK_MTU:-1500}"
+    ipam:
+      config:
+        - subnet: ${NETWORK_SUBNET:?options/network.yaml is on, so set NETWORK_SUBNET in .env (for example 192.168.250.0/24)}

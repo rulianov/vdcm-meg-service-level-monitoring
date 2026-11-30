@@ -1,0 +1,35 @@
+{
+  "alerts": [
+    {
+      "annotations": {
+        "description": "vdcm-lab-1 › Output TS 3; News HD",
+        "detail": "",
+        "summary": "[MAJOR] Alarm opened: SRT input link lost"
+      },
+      "fingerprint": "00000000-0000-4000-8000-000000000001",
+      "generatorURL": "https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000001",
+      "labels": {
+        "alarm_id": "00000000-0000-4000-8000-000000000001",
+        "alertname": "SRT input link lost",
+        "category": "loss",
+        "severity": "major",
+        "vdcm": "vdcm-lab-1"
+      },
+      "startsAt": "2026-11-06T11:53:00Z",
+      "status": "firing"
+    }
+  ],
+  "commonAnnotations": {
+    "summary": "[MAJOR] Alarm opened: SRT input link lost"
+  },
+  "commonLabels": {
+    "severity": "major"
+  },
+  "externalURL": "https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000001",
+  "groupKey": "d-opened",
+  "groupLabels": {},
+  "receiver": "vdcm-monitor",
+  "status": "firing",
+  "truncatedAlerts": 0,
+  "version": "4"
+}

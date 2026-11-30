@@ -1,0 +1,53 @@
+# build output
+/bin/
+/dist/
+*.test
+*.out
+coverage.*
+
+# web
+/web/node_modules
+/web/dist/
+
+# local data and secrets
+.env
+*.key
+/data/
+/reference/captures/
+/reference/mpeg-monitor-example/node_modules
+/reference/vdcm-monitoring-example/node_modules
+
+# ---- added for the first push: never commit these ----
+# secrets, keys, certificates, local environment files (the .env.example templates stay)
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.crt
+*.jks
+id_rsa*
+id_ed25519*
+kubeconfig*
+*.kubeconfig
+secrets/
+tls/
+master.key
+# data a deployment writes next to its files: database dumps, packages, backups
+backups/
+*.dump
+*.sql.gz
+# local tools and scratch
+/.vite/
+/node_modules
+*.log
+wget-log
+.DS_Store
+# a third-party example project with its own build output and captures, and a capture directory named after a host
+/reference/
+/10.*/
+
+# built binaries
+/corrfixture
+/corrplan
+/cmd/vdcm-monitor/vdcm-monitor

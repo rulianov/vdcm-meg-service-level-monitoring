@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+echo "curl $*" >> "${FAKE_STATE:?}/calls.log"
+[ -z "${FAKE_NOT_READY:-}" ] || exit 22
+echo '{"status":"ok"}'

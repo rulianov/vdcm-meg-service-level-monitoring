@@ -1,0 +1,11 @@
+.git
+bin
+node_modules
+web/node_modules
+web/dist
+internal/webui/dist
+reference
+sim
+.env
+*.key
+**/*.test

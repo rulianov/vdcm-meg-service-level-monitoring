@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: vdcm-monitor
+  labels:
+    # The pods run as non-root, drop every capability, forbid privilege escalation and use the runtime's default seccomp
+    # profile, which is what the "restricted" Pod Security Standard asks for; "baseline" is enforced and "restricted" warns.
+    pod-security.kubernetes.io/enforce: baseline
+    pod-security.kubernetes.io/warn: restricted

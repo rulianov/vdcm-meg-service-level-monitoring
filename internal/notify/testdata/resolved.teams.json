@@ -1,0 +1,87 @@
+{
+  "attachments": [
+    {
+      "content": {
+        "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+        "actions": [
+          {
+            "style": "positive",
+            "title": "Open alarm",
+            "type": "Action.OpenUrl",
+            "url": "https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000001"
+          }
+        ],
+        "body": [
+          {
+            "bleed": true,
+            "items": [
+              {
+                "size": "Medium",
+                "text": "✅ Resolved · SRT input link lost",
+                "type": "TextBlock",
+                "weight": "Bolder",
+                "wrap": true
+              },
+              {
+                "isSubtle": true,
+                "size": "Small",
+                "spacing": "None",
+                "text": "Rule: Critical to NOC · sent 12:00 UTC",
+                "type": "TextBlock",
+                "wrap": true
+              }
+            ],
+            "style": "good",
+            "type": "Container"
+          },
+          {
+            "items": [
+              {
+                "text": "🟠 SRT input link lost (was major)",
+                "type": "TextBlock",
+                "weight": "Bolder",
+                "wrap": true
+              },
+              {
+                "facts": [
+                  {
+                    "title": "Where",
+                    "value": "vdcm-lab-1 › Output TS 3"
+                  },
+                  {
+                    "title": "Services",
+                    "value": "News HD"
+                  },
+                  {
+                    "title": "Opened",
+                    "value": "11:53 UTC"
+                  },
+                  {
+                    "title": "Cleared",
+                    "value": "11:59 UTC"
+                  },
+                  {
+                    "title": "Duration",
+                    "value": "6 min"
+                  }
+                ],
+                "type": "FactSet"
+              }
+            ],
+            "separator": true,
+            "type": "Container"
+          }
+        ],
+        "fallbackText": "RESOLVED · SRT input link lost (6 min)",
+        "msteams": {
+          "width": "Full"
+        },
+        "type": "AdaptiveCard",
+        "version": "1.4"
+      },
+      "contentType": "application/vnd.microsoft.card.adaptive",
+      "contentUrl": null
+    }
+  ],
+  "type": "message"
+}

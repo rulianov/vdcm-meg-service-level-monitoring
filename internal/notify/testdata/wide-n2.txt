@@ -1,0 +1,26 @@
+CRITICAL - 2 alarms
+
+WHAT HAPPENED
+2 alarms opened. Open since 11:53 UTC.
+
+NEXT STEP
+Open the alarm list to see what is affected and acknowledge the alarms.
+https://monitor.example.com/alarms
+
+ALARMS (2)
+
+ 1. [CRITICAL] Output bitrate zero
+    Where:    vdcm-lab-1 > Output TS 1
+    Services: Service 000, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000500
+
+ 2. [CRITICAL] SRT input link lost
+    Where:    vdcm-lab-1 > Output TS 2
+    Services: Service 001, Shared
+    Since:    11:53 UTC (7 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000501
+
+--
+Rule: Everything | Ref d-n2
+Sent 12:00 UTC (times are UTC) | Service Health Monitor

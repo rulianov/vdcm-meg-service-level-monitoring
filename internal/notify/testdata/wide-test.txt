@@ -1,0 +1,19 @@
+TEST - Service Health Monitor
+
+WHAT HAPPENED
+This is a test message from Service Health Monitor. Your email channel works.
+
+NEXT STEP
+No action needed.
+https://monitor.example.com/notifications
+
+DELIVERY
+Transport:  SMTP
+Sender:     monitor@example.com
+Recipients: 3
+Layout:     wide
+Link:       configured
+
+--
+Ref d-test
+Sent 12:00 UTC (times are UTC) | Service Health Monitor

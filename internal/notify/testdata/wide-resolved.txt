@@ -1,0 +1,20 @@
+RESOLVED - SRT input link lost
+
+WHAT HAPPENED
+Resolved after 6 min. SRT input link lost on vdcm-lab-1 > Output TS 3,
+affecting 1 service. It was open 11:53 to 11:59 UTC.
+
+NEXT STEP
+No action needed.
+https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000001
+
+DETAILS
+Where:     vdcm-lab-1 > Output TS 3
+Services:  News HD
+Opened:    11:53 UTC
+Resolved:  11:59 UTC
+Lasted:    6 min
+
+--
+Rule: Critical to NOC | Ref d-resolv
+Sent 12:00 UTC (times are UTC) | Service Health Monitor

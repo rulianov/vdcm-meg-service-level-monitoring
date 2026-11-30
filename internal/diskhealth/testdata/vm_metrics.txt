@@ -1,0 +1,18 @@
+# HELP vm_free_disk_space_bytes Free space on the disk
+# TYPE vm_free_disk_space_bytes gauge
+vm_free_disk_space_bytes{path="/storage"} 20178354176
+vm_free_disk_space_limit_bytes{path="/storage"} 100000000
+vm_total_disk_space_bytes{path="/storage"} 92842762240
+vm_storage_is_read_only{path="/storage"} 0
+vm_active_merges{type="storage/inmemory"} 0
+vm_parts{type="storage/small"} 28
+vm_data_size_bytes{type="storage/inmemory"} 163840
+vm_data_size_bytes{type="storage/small"} 213969716
+vm_data_size_bytes{type="storage/big"} 0
+vm_data_size_bytes{type="storage/metaindex"} 31864
+vm_data_size_bytes{type="indexdb/inmemory"} 0
+vm_data_size_bytes{type="indexdb/file"} 10247826
+vm_data_size_bytes{type="indexdb/metaindex"} 2128
+vm_new_timeseries_created_total 42440
+vm_app_version{version="victoria-metrics-20261023-161715-tags-v1.155.0-0-g3fec2f7241", short_version="v1.155.0"} 1
+process_resident_memory_bytes 123

@@ -1,0 +1,17 @@
+# links (2)
+link dev-02:output_ts:UDP 233.43.1.1:50000 -> dev-01:source:233.43.1.1:50000 (Data1) udp auto 0.99 single sender=output
+link dev-02:output_ts:UDP 233.43.1.2:50000 -> dev-01:source:233.43.1.2:50000 (Data1) udp auto 0.99 single sender=output
+# services (1)
+service "prog-01" devices=dev-01,dev-02 stages=2 twins=0 receivers=0 segments=3
+  output_ts dev-01:output_ts:UDP 234.43.9.1:50000
+  output_ts dev-02:output_ts:UDP 233.43.1.1:50000
+  output_ts dev-02:output_ts:UDP 233.43.1.2:50000
+  source dev-01:source:233.43.1.1:50000 (Data1)
+  source dev-01:source:233.43.1.2:50000 (Data1)
+  source dev-02:source:source :25001
+  source dev-02:source:source :25002
+# inputs (resolved=2 resolved_weak=0 receive_only=0 ambiguous=0 unresolved_upstream=0 loopback=0 origin=2)
+origin               dev-02:source:source :25001
+origin               dev-02:source:source :25002
+resolved             dev-01:source:233.43.1.1:50000 (Data1)
+resolved             dev-01:source:233.43.1.2:50000 (Data1)

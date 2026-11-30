@@ -1,0 +1,33 @@
+# An Ingress that terminates TLS in front of the monitor (the default way: leave components/tls-auto out). Edit the host and
+# the TLS Secret (made by cert-manager, or `kubectl -n vdcm-monitor create secret tls monitor-tls --cert=... --key=...`),
+# and the ingressClassName. The annotations are for ingress-nginx; other controllers need their own equivalents:
+# the UI keeps a WebSocket open for live updates, so idle connections must not be cut after the usual 60 s.
+#
+# The monitor takes the client address from the TCP connection and does not trust X-Forwarded-For, so behind an Ingress
+# every sign-in shows the Ingress pod's address in the audit log and shares one sign-in rate limit (docs/OPERATIONS.md, section 12).
+# The session cookie is Secure because the Ingress sends X-Forwarded-Proto: https.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: vdcm-monitor
+  namespace: vdcm-monitor
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    # cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: [monitor.example.com]
+      secretName: monitor-tls
+  rules:
+    - host: monitoring.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: vdcm-monitor
+                port:
+                  name: http

@@ -1,0 +1,162 @@
+# Service Health Monitor with Docker Compose, from a ready-made image in a registry (no build machine, no source code on the host).
+# Every setting is in .env next to this file (the annotated list: .env.example); you should not need to edit this file.
+# Guide: README.md in this directory. Helper: ./monitor.sh (init, check, up, status, upgrade, rollback).
+#
+# This is NOT the lab stack: deploy/compose belongs to deploy/deploy-remote.sh, which builds the image on the host (project
+# "vdcm-monitor"). This one has its own project name, so its volumes never mix with that one's. Do not run both against the
+# same devices: each would poll them.
+name: service-health-monitor     # COMPOSE_PROJECT_NAME in .env wins over this
+
+# Container logs: Docker's json-file driver keeps every line forever unless it is told otherwise.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "${LOG_MAX_SIZE:-10m}"
+    max-file: "${LOG_MAX_FILES:-5}"
+
+services:
+  # One monitor only, on purpose: there is no leader election, so a second copy would poll every device twice.
+  monitor:
+    image: ${VDCM_MON_IMAGE:?set VDCM_MON_IMAGE in .env (the image repository, without a tag)}:${VDCM_MON_TAG:?set VDCM_MON_TAG in .env (the version to run)}
+    pull_policy: ${VDCM_MON_PULL_POLICY:-missing}
+    restart: unless-stopped
+    logging: *logging
+    stop_grace_period: 30s          # longer than VDCM_MON_SHUTDOWN_GRACE (15 s)
+    command: ["--roles=api,collector,engine,notifier"]
+    environment:
+      VDCM_MON_LISTEN_ADDR: ":8080"
+      VDCM_MON_LOG_LEVEL: ${VDCM_MON_LOG_LEVEL:-info}
+      VDCM_MON_DATABASE_URL: postgres://monitor:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (./monitor.sh init makes one)}@postgres:5432/monitor?sslmode=disable
+      VDCM_MON_TSDB_URL: http://victoriametrics:8428
+      VDCM_MON_TSDB_EXTRA_URLS: ${VDCM_MON_TSDB_EXTRA_URLS:-}
+      VDCM_MON_TSDB_BUFFER_MB: ${VDCM_MON_TSDB_BUFFER_MB:-256}
+      VDCM_MON_TSDB_BUFFER_AGE: ${VDCM_MON_TSDB_BUFFER_AGE:-10m}
+      VDCM_MON_MASTER_KEY_FILE: /run/secrets/master.key
+      VDCM_MON_AUTO_MIGRATE: "true"
+      VDCM_MON_BOOTSTRAP_ADMIN_USER: ${VDCM_MON_ADMIN_USER:-admin}
+      VDCM_MON_BOOTSTRAP_ADMIN_PASSWORD_FILE: /run/secrets/admin_password
+      VDCM_MON_DISK_PATHS: postgres=/mnt/pgdata,victoriametrics=/mnt/vmdata
+      VDCM_MON_PUBLIC_BASE_URL: ${VDCM_MON_PUBLIC_BASE_URL:-}
+      VDCM_MON_COOKIE_SECURE: ${VDCM_MON_COOKIE_SECURE:-auto}
+      VDCM_MON_TLS: ${VDCM_MON_TLS:-off}
+      VDCM_MON_TLS_HOSTS: ${VDCM_MON_TLS_HOSTS:-}
+      VDCM_MON_TLS_DIR: /var/lib/vdcm-monitor/tls
+      VDCM_MON_TLS_CERT_FILE: ${VDCM_MON_TLS_CERT_FILE:-}
+      VDCM_MON_TLS_KEY_FILE: ${VDCM_MON_TLS_KEY_FILE:-}
+      VDCM_MON_TLS_HSTS: ${VDCM_MON_TLS_HSTS:-auto}
+      VDCM_MON_NOTIFY_BLOCK_PRIVATE: ${VDCM_MON_NOTIFY_BLOCK_PRIVATE:-false}
+      VDCM_MON_NOTIFY_ALLOW_HOSTS: ${VDCM_MON_NOTIFY_ALLOW_HOSTS:-}
+      # "-" and not ":-": an empty value in .env switches uploads off, a missing one takes the default.
+      VDCM_MON_UPGRADE_DIR: ${VDCM_MON_UPGRADE_DIR-/var/lib/vdcm-monitor/upgrades}
+      VDCM_MON_UPGRADE_MAX_BYTES: ${VDCM_MON_UPGRADE_MAX_BYTES:-4294967296}
+      VDCM_MON_UPGRADE_MIN_FREE_BYTES: ${VDCM_MON_UPGRADE_MIN_FREE_BYTES:-2147483648}
+    volumes:
+      # Host directories of this folder, made by ./monitor.sh init with the owners the containers need (uid 10001).
+      - ./secrets:/run/secrets:ro,z
+      - ./tls:/var/lib/vdcm-monitor/tls:z
+      - ${UPGRADES_PATH:-./upgrades}:/var/lib/vdcm-monitor/upgrades:z
+      # Read-only, for the free space only (System health > Disk space): the monitor reads no file in them.
+      - ${POSTGRES_DATA:-pgdata}:/mnt/pgdata:ro
+      - ${VM_DATA:-vmdata}:/mnt/vmdata:ro
+    ports:
+      - "${VDCM_MON_BIND:-127.0.0.1}:${VDCM_MON_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      victoriametrics:
+        condition: service_started
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: ${MONITOR_MEMORY:-2g}
+    cpus: ${MONITOR_CPUS:-0}
+    healthcheck:
+      # Plain HTTP on the container's own loopback works in every TLS mode.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/readyz"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  # No published port: only the containers of this project reach it (options/local-ports.yaml opens it on the loopback).
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:17-alpine}
+    restart: unless-stopped
+    logging: *logging
+    stop_grace_period: 60s
+    command: ["postgres", "-c", "shared_buffers=${POSTGRES_SHARED_BUFFERS:-128MB}", "-c", "max_connections=${POSTGRES_MAX_CONNECTIONS:-100}"]
+    shm_size: ${POSTGRES_SHM:-256m}
+    environment:
+      POSTGRES_USER: monitor
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: monitor
+    volumes:
+      - ${POSTGRES_DATA:-pgdata}:/var/lib/postgresql/data
+    mem_limit: ${POSTGRES_MEMORY:-2g}
+    cpus: ${POSTGRES_CPUS:-0}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U monitor -d monitor"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  victoriametrics:
+    image: ${VM_IMAGE:-victoriametrics/victoria-metrics:v1.155.0}
+    restart: unless-stopped
+    logging: *logging
+    stop_grace_period: 60s
+    command:
+      - "-retentionPeriod=${VM_RETENTION:-90d}"
+      - "-storageDataPath=/storage"
+      - "-httpListenAddr=:8428"
+    volumes:
+      - ${VM_DATA:-vmdata}:/storage
+    mem_limit: ${VM_MEMORY:-2g}
+    cpus: ${VM_CPUS:-0}
+
+  # Daily pg_dump into ./backups, newest BACKUP_KEEP kept. The dumps are on this host: copy them off the machine.
+  backup:
+    image: ${POSTGRES_IMAGE:-postgres:17-alpine}
+    restart: unless-stopped
+    logging: *logging
+    user: "70:70"                   # the postgres user of the Alpine image; ./backups belongs to it
+    init: true
+    entrypoint: ["/bin/sh", "/job/backup.sh"]
+    environment:
+      PGHOST: postgres
+      PGUSER: monitor
+      PGDATABASE: monitor
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      BACKUP_TIME: ${BACKUP_TIME:-02:30}
+      BACKUP_KEEP: ${BACKUP_KEEP:-7}
+      BACKUP_MIN_FREE_MB: ${BACKUP_MIN_FREE_MB:-2048}
+      BACKUP_VM_SNAPSHOT: ${BACKUP_VM_SNAPSHOT:-off}
+      BACKUP_VM_SNAPSHOT_KEEP: ${BACKUP_VM_SNAPSHOT_KEEP:-2}
+      VM_URL: http://victoriametrics:8428
+    volumes:
+      - ./backups:/backups:z
+      - ./backup-job:/job:ro,z
+    depends_on:
+      postgres:
+        condition: service_healthy
+    read_only: true
+    # The image declares a volume on its data directory, which this service does not use: without the second tmpfs Docker would
+    # leave an empty unnamed volume behind for every new container.
+    tmpfs: [/tmp, /var/lib/postgresql/data]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    cpus: 0.5
+    pids_limit: 100
+    stop_grace_period: 20s
+    healthcheck:
+      test: ["CMD", "/bin/sh", "/job/backup.sh", "--healthcheck"]
+      interval: 5m
+      timeout: 10s
+      retries: 1
+      start_period: 10m
+
+volumes:
+  pgdata:
+  vmdata:

@@ -1,0 +1,53 @@
+corrplan: dry run of redundancy_model=groups against the stored services (read only: nothing is written, no device is contacted)
+
+SUMMARY
+  services                          before 1   after 2
+  kept, members unchanged           0
+  kept, members changed (id kept)   1   members gained 2, lost 11
+  created                           1   (11 members), without a clear reason 0
+  retired                           0   forwarded 0, WITHOUT a forward 0
+  backup relations                  before 0   after 1   (1 added, 0 removed)
+  redundancy groups                 total 1: out_alternate 1
+  group states from the live flags  total 1: unknown 1
+  paths (groups graph v3)           same 0, changed 1, new 1, not built 0
+RESULT: OK, nothing stops the switch (every retire has a forward, every create has a reason, every path builds)
+
+SERVICES WITH A CHANGE, A GROUP OR A RELATION (2)
+
++ "prog-01" (new)  CREATE  members 11
+    devices: dev-01, dev-02
+    why created (clear reason): split off prog-02 #<id>: 11 of its members (6 delivery) are now a service of their own; the legacy model joined them through backup edges
+    path: new (0 groups, 0 legs)
+
+~ "prog-02" #<id>  KEEP  members 23 -> 14
+    devices: dev-01, dev-02
+    services split off it: prog-01
+    members lost (11):
+      dev-01:input_service:prog-01 (input)
+      dev-01:output_service:prog-01 (output)
+      dev-01:output_service:prog-01 (output)
+      dev-01:output_ts:SRT :26006 (output_ts)
+      dev-01:output_ts:UDP 233.31.1.8:50000 (output_ts)
+      dev-01:processing_service:prog-01 (processing)
+      dev-01:source:source :25006 (source)
+      dev-02:input_service:prog-01 (input)
+      dev-02:output_service:prog-01 (output)
+      dev-02:output_ts:SRT :26006 (output_ts)
+      dev-02:source:233.31.1.8:50000 (Data1) (source)
+    members gained (2):
+      dev-02:input_service:prog-01 (leg)
+      dev-02:source:233.31.1.8:50000 (Data1) (leg)
+    backup services before: none
+    backup services after:  prog-01 (out_alternate, backup) [added]
+    path: changed (1 groups, 2 legs)
+      - stage 1 dev-01 input "IN TSFILE :25006" role=main active=true
+      - stage 2 dev-02 input "IN 233.31.1.8:50000" role=main active=true
+      + stage 2 dev-02 input "IN 233.31.1.8:50000" role=backup active=false
+      + stage 2 dev-02 group <uuid>:out_alternate level=out_alternate selection=select mode=""
+      + stage 2 dev-02 group <uuid>:out_alternate leg 0 role=main entity=<uuid> via= active=true upstream=none
+      + stage 2 dev-02 group <uuid>:out_alternate leg 1 role=backup entity=<uuid> via=<uuid> active=false upstream=external
+    group out_alternate (select, mode not stated, edges) owner dev-02:output_service:prog-02  state unknown [rest]
+      leg 0 main      #0 dev-02:processing_service:prog-02  [ACTIVE; in the service]
+      leg 1 backup    #1 dev-02:input_service:prog-01  [standby; in the service]
+
+SERVICES WITHOUT ANY OF THESE: membership and path stay as they are (0)

@@ -1,0 +1,477 @@
+# The metric catalogue (docs/API_SPEC.md §8.1): which vDCM families the UI can
+# ask for, under which key, joined to which entities, in which unit. The query
+# service builds every PromQL expression from a row of this file; nothing the
+# client sends ever becomes part of an expression except as an escaped label
+# value. A new family is exposed by adding a row. panels.yaml says how the rows
+# are drawn (which rows share a chart, in which section); every row is in a
+# panel there or is listed as unlisted.
+#
+# group fields (defaults for the metrics below them)
+#   key, title
+#   kinds   entity kinds the metrics apply to (omit for vDCM-level metrics)
+#   join    how a series is tied to an entity:
+#             ts          label TS = the entity's attrs.metricTS
+#             ts_service  TS + service_id (input and output services)
+#             usertag     label usertag = attrs.usertag (processing services)
+#             group       label group_id = the packager's name
+#             vdcm        no entity: the whole vDCM
+#   source  svc (application endpoint, scraped every 15 s) or host (30 s)
+#   labels  series labels returned with each point set (device labels such as
+#           host_id, channel_id and TS_filter are never returned). The UI names a
+#           connection from them: direction, srt_config / rist_config, client_id,
+#           client_ip (SRT output), client_name (RIST output).
+# metric fields
+#   key     full key is <group>.<key>
+#   family  vDCM family; kind gauge | counter (served as a per-second rate,
+#           raw=true gives the counter) | ratio (rate(family) / rate(denominator))
+#   mode    counters only. omitted: a flow (bytes, packets, frames, time), served as a
+#           per-second rate and drawn as a line. events: a count of occurrences
+#           (errors, resets, discontinuities, drops, lost or retransmitted packets),
+#           served as the number that happened in each step (the counter minus its
+#           previous value, resets handled, internal/metrics/events.go) and drawn
+#           as dots, one per step that had any. It is what the Grafana dashboards
+#           draw with clamp_min(x - x offset $__interval, 0). Rule of thumb: if "3
+#           of them at 12:04" is the fact an operator wants, it is events; if
+#           "12 Mb/s" or "400 packets/s" is, it is a rate.
+#   fallback events only: a coarser family used for a block that has no series of
+#           family, for the per-PID continuity counter the per-TS one. The metric
+#           must return the label pid; the answer says what the coarse counter saw
+#           that no PID explains.
+#   unit    of the served value (after scale). For a rate, per second unless the
+#           scale says otherwise ("transfers/min"); for events, what is counted
+#           ("CC errors", shown as "N CC errors" per step), never a rate.
+#   agg     avg (default) | max | min, how a gauge is reduced inside one step
+#   scale   gauges, rates and ratios (a ratio needs a unit other than "ratio", % for x 100): the served value is multiplied by it. The
+#           Grafana panels do this in their queries (de-jitter / 1000, successes
+#           * 60); here it is a validated number, never client input.
+#   match   extra fixed label matchers, e.g. {type: Pkg_Alarmed}
+#   match_not  fixed label exclusions, e.g. {mode: idle}; for a ratio they narrow the numerator only
+groups:
+  - key: input
+    title: Input
+    kinds: [source]
+    join: ts
+    source: svc
+    metrics:
+      - {key: ts_bitrate, family: vdcm_ts_in_bitrate_gauge, kind: gauge, unit: bit/s, title: TS bitrate}
+      - {key: cc_errors, family: vdcm_cc_error_sum_total, fallback: vdcm_cc_error_per_ts_sum_total, kind: counter, mode: events, unit: CC errors, title: Continuity counter errors, labels: [pid]}
+      - {key: pcr_resets, family: vdcm_pcr_reset_count_total, kind: counter, mode: events, unit: PCR resets, title: PCR resets}
+      - {key: pcr_discontinuities, family: vdcm_pcr_discontinuity_count_total, kind: counter, mode: events, unit: PCR discontinuities, title: PCR discontinuities}
+      # The four de-jitter statistics the Grafana panels draw (xgress-input-dejittering, basic), / 1000, in ppm.
+      # The device exports more types (avgerr, maxerr, pcrdisc ...); they are not shown.
+      - {key: dejitter_beta, family: vdcm_dejitter_stats, kind: gauge, unit: ppm, scale: 0.001, match: {type: beta}, title: Target drift compensation}
+      - {key: dejitter_gamma, family: vdcm_dejitter_stats, kind: gauge, unit: ppm, scale: 0.001, match: {type: gamma}, title: Target delay compensation}
+      - {key: dejitter_driftadj, family: vdcm_dejitter_stats, kind: gauge, unit: ppm, scale: 0.001, match: {type: driftadj}, title: Actual drift correction}
+      - {key: dejitter_minerr, family: vdcm_dejitter_stats, kind: gauge, unit: ppm, scale: 0.001, match: {type: minerr}, title: Minimum packet error}
+      - {key: svc_bitrate, family: vdcm_svc_in_bitrate_gauge, kind: gauge, unit: bit/s, title: Service bitrate, kinds: [input_service], join: ts_service}
+      - {key: errored_seconds, family: vdcm_svc_in_err_secs_total, kind: counter, mode: events, unit: errored seconds, title: Errored seconds, kinds: [input_service], join: ts_service}
+
+  # RTP / FEC counters are events, as the Grafana "RTP / FEC Pre EC" and "Post EC" panels draw them.
+  - key: fec
+    title: FEC
+    kinds: [source]
+    join: ts
+    source: svc
+    metrics:
+      - {key: fixed, family: vdcm_fec_fixed_packets_sum_total, kind: counter, mode: events, unit: recovered packets, title: Packets recovered}
+      - {key: duplicate, family: vdcm_fec_duplicate_packets_sum_total, kind: counter, mode: events, unit: duplicate packets, title: Duplicate packets}
+      - {key: reordered, family: vdcm_fec_reordered_packets_sum_total, kind: counter, mode: events, unit: reordered packets, title: Reordered packets}
+      - {key: out_of_range, family: vdcm_fec_outofrange_packets_sum_total, kind: counter, mode: events, unit: out-of-range packets, title: Out-of-range packets}
+      - {key: missing_pre, family: vdcm_fec_missing_packets_pre_sum_total, kind: counter, mode: events, unit: missing packets, title: Missing packets before FEC, labels: [type]}
+      - {key: missing_post, family: vdcm_fec_missing_packets_post_sum_total, kind: counter, mode: events, unit: missing packets, title: Missing packets after FEC}
+
+  - key: output
+    title: Output
+    kinds: [output_ts, output_ltts]
+    join: ts
+    source: svc
+    metrics:
+      - {key: ts_bitrate, family: vdcm_ts_out_bitrate_gauge, kind: gauge, unit: bit/s, title: TS bitrate}
+      - {key: ts_total_bitrate, family: vdcm_ts_out_total_bitrate_gauge, kind: gauge, unit: bit/s, title: TS total bitrate}
+      - {key: dropped_packets, family: vdcm_ts_out_dropped_packets_sum_total, kind: counter, mode: events, unit: dropped packets, title: Dropped packets}
+      - {key: svc_bitrate, family: vdcm_svc_out_bitrate_gauge, kind: gauge, unit: bit/s, title: Service bitrate, kinds: [output_service], join: ts_service}
+      - {key: scrambling, family: vdcm_output_service_scrambling_info_gauge, kind: gauge, unit: "", title: Scrambling state, kinds: [output_service], join: ts_service, agg: max, labels: [mode, scramblingAlgorithm, TS, service_id]}
+      # The "Output Service Scrambled" state timeline of the scramble dashboard: one flag of the service status family.
+      - {key: scrambled, family: vdcm_service_status_gauge, kind: gauge, unit: "", title: Output service scrambled, kinds: [output_service], join: ts_service, agg: max, labels: [type, direction, TS, service_id], match: {type: Output_Svc_Scrambled}}
+
+  - key: status
+    title: Status flags
+    source: svc
+    metrics:
+      # One series per flag (`type`) of each TS / service. 0 or 1 for the loss, backup, present and scrambled flags
+      # (0 is normal for a loss flag, 1 for "present"), and a code 0..4 for Input_TSStatus; the web names every flag and
+      # its values (states.ts). TS and service_id say which stream and service a row is, so that rows are told apart.
+      - {key: ts, family: vdcm_ts_status_gauge, kind: gauge, unit: "", agg: max, title: TS status, kinds: [source, output_ts, output_ltts], join: ts, labels: [type, direction, TS]}
+      - {key: svc, family: vdcm_service_status_gauge, kind: gauge, unit: "", agg: max, title: Service status, kinds: [input_service, output_service], join: ts_service, labels: [type, direction, TS, service_id]}
+
+  # Not every SRT family carries client_id: the connection-level ones (clients,
+  # lost, retransmitted) are per srt_config only, so the retransmit ratio is
+  # computed per connection. client_ip exists on the output side only (the
+  # connected caller), an input is told apart by srt_config ("caller host:port").
+  # The error counters are events (Grafana "Transmission Errors", "Packet Drops",
+  # "Dropped Packets Errored Seconds" draw the per-step delta as points); the
+  # per-second lost rate gauge and the packet counts stay lines.
+  - key: srt
+    title: SRT
+    kinds: [source, output_ts, output_ltts]
+    join: ts
+    source: svc
+    labels: [direction, srt_config, client_id, client_ip]
+    metrics:
+      - {key: connected, family: vdcm_srt_connected_gauge, kind: gauge, unit: "", agg: max, title: Connected}
+      - {key: clients, family: vdcm_srt_clients_connected_gauge, kind: gauge, unit: clients, agg: max, title: Connected clients, labels: [direction, srt_config]}
+      - {key: bitrate, family: vdcm_srt_bitrate_gauge, kind: gauge, unit: bit/s, title: Bitrate}
+      - {key: rtt, family: vdcm_srt_rtt_gauge, kind: gauge, unit: ms, title: Round-trip time}
+      - {key: loss_rate, family: vdcm_srt_packets_lost_rate_gauge, kind: gauge, unit: packets/s, title: Packets lost per second}
+      - {key: lost, family: vdcm_srt_packets_lost_sum_total, kind: counter, mode: events, unit: lost packets, title: Lost packets, labels: [direction, srt_config]}
+      - {key: retransmitted, family: vdcm_srt_packets_retransmitted_sum_total, kind: counter, mode: events, unit: retransmitted packets, title: Retransmitted packets, labels: [direction, srt_config]}
+      - {key: dropped, family: vdcm_srt_packets_dropped_sum_total, kind: counter, mode: events, unit: dropped packets, title: Dropped packets}
+      - {key: belated, family: vdcm_srt_packets_belated_sum_total, kind: counter, mode: events, unit: belated packets, title: Belated packets}
+      - {key: dropped_err_secs, family: vdcm_srt_packets_dropped_err_secs_total, kind: counter, mode: events, unit: errored seconds, title: Dropped-packet errored seconds}
+      - {key: packets, family: vdcm_srt_packets_sum_total, kind: counter, unit: packets/s, title: Packets received or transmitted per second}
+      - {key: fec, family: vdcm_srt_packets_fec_total, kind: counter, unit: packets/s, title: FEC packets per second}
+      - {key: fec_recovered, family: vdcm_srt_packets_fec_recovered_total, kind: counter, unit: packets/s, title: FEC-recovered packets per second}
+      # The Grafana panel draws this chart in ms: buffer level and latency (packet delay) share one chart.
+      - {key: buffer_level, family: vdcm_srt_buffer_lvl_gauge, kind: gauge, unit: ms, title: Buffer level}
+      - {key: packet_delay, family: vdcm_srt_packet_delay_gauge, kind: gauge, unit: ms, title: Latency (packet delay)}
+      # The device counts milliseconds since the socket was created (lab: +299 996 in 5 min), served in seconds.
+      - {key: uptime, family: vdcm_srt_uptime_total, kind: gauge, unit: s, scale: 0.001, agg: max, title: Connection uptime}
+      - {key: retransmit_rate, family: vdcm_srt_packets_retransmitted_sum_total, denominator: vdcm_srt_packets_sum_total, kind: ratio, unit: ratio, title: Retransmit ratio, labels: [direction, srt_config]}
+
+  # An output tells its connected clients apart by client_id and client_name (the
+  # remote's name), as the Grafana RIST legend does.
+  - key: rist
+    title: RIST
+    kinds: [source, output_ts, output_ltts]
+    join: ts
+    source: svc
+    labels: [direction, rist_config, client_id, client_name]
+    metrics:
+      - {key: connected, family: vdcm_rist_connected_gauge, kind: gauge, unit: "", agg: max, title: Connected}
+      - {key: clients, family: vdcm_rist_clients_connected_gauge, kind: gauge, unit: clients, agg: max, title: Connected clients}
+      - {key: bitrate, family: vdcm_rist_bitrate_gauge, kind: gauge, unit: bit/s, title: Bitrate}
+      - {key: rtt, family: vdcm_rist_rtt_gauge, kind: gauge, unit: ms, title: Round-trip time}
+      - {key: packets, family: vdcm_rist_packets_sum_total, kind: counter, unit: packets/s, title: Packets received or transmitted per second}
+      - {key: retransmitted, family: vdcm_rist_packets_retransmitted_sum_total, kind: counter, mode: events, unit: retransmitted packets, title: Retransmitted packets}
+      - {key: recovered, family: vdcm_rist_packets_recovered_sum_total, kind: counter, mode: events, unit: recovered packets, title: Recovered packets}
+      - {key: dropped, family: vdcm_rist_packets_dropped_sum_total, kind: counter, mode: events, unit: dropped packets, title: Dropped packets}
+      - {key: retransmit_rate, family: vdcm_rist_packets_retransmitted_sum_total, denominator: vdcm_rist_packets_sum_total, kind: ratio, unit: ratio, title: Retransmit ratio}
+
+  # direction is receiver (input) or feeder (output). Pre-EC: lost, out-of-order,
+  # ARQ recovered, FEC recovered, ARQ packets, overflow; post-EC: not recovered,
+  # duplicates, all events as in the Grafana "Pre EC" and "Post EC" panels.
+  - key: zixi
+    title: Zixi
+    kinds: [source, output_ts, output_ltts]
+    join: ts
+    source: svc
+    labels: [direction]
+    metrics:
+      - {key: up, family: vdcm_zixi_connection_up_status_gauge, kind: gauge, unit: "", agg: max, title: Connection up}
+      # Unit not verified: the lab's Zixi feeder is down (value 0), so the scale of the device's counter is not known.
+      - {key: up_time, family: vdcm_zixi_connection_up_time_sum_total, kind: gauge, unit: "", agg: max, title: Connection up time}
+      - {key: bitrate, family: vdcm_zixi_bitrate_gauge, kind: gauge, unit: bit/s, title: Bitrate}
+      - {key: rtt, family: vdcm_zixi_rtt_gauge, kind: gauge, unit: ms, title: Round-trip time}
+      - {key: jitter, family: vdcm_zixi_jitter_gauge, kind: gauge, unit: ms, title: Jitter}
+      - {key: latency, family: vdcm_zixi_latency_gauge, kind: gauge, unit: ms, title: Latency}
+      - {key: lost, family: vdcm_zixi_lost_packets_sum_total, kind: counter, mode: events, unit: lost packets, title: Lost packets}
+      - {key: not_recovered, family: vdcm_zixi_not_recovered_packets_sum_total, kind: counter, mode: events, unit: packets not recovered, title: Packets not recovered}
+      - {key: fec_recovered, family: vdcm_zixi_fec_recovered_packets_sum_total, kind: counter, mode: events, unit: FEC-recovered packets, title: FEC-recovered packets}
+      - {key: arq_recovered, family: vdcm_zixi_arq_recovered_packets_sum_total, kind: counter, mode: events, unit: ARQ-recovered packets, title: ARQ-recovered packets}
+      - {key: arq_packets, family: vdcm_zixi_arq_packets_sum_total, kind: counter, mode: events, unit: ARQ packets, title: ARQ packets}
+      - {key: overflow, family: vdcm_zixi_overflow_sum_total, kind: counter, mode: events, unit: overflows, title: Overflows}
+      - {key: out_of_order, family: vdcm_zixi_out_of_order_packets_sum_total, kind: counter, mode: events, unit: out-of-order packets, title: Out-of-order packets}
+      - {key: duplicate, family: vdcm_zixi_duplicate_packets_sum_total, kind: counter, mode: events, unit: duplicate packets, title: Duplicate packets}
+      - {key: source_selection, family: vdcm_zixi_source_selection_gauge, kind: gauge, unit: "", agg: max, title: Selected source}
+
+  - key: rtmp
+    title: RTMP
+    kinds: [source, output_ts, output_ltts]
+    join: ts
+    source: svc
+    metrics:
+      - {key: bitrate, family: vdcm_rtmp_bitrate_gauge, kind: gauge, unit: bit/s, title: Bitrate}
+      - {key: realtime, family: vdcm_rtmp_real_time_gauge, kind: gauge, unit: "", title: Real-time factor}
+      - {key: up, family: vdcm_rtmp_connection_up_gauge, kind: gauge, unit: "", agg: max, title: Connection up}
+
+  # The 17 panels of the Grafana abr2ts dashboard. Not in the lab data: presentation_delay
+  # (the lab's two ABR inputs have no such series).
+  - key: abr2ts
+    title: ABR to TS
+    kinds: [source]
+    join: ts
+    source: svc
+    metrics:
+      - {key: download_errors, family: vdcm_abr2ts_download_errors_sum_total, kind: counter, mode: events, unit: download errors, title: Download errors}
+      - {key: download_retries, family: vdcm_abr2ts_download_retries_sum_total, kind: counter, mode: events, unit: retries, title: Download retries}
+      - {key: download_timeouts, family: vdcm_abr2ts_download_timeout_errors_sum_total, kind: counter, mode: events, unit: timeouts, title: Download timeouts}
+      - {key: download_rate_low, family: vdcm_abr2ts_download_rate_low_errors_sum_total, kind: counter, mode: events, unit: slow downloads, title: Download rate too low}
+      - {key: download_time_long, family: vdcm_abr2ts_download_time_long_errors_sum_total, kind: counter, mode: events, unit: over-long downloads, title: Download time too long}
+      - {key: cc_errors, family: vdcm_abr2ts_cc_errors_sum_total, kind: counter, mode: events, unit: CC errors, title: Continuity counter errors}
+      - {key: packet_send_errors, family: vdcm_abr2ts_packet_send_errors_sum_total, kind: counter, mode: events, unit: packet send errors, title: Packet send errors}
+      - {key: late_schedules, family: vdcm_abr2ts_late_schedules_errors_sum_total, kind: counter, mode: events, unit: late schedules, title: Late schedules}
+      - {key: timeline_restarts, family: vdcm_abr2ts_time_line_restarts_sum_total, kind: counter, mode: events, unit: timeline restarts, title: Timeline restarts}
+      - {key: negative_pcr_skipped, family: vdcm_abr2ts_negative_pcr_skipped_errors_sum_total, kind: counter, mode: events, unit: skipped PCRs, title: Negative PCR skipped}
+      - {key: injected_pcr, family: vdcm_abr2ts_injected_pcr_errors_sum_total, kind: counter, mode: events, unit: injected PCRs, title: Injected PCR}
+      - {key: short_pcr_skipped, family: vdcm_abr2ts_short_pcr_skipped_errors_sum_total, kind: counter, mode: events, unit: skipped PCRs, title: Short PCR skipped}
+      - {key: cdn_switches, family: vdcm_abr2ts_cdn_switches_total, kind: counter, mode: events, unit: CDN switches, title: CDN switches}
+      - {key: rtt_min, family: vdcm_abr2ts_rtt_min, kind: gauge, agg: min, unit: us, title: Minimum round-trip time}
+      - {key: rtt_max, family: vdcm_abr2ts_rtt_max, kind: gauge, agg: max, unit: us, title: Maximum round-trip time}
+      - {key: rtt_avg, family: vdcm_abr2ts_rtt_avg, kind: gauge, unit: us, title: Average round-trip time}
+      - {key: presentation_delay, family: vdcm_abr2ts_presentation_delay_gauge, kind: gauge, unit: ms, title: Presentation delay}
+      - {key: cdn_set_in_use, family: vdcm_abr2ts_cdn_set_in_use, kind: gauge, unit: "", agg: max, title: CDN set in use}
+      - {key: alternate_downloads, family: vdcm_abr2ts_alternate_downloads_sum_total, kind: counter, mode: events, unit: alternate downloads, title: CDN alternate downloads}
+
+  - key: processing
+    title: Processing
+    kinds: [processing_service]
+    join: usertag
+    source: svc
+    metrics:
+      # The Grafana "Encoding Load Limiter" panels (eng-debug-stats, Codec Statistics). The same three families are
+      # also exposed per vDCM as the codec group below.
+      - {key: throttle, family: vdcm_mfp_throttle, kind: gauge, unit: "%", title: Encoding load limiter (non-normalised)}
+      - {key: normalised_throttle, family: vdcm_mfp_normallized_throttle, kind: gauge, unit: "%", title: Encoding load limiter (normalised)}
+      - {key: lt_delay, family: vdcm_mfp_ltdelay, kind: gauge, unit: s, title: Long-term delay}
+      - {key: frame_injections, family: vdcm_mfp_continousframeinj_total, kind: counter, mode: events, unit: injected frames, title: Frame injections}
+      - {key: frame_drops, family: vdcm_mfp_continuousframedrop_total, kind: counter, mode: events, unit: dropped frames, title: Frame drops}
+      - {key: black_frames, family: vdcm_mfp_blackframeschange_total, kind: counter, mode: events, unit: black-frame changes, title: Black-frame changes}
+      - {key: pts_offset_changes, family: vdcm_mfp_ptsinoffsetchange_total, kind: counter, mode: events, unit: PTS offset changes, title: PTS offset changes}
+      - {key: input_underflows, family: vdcm_mfp_inputunderflowchange_total, kind: counter, mode: events, unit: underflows, title: Input underflows}
+      - {key: input_overflows, family: vdcm_mfp_inputoverflowchange_total, kind: counter, mode: events, unit: overflows, title: Input overflows}
+      - {key: video_discontinuities, family: vdcm_video_discontinuity_count_total, kind: counter, mode: events, unit: discontinuities, title: Video discontinuities}
+
+  # The Grafana packager dashboard. origin_tx_successes is a per-minute rate (rate * 60, as the panel
+  # "Origin Successes / min" draws it). pcr_delta_*: the ref label names the packager input (group|stream).
+  # The unit of the PCR arrival delta is inferred (the lab reports 37 on every packager, a PCR interval in ms).
+  - key: packager
+    title: Packager
+    kinds: [packager]
+    join: group
+    source: svc
+    metrics:
+      - {key: alarmed, family: vdcm_packager_status_gauge, kind: gauge, unit: "", agg: max, title: Alarmed, match: {type: Pkg_Alarmed}}
+      - {key: pcr_delta_min, family: vdcm_packager_pcr_delta_gauge, kind: gauge, agg: min, unit: ms, title: PCR arrival delta (min), match: {type: min_pcr_delta}, labels: [ref]}
+      - {key: pcr_delta_max, family: vdcm_packager_pcr_delta_gauge, kind: gauge, agg: max, unit: ms, title: PCR arrival delta (max), match: {type: max_pcr_delta}, labels: [ref]}
+      - {key: pcr_delta_avg, family: vdcm_packager_pcr_delta_gauge, kind: gauge, unit: ms, title: PCR arrival delta (avg), match: {type: avg_pcr_delta}, labels: [ref]}
+      - {key: frames, family: frame_count_total, kind: counter, unit: frames/s, title: Input video frame rate, labels: [profile_id]}
+      - {key: segment_bytes, family: segment_bytes_sum_total, kind: counter, unit: bytes/s, title: Segment bytes, labels: [format, DestinationURL]}
+      - {key: origin_tx_successes, family: origin_connect_count_total, kind: counter, unit: transfers/min, scale: 60, title: Origin transfers succeeded per minute, match: {type: txSuccesses}, labels: [format, DestinationURL]}
+      - {key: origin_tx_failures, family: origin_connect_count_total, kind: counter, mode: events, unit: failed transfers, title: Origin transfers failed, match: {type: txFailures}, labels: [format, DestinationURL]}
+      - {key: origin_tx_retries, family: origin_connect_count_total, kind: counter, mode: events, unit: retried transfers, title: Origin transfer retries, match: {type: txRetries}, labels: [format, DestinationURL]}
+      - {key: origin_drops, family: origin_connect_count_total, kind: counter, mode: events, unit: drops, title: Origin drops, match: {type: drops}, labels: [format, DestinationURL]}
+
+  # Network counters are events (Grafana "Interface Errors", "NIC Drops", "NIC Errors"), bit rates are in bit/s
+  # (the panel multiplies bytes by 8). node_vn_nic_rx_discards_phy (label interface) is not in the lab.
+  - key: host
+    title: Host
+    join: vdcm
+    source: host
+    metrics:
+      - {key: cpu, family: node_cpu_seconds_total, kind: counter, unit: cores, title: CPU time by mode, labels: [mode]}
+      - {key: load1, family: node_load1, kind: gauge, unit: "", title: Load average (1 min)}
+      - {key: load5, family: node_load5, kind: gauge, unit: "", title: Load average (5 min)}
+      - {key: load15, family: node_load15, kind: gauge, unit: "", title: Load average (15 min)}
+      # CPU as the Grafana "CPU Load (left) / # Cores in use (right)" panel reads it: busy is everything but the idle
+      # mode (100 - idle, so iowait counts as busy), summed over all CPUs. node_cpu_seconds_total counts CPU seconds, so
+      # its summed rate is the number of cores that were busy. The scrape reducer stores that family already summed over
+      # cpu (one series per mode, no cpu label: internal/scrape/reduce.go), so the number of CPUs cannot be counted from
+      # it: the reducer stores it as the gauge vdcm_host_cpu_count, one series per host, from the next scrape on. Data
+      # written before that has no such series: the core count is then unknown and the clients leave the reference line
+      # and the "of N" text out, they never show a count of 1.
+      # cpu_util is busy / all in percent, cpu_busy is the busy cores, cpu_active their split by mode (no idle), cpu_cores
+      # the number of logical CPUs as the reference line "of N cores", load_cores the same for the load average chart
+      # (a chart never mixes units).
+      - {key: cpu_util, family: node_cpu_seconds_total, denominator: node_cpu_seconds_total, kind: ratio, unit: "%", scale: 100, match_not: {mode: idle}, title: CPU load}
+      - {key: cpu_busy, family: node_cpu_seconds_total, kind: counter, unit: cores, match_not: {mode: idle}, title: CPU cores in use}
+      - {key: cpu_active, family: node_cpu_seconds_total, kind: counter, unit: cores, match_not: {mode: idle}, labels: [mode], title: CPU cores in use by mode}
+      - {key: cpu_cores, family: vdcm_host_cpu_count, kind: gauge, agg: max, unit: cores, title: CPU cores}
+      - {key: load_cores, family: vdcm_host_cpu_count, kind: gauge, agg: max, unit: "", title: CPU cores (load reference)}
+      - {key: mem_available, family: node_memory_MemAvailable_bytes, kind: gauge, unit: bytes, title: Memory available}
+      - {key: mem_total, family: node_memory_MemTotal_bytes, kind: gauge, unit: bytes, title: Memory total}
+      - {key: mem_free, family: node_memory_MemFree_bytes, kind: gauge, unit: bytes, title: Memory free}
+      - {key: mem_buffers, family: node_memory_Buffers_bytes, kind: gauge, unit: bytes, title: Memory in buffers}
+      - {key: mem_cached, family: node_memory_Cached_bytes, kind: gauge, unit: bytes, title: Memory cached}
+      - {key: mem_slab, family: node_memory_Slab_bytes, kind: gauge, unit: bytes, title: Memory in slab caches}
+      - {key: fs_avail, family: node_filesystem_avail_bytes, kind: gauge, unit: bytes, title: Filesystem space available, labels: [mountpoint]}
+      - {key: fs_free, family: node_filesystem_free_bytes, kind: gauge, unit: bytes, title: Filesystem space free, labels: [mountpoint]}
+      - {key: fs_size, family: node_filesystem_size_bytes, kind: gauge, unit: bytes, title: Filesystem size, labels: [mountpoint]}
+      - {key: folder_usage, family: node_vn_folder_usage_bytes, kind: gauge, unit: bytes, title: Application folder usage, labels: [folder_name]}
+      - {key: net_rx, family: node_network_receive_bytes_total, kind: counter, unit: bit/s, scale: 8, title: Network received, labels: [device]}
+      - {key: net_tx, family: node_network_transmit_bytes_total, kind: counter, unit: bit/s, scale: 8, title: Network transmitted, labels: [device]}
+      - {key: net_rx_errors, family: node_network_receive_errs_total, kind: counter, mode: events, unit: receive errors, title: Network receive errors, labels: [device]}
+      - {key: net_tx_errors, family: node_network_transmit_errs_total, kind: counter, mode: events, unit: transmit errors, title: Network transmit errors, labels: [device]}
+      - {key: net_rx_drops, family: node_network_receive_drop_total, kind: counter, mode: events, unit: receive drops, title: Network receive drops, labels: [device]}
+      - {key: net_tx_drops, family: node_network_transmit_drop_total, kind: counter, mode: events, unit: transmit drops, title: Network transmit drops, labels: [device]}
+      - {key: nic_rx_discards, family: node_vn_nic_rx_discards_phy, kind: counter, mode: events, unit: receive discards, title: NIC receive discards (PHY), labels: [interface]}
+      - {key: net_up, family: node_network_up, kind: gauge, unit: "", agg: max, title: Interface up, labels: [device]}
+      - {key: net_carrier_changes, family: node_network_carrier_changes_total, kind: counter, mode: events, unit: carrier changes, title: Carrier changes, labels: [device]}
+      - {key: tcp_retransmits, family: node_netstat_Tcp_RetransSegs, kind: counter, mode: events, unit: retransmitted segments, title: TCP retransmitted segments}
+      - {key: udp_in_errors, family: node_netstat_Udp_InErrors, kind: counter, mode: events, unit: UDP input errors, title: UDP input errors}
+      - {key: udp_rcvbuf_errors, family: node_netstat_Udp_RcvbufErrors, kind: counter, mode: events, unit: UDP receive-buffer errors, title: UDP receive-buffer errors}
+      - {key: udp_sndbuf_errors, family: node_netstat_Udp_SndbufErrors, kind: counter, mode: events, unit: UDP send-buffer errors, title: UDP send-buffer errors}
+      - {key: bond_active, family: node_bonding_active, kind: gauge, unit: members, agg: max, title: Bond active members, labels: [master]}
+      - {key: bond_slaves, family: node_bonding_slaves, kind: gauge, unit: members, agg: max, title: Bond members, labels: [master]}
+      - {key: temperature, family: node_hwmon_temp_celsius, kind: gauge, unit: C, agg: max, title: Temperature, labels: [chip, sensor]}
+      - {key: chrony_offset, family: node_vn_chrony_offset_seconds, kind: gauge, unit: s, title: Time offset to the time source, labels: [remote_ip]}
+      - {key: time_sync, family: node_timex_sync_status, kind: gauge, unit: "", agg: max, title: Kernel time sync state}
+      - {key: edac_uncorrectable, family: node_edac_uncorrectable_errors_total, kind: counter, mode: events, unit: memory errors, title: Uncorrectable memory errors, labels: [controller]}
+      - {key: log_rate, family: node_vn_log_lines_total, kind: counter, unit: lines/s, title: Log lines per second}
+
+  # The CPU time counters are in milliseconds (the Grafana panels divide their rate by 10 to show percent
+  # of a core: lab rate 35 328 for a busy codec process), served here in cores.
+  - key: process
+    title: Processes
+    join: vdcm
+    source: host
+    labels: [process_name]
+    metrics:
+      - {key: count, family: node_vn_processes_num_processes, kind: gauge, unit: processes, agg: max, title: Process count}
+      - {key: rss, family: node_vn_processes_mem_rss, kind: gauge, unit: bytes, title: Resident memory}
+      - {key: vms, family: node_vn_processes_mem_vms, kind: gauge, unit: bytes, title: Virtual memory}
+      - {key: cpu_user, family: node_vn_processes_cpu_usertime, kind: counter, unit: cores, scale: 0.001, title: CPU time (user)}
+      - {key: cpu_system, family: node_vn_processes_cpu_systemtime, kind: counter, unit: cores, scale: 0.001, title: CPU time (system)}
+      # The packager process alone (Grafana "Packager Memory Usage").
+      - {key: packager_rss, family: node_vn_processes_mem_rss, kind: gauge, unit: bytes, title: Packager resident memory, match: {process_name: proc_DCM_PACKAGER}}
+      - {key: packager_vms, family: node_vn_processes_mem_vms, kind: gauge, unit: bytes, title: Packager virtual memory, match: {process_name: proc_DCM_PACKAGER}}
+
+  - key: app
+    title: Application
+    join: vdcm
+    source: svc
+    metrics:
+      # Not the encoding load limiter (that is vdcm_mfp_throttle, group codec): the device's internal usage figure,
+      # which Grafana does not draw. Never present it as throttle.
+      - {key: encoder_usage, family: vdcm_throttle_internal_usage, kind: gauge, unit: "%", title: Encoder usage (internal)}
+      - {key: heartbeat, family: vdcm_heartbeat, kind: gauge, unit: "", agg: max, title: Heartbeat, match: {type: running}}
+      - {key: thread_pools, family: vdcm_thread_pool_stats, kind: gauge, unit: "", title: Thread pools (all statistics), labels: [pooltype, type]}
+      - {key: mfp_thread_pools, family: vmfp_thread_pool_stats, kind: gauge, unit: "", title: Processing thread pools, labels: [pooltype, type]}
+      # The XGress panels of the basic dashboard: load in percent, real-time behaviour (drift) in ms.
+      - {key: xgress_load_avg, family: vdcm_thread_pool_stats, kind: gauge, unit: "%", title: XGress load (average), match: {type: AvgLoad}, labels: [pooltype]}
+      - {key: xgress_load_max, family: vdcm_thread_pool_stats, kind: gauge, unit: "%", agg: max, title: XGress load (maximum), match: {type: MaxLoad}, labels: [pooltype]}
+      - {key: xgress_load_min, family: vdcm_thread_pool_stats, kind: gauge, unit: "%", agg: min, title: XGress load (minimum), match: {type: MinLoad}, labels: [pooltype]}
+      - {key: xgress_drift, family: vdcm_thread_pool_stats, kind: gauge, unit: ms, agg: max, title: XGress real-time drift, match: {type: MaxDrift}, labels: [pooltype]}
+      - {key: packager_max_drift, family: vdcm_packager_maxdrift_gauge, kind: gauge, unit: ms, agg: max, title: Packager real-time drift}
+      - {key: packager_encryption_start_delay, family: vdcm_packager_max_encryption_start_delay_gauge, kind: gauge, unit: ms, agg: max, title: Packager encryption start delay}
+      - {key: packager_encryption_end_delay, family: vdcm_packager_max_encryption_end_delay_gauge, kind: gauge, unit: ms, agg: max, title: Packager encryption end delay}
+
+  # The encoding load limiter of every processing service on the vDCM, one series per service (label usertag), as the
+  # Grafana "Codec Statistics" row draws it for one instance. Same families as the processing group, but joined to the
+  # vDCM instead of to a block, so the vDCM tab and the vDCM health tile can ask for all services at once.
+  - key: codec
+    title: Codec Statistics
+    join: vdcm
+    source: svc
+    labels: [usertag]
+    metrics:
+      - {key: throttle, family: vdcm_mfp_throttle, kind: gauge, unit: "%", title: Encoding load limiter (non-normalised)}
+      - {key: normalised_throttle, family: vdcm_mfp_normallized_throttle, kind: gauge, unit: "%", title: Encoding load limiter (normalised)}
+      - {key: lt_delay, family: vdcm_mfp_ltdelay, kind: gauge, unit: s, title: Long-term delay}
+
+  # ---- SMPTE ST 2022-6 and ST 2110 inputs (Grafana smpte2022, smpte2110). Not in the lab data: the families, the
+  # `type` values and the labels id and SrcIP come from the Grafana queries, not from a device. Counters are events, gauges
+  # lines (the 2110 dashboard differences some gauges with clamp_min; that is not copied, a path differential is a level).
+  # The units of the gauges are not known (Grafana says "short").
+  - key: smpte2022
+    title: SMPTE 2022-6
+    kinds: [source]
+    join: ts
+    source: svc
+    labels: [id, SrcIP]
+    metrics:
+      - {key: max_frame_interval, family: vdcm_sdi_in_frame_stats_total, kind: gauge, unit: "", match: {type: maxFInterval}, title: Maximum frame interval}
+      - {key: frame_jitter, family: vdcm_sdi_in_smpte_2022_6_gauge_stats, kind: gauge, unit: "", match: {type: FJitter}, title: Frame jitter}
+      - {key: cumulative_frame_jitter, family: vdcm_sdi_in_smpte_2022_6_gauge_stats, kind: gauge, unit: "", match: {type: CFJitter}, title: Cumulative frame jitter}
+      - {key: sdi_dropped_frames, family: vdcm_sdi_in_smpte_2022_6_counter_stats_total, kind: counter, mode: events, unit: dropped frames, match: {type: SDIfdrop}, title: SDI dropped frames}
+      - {key: sdi_recovered_frames, family: vdcm_sdi_in_smpte_2022_6_counter_stats_total, kind: counter, mode: events, unit: recovered frames, match: {type: SDIfrecover}, title: Recovered SDI frames}
+      - {key: queue_threshold, family: vdcm_sdi_in_smpte_2022_6_counter_stats_total, kind: counter, mode: events, unit: threshold crossings, match: {type: sdiThreshold}, title: Queue threshold}
+      - {key: queue_full, family: vdcm_sdi_in_smpte_2022_6_counter_stats_total, kind: counter, mode: events, unit: queue-full events, match: {type: sdiFull}, title: Queue full}
+      - {key: stc_resets, family: vdcm_sdi_in_smpte_2022_6_counter_stats_total, kind: counter, mode: events, unit: STC resets, match: {type: STCresets}, title: STC resets}
+      - {key: missing_bec_main, family: vdcm_sdi_in_smpte_2022_6_counter_stats_total, kind: counter, mode: events, unit: missing packets, match: {type: EBefore0}, title: Missing packets before correction (main)}
+      - {key: missing_bec_backup, family: vdcm_sdi_in_smpte_2022_6_counter_stats_total, kind: counter, mode: events, unit: missing packets, match: {type: EBefore1}, title: Missing packets before correction (backup)}
+      - {key: missing_aec, family: vdcm_sdi_in_smpte_2022_6_counter_stats_total, kind: counter, mode: events, unit: missing packets, match: {type: EAfter}, title: Missing packets after correction}
+      - {key: udp_drop_main, family: vdcm_sdi_in_smpte_2022_6_counter_stats_total, kind: counter, mode: events, unit: UDP drops, match: {type: UDPdropMain}, title: UDP drops (main)}
+      - {key: udp_drop_backup, family: vdcm_sdi_in_smpte_2022_6_counter_stats_total, kind: counter, mode: events, unit: UDP drops, match: {type: UDPdropBkup}, title: UDP drops (backup)}
+      - {key: valid_packets, family: vdcm_sdi_in_smpte_2022_6_counter_stats_total, kind: counter, unit: packets/s, match: {type: Valid}, title: Valid packets per second}
+      - {key: path_diff, family: vdcm_sdi_in_smpte_2022_6_gauge_stats, kind: gauge, unit: "", match: {type: PathDiff}, title: Path differential}
+      - {key: period_path_diff, family: vdcm_sdi_in_smpte_2022_6_gauge_stats, kind: gauge, unit: "", match: {type: PeriodPD}, title: Period path differential}
+      - {key: max_path_diff, family: vdcm_sdi_in_smpte_2022_6_gauge_stats, kind: gauge, agg: max, unit: "", match: {type: MaxPD}, title: Maximum path differential}
+      - {key: window_error, family: vdcm_sdi_in_smpte_2022_6_gauge_stats, kind: gauge, agg: max, unit: "", match: {type: WinErr}, title: Maximum error outside window}
+      - {key: queue_size, family: vdcm_sdi_in_smpte_2022_6_gauge_stats, kind: gauge, agg: max, unit: "", match: {type: Qsize}, title: Queue size}
+      - {key: too_late, family: vdcm_sdi_in_smpte_2022_6_counter_stats_total, kind: counter, mode: events, unit: late packets, match: {type: TooLate}, title: Too late}
+      - {key: reordered, family: vdcm_sdi_in_smpte_2022_6_counter_stats_total, kind: counter, mode: events, unit: reordered packets, match: {type: Reorder}, title: Re-ordered}
+      - {key: duplicated, family: vdcm_sdi_in_smpte_2022_6_counter_stats_total, kind: counter, mode: events, unit: duplicate packets, match: {type: Dup}, title: Duplicated}
+      - {key: out_of_range, family: vdcm_sdi_in_smpte_2022_6_counter_stats_total, kind: counter, mode: events, unit: out-of-range packets, match: {type: OOR}, title: Out of range}
+      - {key: mismatch, family: vdcm_sdi_in_smpte_2022_6_counter_stats_total, kind: counter, mode: events, unit: mismatches, match: {type: Mismatch}, title: Mismatch}
+
+  - key: smpte2110
+    title: SMPTE 2110
+    kinds: [source]
+    join: ts
+    source: svc
+    labels: [id, SrcIP]
+    metrics:
+      - {key: frame_jitter, family: vdcm_sdi_in_smpte_2110_svc_stats, kind: gauge, unit: "", match: {type: FJitter}, title: Frame jitter}
+      - {key: cumulative_jitter, family: vdcm_sdi_in_smpte_2110_svc_stats, kind: gauge, unit: "", match: {type: CJitter}, title: Cumulative frame jitter}
+      - {key: max_frame_interval, family: vdcm_sdi_in_smpte_2110_svc_stats, kind: gauge, agg: max, unit: "", match: {type: maxFInterval}, title: Maximum frame interval}
+      - {key: stc_resets, family: vdcm_sdi_in_smpte_2110_stc_reset_counter_total, kind: counter, mode: events, unit: STC resets, match: {type: stcReset}, title: STC resets}
+      - {key: dropped_frames, family: vdcm_sdi_in_smpte_2110_counter_stats_total, kind: counter, mode: events, unit: dropped frames, match: {type: Dropframes}, title: Dropped frames}
+      - {key: recovered_frames, family: vdcm_sdi_in_smpte_2110_counter_stats_total, kind: counter, mode: events, unit: recovered frames, match: {type: Recoveredframes}, title: Recovered frames}
+      - {key: sync, family: vdcm_sdi_in_smpte_2110_gauge_stats, kind: gauge, agg: max, unit: "", match: {type: Sync}, title: Synchronization}
+      - {key: dropped_packets, family: vdcm_sdi_in_smpte_2110_counter_stats_total, kind: counter, mode: events, unit: dropped packets, match: {type: DropCnt}, title: Dropped packets}
+      - {key: missing_packets, family: vdcm_sdi_in_smpte_2110_counter_stats_total, kind: counter, mode: events, unit: missing packets, match: {type: MissCnt}, title: Missing packets}
+      - {key: udp_drops_main, family: vdcm_sdi_in_smpte_2110_counter_stats_total, kind: counter, mode: events, unit: UDP drops, match: {type: DropUdp}, title: Main UDP drops}
+      - {key: udp_drops_backup, family: vdcm_sdi_in_smpte_2110_counter_stats_total, kind: counter, mode: events, unit: UDP drops, match: {type: DropUdpBkup}, title: Backup UDP drops}
+      - {key: valid_packets, family: vdcm_sdi_in_smpte_2110_counter_stats_total, kind: counter, unit: packets/s, match: {type: Valid}, title: RTP valid packets per second}
+      - {key: queue_full, family: vdcm_sdi_in_smpte_2110_counter_stats_total, kind: counter, mode: events, unit: queue-full events, match: {type: QueueFull}, title: Re-alignment queue full}
+      - {key: path_diff, family: vdcm_sdi_in_smpte_2110_gauge_stats, kind: gauge, unit: "", match: {type: PathDiff}, title: Path differential}
+      - {key: period_path_diff, family: vdcm_sdi_in_smpte_2110_gauge_stats, kind: gauge, unit: "", match: {type: PeriodPD}, title: Period path differential}
+      - {key: max_path_diff, family: vdcm_sdi_in_smpte_2110_gauge_stats, kind: gauge, agg: max, unit: "", match: {type: MaxPD}, title: Maximum path differential}
+      - {key: missing_bec_main, family: vdcm_sdi_in_smpte_2110_counter_stats_total, kind: counter, mode: events, unit: missing packets, match: {type: EBefore0}, title: Missing packets before correction (main)}
+      - {key: missing_bec_backup, family: vdcm_sdi_in_smpte_2110_counter_stats_total, kind: counter, mode: events, unit: missing packets, match: {type: EBefore1}, title: Missing packets before correction (backup)}
+      - {key: missing_aec, family: vdcm_sdi_in_smpte_2110_counter_stats_total, kind: counter, mode: events, unit: missing packets, match: {type: EAfter}, title: Missing packets after correction}
+      - {key: window_error, family: vdcm_sdi_in_smpte_2110_gauge_stats, kind: gauge, agg: max, unit: "", match: {type: WinErr}, title: Maximum error outside window}
+      - {key: out_of_range, family: vdcm_sdi_in_smpte_2110_counter_stats_total, kind: counter, mode: events, unit: out-of-range packets, match: {type: OOR}, title: Out of range}
+      - {key: queue_size, family: vdcm_sdi_in_smpte_2110_gauge_stats, kind: gauge, agg: max, unit: "", match: {type: Qsize}, title: Re-order queue size}
+      - {key: too_late, family: vdcm_sdi_in_smpte_2110_counter_stats_total, kind: counter, mode: events, unit: late packets, match: {type: TooLate}, title: Too late}
+      - {key: mismatch, family: vdcm_sdi_in_smpte_2110_counter_stats_total, kind: counter, mode: events, unit: mismatches, match: {type: Mismatch}, title: Mismatch}
+      - {key: duplicated, family: vdcm_sdi_in_smpte_2110_counter_stats_total, kind: counter, mode: events, unit: duplicate packets, match: {type: Dup}, title: Duplicated}
+      - {key: reordered, family: vdcm_sdi_in_smpte_2110_counter_stats_total, kind: counter, mode: events, unit: reordered packets, match: {type: Reorder}, title: Re-ordered}
+      # The Grafana JPEG-XS row draws this counter twice (as "Frame Counter Errors" and "Packet Counter Errors"); it is one row here.
+      - {key: frame_counter_errors, family: vdcm_sdi_in_smpte_2110_counter_stats_total, kind: counter, mode: events, unit: frame counter errors, match: {type: FCountErr}, title: Frame counter errors}
+
+  # ---- vDCM-level families that carry no TS label (so they cannot be joined to a block) ---------------------------
+  # TS over HTTP: vdcm_tsohttp_total has streamname, streamindex, connectionindex (0 main, 1 backup) and type. The
+  # bit rate is rate(bytesSent) * 8, the successes per minute rate * 60 (Grafana's main-connection panel has a typo, * 80).
+  - key: tsohttp
+    title: TS over HTTP
+    join: vdcm
+    source: svc
+    labels: [streamname, connectionindex]
+    metrics:
+      - {key: bitrate, family: vdcm_tsohttp_total, kind: counter, unit: bit/s, scale: 8, match: {type: bytesSent}, title: Output bitrate}
+      - {key: successes, family: vdcm_tsohttp_total, kind: counter, unit: transmissions/min, scale: 60, match: {type: successes}, title: Successful transmissions per minute}
+      - {key: drops, family: vdcm_tsohttp_total, kind: counter, mode: events, unit: dropped transmissions, match: {type: drops}, title: Dropped transmissions}
+      - {key: failures, family: vdcm_tsohttp_total, kind: counter, mode: events, unit: failed transmissions, match: {type: failures}, title: Failed transmissions}
+      - {key: retries, family: vdcm_tsohttp_total, kind: counter, mode: events, unit: retried transmissions, match: {type: retries}, title: Retried transmissions}
+
+  # Realignment (not in the lab): delay and offsets per service in seconds. vDCM-level: the join to a block (TS and
+  # service_id of which kind of block?) is not known, the labels name the stream.
+  - key: realignment
+    title: Realignment
+    join: vdcm
+    source: svc
+    labels: [TS, service_id]
+    metrics:
+      - {key: delay, family: vdcm_realignment_gauge, kind: gauge, unit: s, match: {type: Delay}, title: Delay}
+      - {key: pcr_offset, family: vdcm_realignment_gauge, kind: gauge, unit: s, match: {type: PcrOffset}, title: PCR offset}
+      - {key: delta, family: vdcm_realignment_gauge, kind: gauge, unit: s, match: {type: Delta}, title: Delta}
+
+  # Scrambling proxies (Grafana scramble "Proxies Status"): the connection state of each ECMg and EMMg.
+  - key: scramble
+    title: Scrambling
+    join: vdcm
+    source: svc
+    metrics:
+      - {key: ecmg_status, family: ecmg_connection_status, kind: gauge, unit: "", agg: max, match: {type: ConnectionStatus}, labels: [ECMGName, ipAddress, port], title: ECMg connection status}
+      - {key: emmg_status, family: emmg_connection_status, kind: gauge, unit: "", agg: max, match: {type: ConnectionStatus}, labels: [EMMgName], title: EMMg connection status}

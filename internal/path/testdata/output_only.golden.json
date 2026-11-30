@@ -1,0 +1,62 @@
+{
+  "stages": [
+    {
+      "index": 1,
+      "redundancy": "none",
+      "hops": [
+        {
+          "vdcm": {
+            "id": "v-g",
+            "name": "Gateway",
+            "reachable": true
+          },
+          "leg": "main",
+          "active": true,
+          "health": "OK",
+          "inputs": [],
+          "blocks": [
+            {
+              "id": "blk:passthrough:g-ts",
+              "type": "passthrough",
+              "label": "Passthrough",
+              "health": "OK",
+              "detail": {},
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ],
+          "outputs": [
+            {
+              "entity": {
+                "entityId": "g-ts",
+                "vdcmId": "v-g",
+                "vdcmName": "Gateway",
+                "kind": "output_ts",
+                "label": "OUT 233.71.1.1:50000",
+                "protocol": "UDP"
+              },
+              "health": "OK",
+              "role": "main",
+              "active": true,
+              "rootCause": false,
+              "alarmCount": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "d:blk:passthrough:g-ts\u003eg-ts",
+      "fromEntity": "blk:passthrough:g-ts",
+      "toEntity": "g-ts",
+      "protocol": "UDP",
+      "label": "",
+      "active": true,
+      "health": "OK",
+      "ambiguous": false
+    }
+  ],
+  "unresolved": []
+}

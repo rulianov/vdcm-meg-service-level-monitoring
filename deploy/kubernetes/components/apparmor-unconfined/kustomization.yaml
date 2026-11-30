@@ -1,0 +1,27 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+# Only for nodes whose AppArmor default profile stops PostgreSQL's processes from signalling each other (seen on k3s with
+# Ubuntu 26.04, kernel 7.0, AppArmor 5.0.2: the containers carry the label cri-containerd.apparmor.d//&unconfined and the
+# default profile allows signals only to cri-containerd.apparmor.d; README.md, 11.1). Symptoms without it: a first start of PostgreSQL that dies with
+# "pg_ctl: could not send stop signal ... Permission denied", a restart that logs "could not signal for checkpoint:
+# Permission denied", a pod that needs two or three restarts and several minutes to become ready, and a pod that takes the
+# full 60 s to stop and is then killed (so the next start is a crash recovery). `sh: can't kill pid N: Permission denied`
+# inside the pod is the same fault.
+#
+# What it does: PostgreSQL's pod runs with AppArmor "Unconfined" (the same setting the CloudNativePG pods on such a node
+# use), and the namespace enforces the "privileged" Pod Security level, because "baseline" forbids an unconfined profile.
+# The pod is still non-root, has no capabilities, no privilege escalation and the runtime's seccomp profile. Only the
+# PostgreSQL pod is relaxed. Do not add it on nodes where PostgreSQL starts cleanly.
+patches:
+  - target: {kind: Namespace, name: vdcm-monitor}
+    patch: |-
+      - op: replace
+        path: /metadata/labels/pod-security.kubernetes.io~1enforce
+        value: privileged
+  - target: {kind: StatefulSet, name: postgres}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/securityContext/appArmorProfile
+        value:
+          type: Unconfined

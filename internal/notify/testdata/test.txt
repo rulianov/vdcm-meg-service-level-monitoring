@@ -1,0 +1,8 @@
+[TEST] Service Health Monitor notification test
+
+- Sample alarm: SRT input link lost (major)
+  Where: vdcm-sample › SRT input 1
+  Services: Sample service
+  Since 2026-11-06 11:58 UTC (2 min ago)
+
+Open in Service Health Monitor: https://monitor.example.com/notifications

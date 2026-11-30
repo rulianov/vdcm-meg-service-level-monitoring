@@ -1,0 +1,164 @@
+MAJOR - 25 alarms
+
+WHAT HAPPENED
+25 alarms opened: 1 Major, 16 Minor, 8 Warning. Collected 11:42 to 11:52 UTC.
+
+NEXT STEP
+Open the alarm list to see what is affected and acknowledge the alarms.
+https://monitor.example.com/alarms
+
+ALARMS (25)
+
+ 1. [MAJOR] Packet loss high
+    Where:    vdcm-lab-1 > Input 1
+    Services: News HD
+    Since:    11:42 UTC (18 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000300
+
+ 2. [MINOR] Jitter high
+    Where:    vdcm-lab-1 > Input 2
+    Services: News HD
+    Since:    11:42 UTC (18 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000301
+
+ 3. [MINOR] Input signal degraded
+    Where:    vdcm-lab-1 > Input 3
+    Services: News HD
+    Since:    11:42 UTC (18 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000302
+
+ 4. [MINOR] Jitter high
+    Where:    vdcm-lab-1 > Input 5
+    Services: News HD
+    Since:    11:43 UTC (17 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000304
+
+ 5. [MINOR] Input signal degraded
+    Where:    vdcm-lab-1 > Input 6
+    Services: News HD
+    Since:    11:44 UTC (16 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000305
+
+ 6. [MINOR] Jitter high
+    Where:    vdcm-lab-1 > Input 8
+    Services: News HD
+    Since:    11:44 UTC (16 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000307
+
+ 7. [MINOR] Input signal degraded
+    Where:    vdcm-lab-1 > Input 9
+    Services: News HD
+    Since:    11:45 UTC (15 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000308
+
+ 8. [MINOR] Jitter high
+    Where:    vdcm-lab-1 > Input 11
+    Services: News HD
+    Since:    11:46 UTC (14 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000310
+
+ 9. [MINOR] Input signal degraded
+    Where:    vdcm-lab-1 > Input 12
+    Services: News HD
+    Since:    11:46 UTC (14 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000311
+
+10. [MINOR] Jitter high
+    Where:    vdcm-lab-1 > Input 14
+    Services: News HD
+    Since:    11:47 UTC (13 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000313
+
+11. [MINOR] Input signal degraded
+    Where:    vdcm-lab-1 > Input 15
+    Services: News HD
+    Since:    11:47 UTC (13 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000314
+
+12. [MINOR] Jitter high
+    Where:    vdcm-lab-1 > Input 17
+    Services: News HD
+    Since:    11:48 UTC (12 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000316
+
+13. [MINOR] Input signal degraded
+    Where:    vdcm-lab-1 > Input 18
+    Services: News HD
+    Since:    11:49 UTC (11 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000317
+
+14. [MINOR] Jitter high
+    Where:    vdcm-lab-1 > Input 20
+    Services: News HD
+    Since:    11:49 UTC (11 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000319
+
+15. [MINOR] Input signal degraded
+    Where:    vdcm-lab-1 > Input 21
+    Services: News HD
+    Since:    11:50 UTC (10 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000320
+
+16. [MINOR] Jitter high
+    Where:    vdcm-lab-1 > Input 23
+    Services: News HD
+    Since:    11:51 UTC (9 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000322
+
+17. [MINOR] Input signal degraded
+    Where:    vdcm-lab-1 > Input 24
+    Services: News HD
+    Since:    11:51 UTC (9 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000323
+
+18. [WARNING] Packet loss high
+    Where:    vdcm-lab-1 > Input 4
+    Services: News HD
+    Since:    11:43 UTC (17 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000303
+
+19. [WARNING] Packet loss high
+    Where:    vdcm-lab-1 > Input 7
+    Services: News HD
+    Since:    11:44 UTC (16 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000306
+
+20. [WARNING] Packet loss high
+    Where:    vdcm-lab-1 > Input 10
+    Services: News HD
+    Since:    11:45 UTC (15 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000309
+
+21. [WARNING] Packet loss high
+    Where:    vdcm-lab-1 > Input 13
+    Services: News HD
+    Since:    11:47 UTC (13 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000312
+
+22. [WARNING] Packet loss high
+    Where:    vdcm-lab-1 > Input 16
+    Services: News HD
+    Since:    11:48 UTC (12 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000315
+
+23. [WARNING] Packet loss high
+    Where:    vdcm-lab-1 > Input 19
+    Services: News HD
+    Since:    11:49 UTC (11 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000318
+
+24. [WARNING] Packet loss high
+    Where:    vdcm-lab-1 > Input 22
+    Services: News HD
+    Since:    11:50 UTC (10 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000321
+
+25. [WARNING] Packet loss high
+    Where:    vdcm-lab-1 > Input 25
+    Services: News HD
+    Since:    11:52 UTC (8 min ago)
+    https://monitor.example.com/alarms?alarm=00000000-0000-4000-8000-000000000324
+
+--
+Rule: Digest, minor and below | Ref d-digest
+Sent 12:00 UTC (times are UTC) | Service Health Monitor

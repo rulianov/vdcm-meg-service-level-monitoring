@@ -1,0 +1,5 @@
+# The image build needs only the binary and the Dockerfile. Without this file Docker sends the whole install directory
+# (secrets/, tls/, .env, and any backups/ dumps kept next to it) to the builder on every deploy.
+*
+!vdcm-monitor
+!Dockerfile.prebuilt
